@@ -35,7 +35,7 @@ export async function updateSession(request: NextRequest) {
         data: { user },
     } = await supabase.auth.getUser()
 
-    const publicPaths = ['/login', '/register', '/auth/callback']
+    const publicPaths = ['/login', '/register', '/auth/callback', '/api/keep-alive']
     const isPublic = publicPaths.some(path => request.nextUrl.pathname.startsWith(path))
 
 
