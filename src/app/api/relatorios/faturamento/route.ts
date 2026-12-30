@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import type { Prisma } from "@prisma/client";
+import { STATUS_FECHADO } from "@/lib/status";
 import PDFDocument from "pdfkit";
 
 export const runtime = "nodejs";
@@ -32,17 +34,21 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const whereClause: Record<string, unknown> = {
-      data_efetiva_saida: {
-        gte: new Date(data_inicio),
-        lte: new Date(data_fim),
-      },
-      // Considerar apenas serviços com valor e que foram concluídos (ou status que indiquem faturamento)
-      // Isso pode depender da regra de negócio, por exemplo, status "Concluído" ou "Pago"
-      // Para este exemplo, vamos considerar todos os serviços com data_efetiva_saida e valor_servico > 0
-      valor_servico: {
-        gt: 0,
-      },
+    const inicio = new Date(data_inicio);
+    const fim = new Date(data_fim);
+    const agora = new Date();
+    // Nunca conta saídas no futuro (ex.: repetições de cobranças recorrentes ainda não realizadas).
+    const fimEfetivo = fim > agora ? agora : fim;
+
+    // Faturado = OS com status "Fechado", com valor, cuja saída caiu no período.
+    // OS fechadas sem data de saída registrada entram pela data de entrada.
+    const whereClause: Prisma.ServicoWhereInput = {
+      status_atual: { nome_status: STATUS_FECHADO },
+      valor_servico: { gt: 0 },
+      OR: [
+        { data_efetiva_saida: { gte: inicio, lte: fimEfetivo } },
+        { data_efetiva_saida: null, data_entrada: { gte: inicio, lte: fimEfetivo } },
+      ],
     };
 
     if (tipo_pessoa_cliente && tipo_pessoa_cliente !== "TODOS") {
@@ -57,9 +63,7 @@ export async function GET(request: NextRequest) {
         cliente: { select: { nome_completo: true, razao_social: true, tipo_pessoa: true, email: true } },
         tipo_servico: { select: { nome_tipo_servico: true } },
       },
-      orderBy: {
-        data_efetiva_saida: "asc",
-      },
+      orderBy: [{ data_efetiva_saida: "asc" }, { data_entrada: "asc" }],
     });
 
     const totalFaturado = servicosFaturados.reduce((acc, servico) => acc + (servico.valor_servico || 0), 0);
@@ -68,7 +72,7 @@ export async function GET(request: NextRequest) {
       let csvData = "OS;Data Saida;Cliente;Tipo Pessoa;Email Cliente;Tipo Servico;Valor Servico\n";
       servicosFaturados.forEach(s => {
         const clienteNome = s.cliente?.tipo_pessoa === "FISICA" ? s.cliente?.nome_completo : s.cliente?.razao_social;
-        csvData += `${s.id_servico};${new Date(s.data_efetiva_saida!).toLocaleDateString()};${clienteNome || "N/A"};${s.cliente?.tipo_pessoa || "N/A"};${s.cliente?.email || "N/A"};${s.tipo_servico?.nome_tipo_servico || "N/A"};${s.valor_servico?.toFixed(2) || "0.00"}\n`;
+        csvData += `${s.id_servico};${new Date(s.data_efetiva_saida ?? s.data_entrada).toLocaleDateString()};${clienteNome || "N/A"};${s.cliente?.tipo_pessoa || "N/A"};${s.cliente?.email || "N/A"};${s.tipo_servico?.nome_tipo_servico || "N/A"};${s.valor_servico?.toFixed(2) || "0.00"}\n`;
       });
       csvData += `\nTotal Faturado;;;;;;R$ ${totalFaturado.toFixed(2)}\n`;
       return new NextResponse(csvData, {
@@ -128,7 +132,7 @@ export async function GET(request: NextRequest) {
           const clienteNome = s.cliente?.tipo_pessoa === "FISICA" ? s.cliente?.nome_completo : s.cliente?.razao_social;
           const row = [
             s.id_servico.substring(0, 10) || '',
-            s.data_efetiva_saida ? new Date(s.data_efetiva_saida).toLocaleDateString() : '',
+            new Date(s.data_efetiva_saida ?? s.data_entrada).toLocaleDateString(),
             clienteNome || '',
             s.cliente?.tipo_pessoa || '',
             s.tipo_servico?.nome_tipo_servico || '',

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { STATUS_FECHADO } from "@/lib/status";
 
 // Reutilizando o schema de atualização para PUT, pois GET e DELETE não têm body
 const servicoUpdateSchema = z.object({
@@ -113,21 +114,37 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
       return NextResponse.json({ error: "Serviço não encontrado." }, { status: 404 });
     }
 
-    // Lógica para histórico de status
-    if (data.id_status_atual && data.id_status_atual !== servicoAtual.id_status_atual) {
-      await prisma.historicoServico.create({
-        data: {
-          id_servico: id_servico,
-          id_status_anterior: servicoAtual.id_status_atual,
-          id_status_novo: data.id_status_atual,
-          observacao: body.observacao_mudanca_status || "Status alterado via API", // Opcional: permitir uma observação específica para a mudança
-        },
+    const mudouStatus = !!data.id_status_atual && data.id_status_atual !== servicoAtual.id_status_atual;
+    const dadosAtualizacao: typeof data = { ...data };
+
+    // Ao fechar a OS sem informar a data de saída, registra o momento do fechamento.
+    if (mudouStatus && !data.data_efetiva_saida && !servicoAtual.data_efetiva_saida) {
+      const statusNovo = await prisma.statusServico.findUnique({
+        where: { id_status_servico: data.id_status_atual! },
+        select: { nome_status: true },
       });
+      if (statusNovo?.nome_status === STATUS_FECHADO) {
+        dadosAtualizacao.data_efetiva_saida = new Date().toISOString();
+      }
     }
 
-    const servicoAtualizado = await prisma.servico.update({
-      where: { id_servico },
-      data: data,
+    // Histórico e atualização na mesma transação, para não ficar um sem o outro.
+    const servicoAtualizado = await prisma.$transaction(async (tx) => {
+      if (mudouStatus) {
+        await tx.historicoServico.create({
+          data: {
+            id_servico: id_servico,
+            id_status_anterior: servicoAtual.id_status_atual,
+            id_status_novo: data.id_status_atual!,
+            observacao: body.observacao_mudanca_status || "Status alterado via API", // Opcional: permitir uma observação específica para a mudança
+          },
+        });
+      }
+
+      return tx.servico.update({
+        where: { id_servico },
+        data: dadosAtualizacao,
+      });
     });
 
     return NextResponse.json(servicoAtualizado);

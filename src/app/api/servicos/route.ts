@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
+import { STATUS_PENDENTE } from "@/lib/status";
 
 const servicoSchema = z.object({
   id_cliente: z.string().cuid({ message: "ID de cliente inválido." }),
@@ -48,7 +49,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Tipo de serviço não encontrado." }, { status: 404 });
     }
     const statusInicial = await prisma.statusServico.findFirst({
-      where: { nome_status: "Pendente" }, // Ou buscar por uma flag/ordem específica
+      where: { nome_status: STATUS_PENDENTE },
     });
     if (!statusInicial) {
       return NextResponse.json({ error: "Status inicial 'Pendente' não encontrado. Configure os status primeiro." }, { status: 500 });
@@ -57,32 +58,37 @@ export async function POST(request: NextRequest) {
     const { recorrente, quantidade_repeticoes, ...dadosServico } = data;
     const totalRecorrencias = recorrente ? (quantidade_repeticoes ?? 0) + 1 : undefined;
     const dataEntrada = new Date();
+    const idStatusInicial = statusInicial.id_status_servico;
 
-    const novoServico = await prisma.servico.create({
-      data: {
-        ...dadosServico,
-        id_status_atual: statusInicial.id_status_servico, // Garante que o status inicial seja "Pendente"
-        data_entrada: dataEntrada,
-        recorrente: !!recorrente,
-        numero_recorrencia: recorrente ? 1 : undefined,
-        total_recorrencias: totalRecorrencias,
-      },
-    });
+    // Tudo em uma única transação: se algo falhar, nenhuma OS, repetição ou histórico fica pela metade.
+    const novoServico = await prisma.$transaction(async (tx) => {
+      const servico = await tx.servico.create({
+        data: {
+          ...dadosServico,
+          id_status_atual: idStatusInicial, // Garante que o status inicial seja "Pendente"
+          data_entrada: dataEntrada,
+          // A OS acabou de ser aberta: ainda não saiu. O valor explícito evita o DEFAULT now() do banco.
+          data_efetiva_saida: null,
+          recorrente: !!recorrente,
+          numero_recorrencia: recorrente ? 1 : undefined,
+          total_recorrencias: totalRecorrencias,
+        },
+      });
 
-    // Cria o primeiro registro no histórico
-    await prisma.historicoServico.create({
-      data: {
-        id_servico: novoServico.id_servico,
-        id_status_novo: statusInicial.id_status_servico,
-        observacao: "Serviço criado",
-      },
-    });
+      // Cria o primeiro registro no histórico
+      await tx.historicoServico.create({
+        data: {
+          id_servico: servico.id_servico,
+          id_status_novo: idStatusInicial,
+          observacao: "Serviço criado",
+        },
+      });
 
-    // Gera os lançamentos das repetições futuras (meses seguintes) para a mesma cobrança
-    if (recorrente && quantidade_repeticoes && quantidade_repeticoes >= 1) {
-      for (let i = 1; i <= quantidade_repeticoes; i++) {
-        const repeticao = await prisma.servico.create({
-          data: {
+      // Gera os lançamentos das repetições futuras (meses seguintes) de uma vez só
+      if (recorrente && quantidade_repeticoes && quantidade_repeticoes >= 1) {
+        const dadosRepeticoes = Array.from({ length: quantidade_repeticoes }, (_, indice) => {
+          const i = indice + 1;
+          return {
             id_cliente: dadosServico.id_cliente,
             id_tipo_servico: dadosServico.id_tipo_servico,
             descricao_problema: dadosServico.descricao_problema,
@@ -92,29 +98,37 @@ export async function POST(request: NextRequest) {
             equipamento_num_serie: dadosServico.equipamento_num_serie,
             data_entrada: adicionarMeses(dataEntrada, i),
             data_previsao_saida: dadosServico.data_previsao_saida
-              ? adicionarMeses(new Date(dadosServico.data_previsao_saida), i).toISOString()
+              ? adicionarMeses(new Date(dadosServico.data_previsao_saida), i)
               : null,
+            data_efetiva_saida: null,
             valor_servico: dadosServico.valor_servico,
             valor_pecas: dadosServico.valor_pecas,
             valor_mao_de_obra: dadosServico.valor_mao_de_obra,
             observacoes_internas: dadosServico.observacoes_internas,
-            id_status_atual: statusInicial.id_status_servico,
+            id_status_atual: idStatusInicial,
             recorrente: true,
-            id_servico_origem: novoServico.id_servico,
+            id_servico_origem: servico.id_servico,
             numero_recorrencia: i + 1,
             total_recorrencias: totalRecorrencias,
-          },
+          };
         });
 
-        await prisma.historicoServico.create({
-          data: {
+        const repeticoes = await tx.servico.createManyAndReturn({
+          data: dadosRepeticoes,
+          select: { id_servico: true, numero_recorrencia: true },
+        });
+
+        await tx.historicoServico.createMany({
+          data: repeticoes.map((repeticao) => ({
             id_servico: repeticao.id_servico,
-            id_status_novo: statusInicial.id_status_servico,
-            observacao: `Serviço gerado automaticamente (repetição ${i + 1}/${totalRecorrencias} da cobrança recorrente)`,
-          },
+            id_status_novo: idStatusInicial,
+            observacao: `Serviço gerado automaticamente (repetição ${repeticao.numero_recorrencia}/${totalRecorrencias} da cobrança recorrente)`,
+          })),
         });
       }
-    }
+
+      return servico;
+    });
 
     return NextResponse.json(novoServico, { status: 201 });
   } catch (error) {

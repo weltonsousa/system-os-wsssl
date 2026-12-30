@@ -114,6 +114,10 @@ model Servico {
 
   historico HistoricoServico[]
 
+  @@index([id_cliente])
+  @@index([id_tipo_servico])
+  @@index([id_status_atual])
+  @@index([id_servico_origem])
   @@map("servicos")
 }
 
@@ -129,6 +133,9 @@ model HistoricoServico {
   observacao           String?
   // id_usuario_alteracao String?
 
+  @@index([id_servico])
+  @@index([id_status_anterior])
+  @@index([id_status_novo])
   @@map("historico_servico")
 }
 
