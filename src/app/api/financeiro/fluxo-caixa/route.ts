@@ -101,7 +101,7 @@ export async function GET(request: NextRequest) {
     const soma = (campo: keyof Omit<Dia, "dia">) => somarValores(lista.map((d) => d[campo]));
     const atrasado = (tipo: "PAGAR" | "RECEBER") => {
       const g = atrasadosAntes.find((a) => a.tipo === tipo);
-      return { valor: g?._sum.valor?.toNumber() ?? 0, quantidade: g?._count ?? 0 };
+      return { valor: Number(g?._sum.valor ?? 0), quantidade: g?._count ?? 0 };
     };
 
     return NextResponse.json({
