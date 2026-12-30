@@ -282,7 +282,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
       {/* Menu do celular */}
       {menuCelular && (
         <div className="lg:hidden fixed inset-0 z-50">
-          <div className="absolute inset-0 bg-slate-900/50" onClick={() => setMenuCelular(false)} />
+          <div className="absolute inset-0 bg-black/50" onClick={() => setMenuCelular(false)} />
           <aside className="animar-entrada absolute inset-y-0 left-0 w-72 flex flex-col bg-gradient-to-b from-brand-900 to-brand-950">
             <div className="flex items-center justify-between px-3">
               <Marca recolhido={false} />

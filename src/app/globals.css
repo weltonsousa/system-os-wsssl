@@ -184,6 +184,7 @@ body {
 }
 
 /* Textos escuros das cores de alerta ficam claros para ler no fundo escuro. */
+.dark .text-brand-500,
 .dark .text-brand-600,
 .dark .text-brand-700,
 .dark .text-brand-800 { color: var(--color-brand-300); }

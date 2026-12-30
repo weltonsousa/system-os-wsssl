@@ -96,7 +96,7 @@ export default function StatusServicoPage() {
             name="status_filter"
             value={statusFilter}
             onChange={handleStatusFilterChange}
-            className="border p-2 rounded w-full md:w-1/4 hover:bg-slate-700 hover:text-white"
+            className="border p-2 rounded w-full md:w-1/4"
           >
             <option value="" >Todos os Status</option>
             {statusServico.map(status => (
@@ -105,7 +105,7 @@ export default function StatusServicoPage() {
               </option>
             ))}
           </select>
-          <button type="submit" className="bg-slate-500 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded">
+          <button type="submit" className="bg-brand-600 hover:bg-brand-700 text-white font-bold py-2 px-4 rounded">
             Buscar
           </button>
         </form>
@@ -117,19 +117,19 @@ export default function StatusServicoPage() {
           <p>Nenhuma status de serviço encontrada.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full bg-white shadow-md rounded-lg">
-              <thead className="bg-slate-400">
+            <table className="min-w-full text-sm">
+              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
-                  <th className="py-3 px-4 text-left text-black">Status</th>
-                  <th className="py-3 px-4 text-left text-black">Ações</th>
+                  <th className="py-3 px-4 text-left">Status</th>
+                  <th className="py-3 px-4 text-left">Ações</th>
                 </tr>
               </thead>
               <tbody>
                 {statusServico.map((statu) => (
-                  <tr key={statu.id_status_servico} className="border-b hover:bg-slate-50">
-                    <td className="py-3 px-4 text-black">{statu.nome_status}</td>
-                    {/* <td className="py-3 px-4 text-black">{statu.descricao}</td> */}
-                    <td className="py-3 px-4 text-black">
+                  <tr key={statu.id_status_servico} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                    <td className="py-3 px-4 text-slate-900">{statu.nome_status}</td>
+                    {/* <td className="py-3 px-4 text-slate-900">{statu.descricao}</td> */}
+                    <td className="py-3 px-4 text-slate-900">
                       <Link href={`/configuracao/status-servico/${statu.id_status_servico}`} className="text-brand-500 hover:underline mr-2">
                         Editar
                       </Link>

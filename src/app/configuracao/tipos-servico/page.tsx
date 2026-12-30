@@ -96,7 +96,7 @@ export default function TiposServicoPage() {
             name="status_filter"
             value={statusFilter}
             onChange={handleStatusFilterChange}
-            className="border p-2 rounded w-full md:w-1/4 hover:bg-slate-700 hover:text-white"
+            className="border p-2 rounded w-full md:w-1/4"
           >
             <option value="" >Todos os Tipos de Serviço</option>
             {tiposServico.map(tipos => (
@@ -105,7 +105,7 @@ export default function TiposServicoPage() {
               </option>
             ))}
           </select>
-          <button type="submit" className="bg-slate-500 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded">
+          <button type="submit" className="bg-brand-600 hover:bg-brand-700 text-white font-bold py-2 px-4 rounded">
             Buscar
           </button>
         </form>
@@ -117,19 +117,19 @@ export default function TiposServicoPage() {
           <p>Nenhum tipo de serviço encontrada.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="min-w-full bg-white shadow-md rounded-lg">
-              <thead className="bg-slate-400">
+            <table className="min-w-full text-sm">
+              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
                 <tr>
-                  <th className="py-3 px-4 text-left text-black">Nome</th>
-                  <th className="py-3 px-4 text-left text-black">Descrição</th>
-                  <th className="py-3 px-4 text-left text-black">Ações</th>
+                  <th className="py-3 px-4 text-left">Nome</th>
+                  <th className="py-3 px-4 text-left">Descrição</th>
+                  <th className="py-3 px-4 text-left">Ações</th>
                 </tr>
               </thead>
               <tbody>
                 {tiposServico.map((tipo) => (
-                  <tr key={tipo.id_tipo_servico} className="border-b hover:bg-slate-50">
-                    <td className="py-3 px-4 text-black">{tipo.nome_tipo_servico}</td>
-                    <td className="py-3 px-4 text-black">{tipo.descricao}</td>
+                  <tr key={tipo.id_tipo_servico} className="border-b border-slate-100 hover:bg-slate-50 transition-colors">
+                    <td className="py-3 px-4 text-slate-900">{tipo.nome_tipo_servico}</td>
+                    <td className="py-3 px-4 text-slate-900">{tipo.descricao}</td>
                     <td className="py-3 px-4">
                       <Link href={`/configuracao/tipos-servico/${tipo.id_tipo_servico}`} className="text-brand-500 hover:underline mr-2">
                         Editar

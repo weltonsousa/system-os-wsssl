@@ -48,7 +48,7 @@ export default function RegisterPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-100">
       <form onSubmit={handleSubmit} className="bg-white p-8 rounded shadow-md w-80">
-        <h2 className="text-2xl font-bold mb-6 text-center text-black">Registrar</h2>
+        <h2 className="text-2xl font-bold mb-6 text-center text-slate-900">Registrar</h2>
         {error && <div className="mb-4 text-red-500">{error}</div>}
         {success && <div className="mb-4 text-green-600">{success}</div>}
         <div className="mb-4">

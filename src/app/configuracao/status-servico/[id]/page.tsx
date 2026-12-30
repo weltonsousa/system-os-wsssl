@@ -141,12 +141,12 @@ export default function StatusServicoDetailPage() {
 
           <div>
             <label htmlFor="nome_status" className="block text-sm font-medium text-slate-700">Nome</label>
-            <input type="text" id="nome_status" {...register("nome_status")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-black" />
+            <input type="text" id="nome_status" {...register("nome_status")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900" />
             {errors.nome_status && <p className="text-red-500 text-xs mt-1">{errors.nome_status.message}</p>}
           </div>
           <div>
             <label htmlFor="descricao" className="block text-sm font-medium text-slate-700">Descrição</label>
-            <input type="text" id="descricao" {...register("descricao")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-black" />
+            <input type="text" id="descricao" {...register("descricao")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900" />
             {errors.descricao && <p className="text-red-500 text-xs mt-1">{errors.descricao.message}</p>}
           </div>
 

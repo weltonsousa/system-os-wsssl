@@ -141,12 +141,12 @@ export default function TipoServicoDetailPage() {
 
           <div>
             <label htmlFor="nome_tipo_servico" className="block text-sm font-medium text-slate-700">Nome</label>
-            <input type="text" id="nome_tipo_servico" {...register("nome_tipo_servico")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-black" />
+            <input type="text" id="nome_tipo_servico" {...register("nome_tipo_servico")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900" />
             {errors.nome_tipo_servico && <p className="text-red-500 text-xs mt-1">{errors.nome_tipo_servico.message}</p>}
           </div>
           <div>
             <label htmlFor="descricao" className="block text-sm font-medium text-slate-700">Descrição</label>
-            <input type="text" id="descricao" {...register("descricao")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-black" />
+            <input type="text" id="descricao" {...register("descricao")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900" />
             {errors.descricao && <p className="text-red-500 text-xs mt-1">{errors.descricao.message}</p>}
           </div>
 

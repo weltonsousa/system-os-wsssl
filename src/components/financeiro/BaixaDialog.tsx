@@ -51,7 +51,7 @@ export default function BaixaDialog({ lancamento, contas, onFechar, onConcluir, 
   const verbo = lancamento.tipo === "PAGAR" ? "pagamento" : "recebimento";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4" onClick={onFechar}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onFechar}>
       <div className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true">
         <h2 className="text-lg font-semibold text-slate-800">Registrar {verbo}</h2>
         <p className="text-sm text-slate-600 mt-1">
