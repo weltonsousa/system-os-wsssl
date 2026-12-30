@@ -58,7 +58,7 @@ export default function Login() {
           className="absolute -left-24 bottom-0 w-80 h-80 rounded-full bg-brand-300/10 blur-3xl"
         />
         <div className="relative flex items-center gap-3">
-          <span className="grid place-items-center w-11 h-11 rounded-xl bg-white overflow-hidden">
+          <span className="grid place-items-center w-11 h-11 rounded-xl bg-[#ffffff] overflow-hidden">
             <Image src="/logo2.png" alt="" width={44} height={44} className="scale-150" />
           </span>
           <span className="leading-tight">

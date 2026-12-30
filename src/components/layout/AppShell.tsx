@@ -15,9 +15,13 @@ import {
   ChevronDoubleLeftIcon,
   ChevronDoubleRightIcon,
   ArrowRightStartOnRectangleIcon,
+  SunIcon,
+  MoonIcon,
+  ComputerDesktopIcon,
 } from "@heroicons/react/24/outline";
 import { createClient } from "@/utils/supabase/client";
 import { MENU, ROTAS_SEM_MENU, itemAtivo } from "./menu";
+import { CHAVE_TEMA, aplicarTema, type Tema } from "./tema";
 
 const CHAVE_RECOLHIDO = "wss:menu-recolhido";
 
@@ -30,7 +34,7 @@ function iniciais(nome: string) {
 function Marca({ recolhido }: { recolhido: boolean }) {
   return (
     <Link href="/painel" className="flex items-center gap-3 px-2 h-16 shrink-0" title="WSS Service Solutions">
-      <span className="grid place-items-center w-9 h-9 rounded-xl bg-white shadow-card shrink-0 overflow-hidden">
+      <span className="grid place-items-center w-9 h-9 rounded-xl bg-[#ffffff] shadow-card shrink-0 overflow-hidden">
         <Image src="/logo2.png" alt="" width={36} height={36} className="scale-150" />
       </span>
       {!recolhido && (
@@ -140,6 +144,45 @@ function MenuUsuario({ user }: { user: User | null }) {
         </div>
       )}
     </div>
+  );
+}
+
+const PROXIMO_TEMA: Record<Tema, Tema> = { claro: "escuro", escuro: "sistema", sistema: "claro" };
+const NOME_TEMA: Record<Tema, string> = { claro: "Tema claro", escuro: "Tema escuro", sistema: "Tema do aparelho" };
+
+function BotaoTema() {
+  const [tema, setTema] = useState<Tema>("sistema");
+
+  useEffect(() => {
+    const salvo = (localStorage.getItem(CHAVE_TEMA) as Tema | null) ?? "sistema";
+    setTema(salvo);
+    // No modo "sistema", acompanha a troca de claro/escuro do aparelho.
+    const consulta = window.matchMedia("(prefers-color-scheme: dark)");
+    const aoMudar = () => {
+      if ((localStorage.getItem(CHAVE_TEMA) ?? "sistema") === "sistema") aplicarTema("sistema");
+    };
+    consulta.addEventListener("change", aoMudar);
+    return () => consulta.removeEventListener("change", aoMudar);
+  }, []);
+
+  const trocar = () => {
+    const novo = PROXIMO_TEMA[tema];
+    localStorage.setItem(CHAVE_TEMA, novo);
+    aplicarTema(novo);
+    setTema(novo);
+  };
+
+  const Icone = tema === "claro" ? SunIcon : tema === "escuro" ? MoonIcon : ComputerDesktopIcon;
+  return (
+    <button
+      type="button"
+      onClick={trocar}
+      title={`${NOME_TEMA[tema]} (clique para trocar)`}
+      aria-label={`${NOME_TEMA[tema]}. Trocar tema`}
+      className="grid place-items-center w-9 h-9 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+    >
+      <Icone className="w-5 h-5" />
+    </button>
   );
 }
 
@@ -277,6 +320,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
                 <PlusIcon className="w-4 h-4" />
                 <span>Nova OS</span>
               </Link>
+              <BotaoTema />
               <MenuUsuario user={user} />
             </div>
           </div>

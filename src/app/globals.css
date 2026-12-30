@@ -127,3 +127,77 @@ h6 {
 .animar-entrada {
   animation: surgir 180ms ease-out both;
 }
+
+/* ---------------------------------------------------------------------------
+   Modo escuro. A classe "dark" vai no <html> (botão claro/escuro no topo).
+   Em vez de reescrever cada tela, os tons de cinza (slate) se invertem e as
+   superfícies brancas viram superfícies escuras. Os botões na cor da marca e
+   a barra lateral ficam iguais nos dois modos.
+   --------------------------------------------------------------------------- */
+.dark {
+  color-scheme: dark;
+  --background: #0a1020;
+  --foreground: #eef2f6;
+  --superficie: #0f172a;
+
+  --color-slate-50: #141e33;
+  --color-slate-100: #1b263b;
+  --color-slate-200: #263349;
+  --color-slate-300: #354359;
+  --color-slate-400: #5f6f86;
+  --color-slate-500: #8796ab;
+  --color-slate-600: #a9b5c5;
+  --color-slate-700: #c4cdd9;
+  --color-slate-800: #dbe2ea;
+  --color-slate-900: #eef2f6;
+  --color-slate-950: #f8fafc;
+
+  /* Tons claros da marca e dos alertas viram fundos escuros com um toque da cor. */
+  --color-brand-50: #172330;
+  --color-brand-100: #1d2c3a;
+  --color-brand-200: #2d4153;
+  --color-emerald-50: #0c2a23;
+  --color-emerald-100: #11392f;
+  --color-rose-50: #2d1219;
+  --color-rose-100: #3d1620;
+  --color-red-50: #2d1215;
+  --color-red-100: #3d171b;
+  --color-amber-50: #2b1f0a;
+  --color-amber-100: #3a2a0e;
+  --color-sky-50: #0b2333;
+  --color-sky-100: #0f2f44;
+
+  --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 0 0 1px rgb(255 255 255 / 0.02);
+  --shadow-elevado: 0 12px 32px -12px rgb(0 0 0 / 0.6);
+}
+
+.dark .bg-white,
+.dark .bg-white\/50,
+.dark .bg-white\/80,
+.dark .bg-white\/85 {
+  background-color: var(--superficie);
+}
+.dark .bg-white\/85 {
+  background-color: rgb(15 23 42 / 0.85);
+}
+
+/* Textos escuros das cores de alerta ficam claros para ler no fundo escuro. */
+.dark .text-brand-600,
+.dark .text-brand-700,
+.dark .text-brand-800 { color: var(--color-brand-300); }
+.dark .text-emerald-700,
+.dark .text-emerald-800,
+.dark .text-emerald-900 { color: #6ee7b7; }
+.dark .text-emerald-600 { color: #34d399; }
+.dark .text-rose-600,
+.dark .text-rose-700,
+.dark .text-rose-800,
+.dark .text-rose-900,
+.dark .text-red-600 { color: #fb7185; }
+.dark .text-amber-600,
+.dark .text-amber-700,
+.dark .text-amber-900 { color: #fcd34d; }
+.dark .text-sky-700,
+.dark .text-sky-800 { color: #7dd3fc; }
+
+.dark .grayscale { filter: none; }
