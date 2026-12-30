@@ -59,22 +59,22 @@ export default function Login() {
         />
         <div className="relative flex items-center gap-3">
           <span className="grid place-items-center w-11 h-11 rounded-xl bg-[#ffffff] overflow-hidden">
-            <Image src="/logo2.png" alt="" width={44} height={44} className="scale-150" />
+            <Image src="/logo-icone.png" alt="" width={44} height={44} />
           </span>
           <span className="leading-tight">
             <span className="block font-display text-lg font-semibold text-white">WSS Service</span>
-            <span className="block text-[11px] uppercase tracking-[0.2em] text-brand-200">Solutions</span>
+            <span className="block text-[11px] uppercase tracking-[0.2em] text-white/60">Solutions</span>
           </span>
         </div>
         <div className="relative max-w-md space-y-4">
           <h1 className="font-display text-4xl font-semibold leading-tight text-white">
             Ordens de serviço, vendas e financeiro num só lugar.
           </h1>
-          <p className="text-brand-100/80">
+          <p className="text-white/75">
             Acompanhe cada atendimento do equipamento à entrega, e veja o que entra e sai do caixa da empresa.
           </p>
         </div>
-        <p className="relative text-xs text-brand-200/70">© {new Date().getFullYear()} WSS Service Solutions</p>
+        <p className="relative text-xs text-white/50">© {new Date().getFullYear()} WSS Service Solutions</p>
       </section>
 
       <section className="flex items-center justify-center p-6 sm:p-12 bg-white">

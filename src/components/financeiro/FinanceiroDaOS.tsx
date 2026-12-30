@@ -70,17 +70,17 @@ export default function FinanceiroDaOS({ servico }: { servico: Servico }) {
 
   return (
     <div className="space-y-6 pt-4">
-      <div className="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-100 dark:border-slate-800/60">
-        <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-3">Contas a receber desta OS</h2>
+      <div className="bg-slate-50 p-5 rounded-xl border border-slate-100">
+        <h2 className="text-lg font-semibold text-slate-800 mb-3">Contas a receber desta OS</h2>
         {lancamentos === null ? (
           <p className="text-sm text-slate-500">Carregando...</p>
         ) : lancamentos.length === 0 ? (
           <p className="text-sm text-slate-500 italic">Nenhuma conta a receber lançada para esta OS.</p>
         ) : (
-          <ul className="divide-y divide-slate-200 dark:divide-slate-700/60 text-sm">
+          <ul className="divide-y divide-slate-200 text-sm">
             {lancamentos.map((l) => (
               <li key={l.id_lancamento} className="py-2 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-slate-700 dark:text-slate-300">
+                <span className="text-slate-700">
                   {l.parcela ? `Parcela ${l.parcela}/${l.total_parcelas} · ` : ""}vence {formatarData(l.data_vencimento)} · {formatarMoeda(l.valor)}
                 </span>
                 <span className="flex items-center gap-3">

@@ -164,7 +164,7 @@ export default function EditarServicoPage() {
     }
   };
 
-  const inputClassName = "mt-1 block w-full shadow-sm sm:text-sm border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:ring-brand-500 focus:border-brand-500 bg-slate-50 dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-brand-400 dark:focus:border-brand-400 dark:placeholder-slate-500 transition-colors";
+  const inputClassName = "mt-1 block w-full shadow-sm sm:text-sm border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:ring-brand-500 focus:border-brand-500 bg-slate-50 transition-colors";
 
   const tabs: TabItem[] = [
     {
@@ -261,7 +261,7 @@ export default function EditarServicoPage() {
       icon: CurrencyDollarIcon,
       content: (
         <div className="space-y-4 pt-2">
-          <h2 className="text-md font-semibold text-slate-800 dark:text-slate-200">Datas e Prazos</h2>
+          <h2 className="text-md font-semibold text-slate-800">Datas e Prazos</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field id="data_previsao_saida" label="Data de Previsão de Saída" error={errors.data_previsao_saida?.message}>
               <input type="date" id="data_previsao_saida" {...register("data_previsao_saida")} className={inputClassName} />
@@ -274,11 +274,11 @@ export default function EditarServicoPage() {
             </Field>
           </div>
 
-          <hr className="border-slate-200 dark:border-slate-800 my-4" />
-          <h2 className="text-md font-semibold text-slate-800 dark:text-slate-200">Valores</h2>
+          <hr className="border-slate-200 my-4" />
+          <h2 className="text-md font-semibold text-slate-800">Valores</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Field id="valor_servico" label="Valor Total (R$)" error={errors.valor_servico?.message} helper="Calculado automaticamente (Peças + Mão de Obra)">
-              <input type="number" step="0.01" id="valor_servico" {...register("valor_servico", { valueAsNumber: true })} readOnly className={`${inputClassName} bg-slate-100 dark:bg-slate-800 cursor-not-allowed`} placeholder="0.00" />
+              <input type="number" step="0.01" id="valor_servico" {...register("valor_servico", { valueAsNumber: true })} readOnly className={`${inputClassName} bg-slate-100 cursor-not-allowed`} placeholder="0.00" />
             </Field>
             <Field id="valor_pecas" label="Valor das Peças (R$)" error={errors.valor_pecas?.message}>
               <input type="number" step="0.01" id="valor_pecas" {...register("valor_pecas", { valueAsNumber: true })} className={inputClassName} placeholder="0.00" />
@@ -288,8 +288,8 @@ export default function EditarServicoPage() {
             </Field>
           </div>
 
-          <hr className="border-slate-200 dark:border-slate-800 my-4" />
-          <h2 className="text-md font-semibold text-slate-800 dark:text-slate-200">Diagnóstico e Observações</h2>
+          <hr className="border-slate-200 my-4" />
+          <h2 className="text-md font-semibold text-slate-800">Diagnóstico e Observações</h2>
           <div className="grid grid-cols-1 gap-4">
             <Field id="descricao_solucao" label="Descrição da Solução Aplicada" error={errors.descricao_solucao?.message}>
               <textarea id="descricao_solucao" {...register("descricao_solucao")} rows={3} className={inputClassName} placeholder="O que foi feito para solucionar o problema..." />
@@ -308,7 +308,7 @@ export default function EditarServicoPage() {
       <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl flex items-center justify-center min-h-[50vh]">
         <div className="flex flex-col items-center gap-4">
           <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-slate-500 dark:text-slate-400 font-medium">Carregando dados da OS...</p>
+          <p className="text-slate-500 font-medium">Carregando dados da OS...</p>
         </div>
       </div>
     );
@@ -317,7 +317,7 @@ export default function EditarServicoPage() {
   if (error && !isSubmitting) {
     return (
       <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl">
-        <div className="text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-400 p-4 rounded-lg border border-red-200 dark:border-red-500/20 mb-6 flex items-center gap-3">
+        <div className="text-red-600 bg-red-50 p-4 rounded-lg border border-red-200 mb-6 flex items-center gap-3">
           <p className="text-sm font-medium">Erro: {error}</p>
         </div>
       </div>
@@ -326,20 +326,20 @@ export default function EditarServicoPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl flex-1">
-      <div className="bg-white/80 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-4 sm:p-8 transition-colors">
+      <div className="bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-8 transition-colors">
         <div className="mb-6 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
               Editar Ordem de Serviço
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 font-mono">
+            <p className="text-sm text-slate-500 mt-1 font-mono">
               OS: {servicoId?.substring(0, 8)}...
             </p>
           </div>
         </div>
 
         {error && (
-          <div className="text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-400 p-4 rounded-lg border border-red-200 dark:border-red-500/20 mb-6 flex items-center gap-3">
+          <div className="text-red-600 bg-red-50 p-4 rounded-lg border border-red-200 mb-6 flex items-center gap-3">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
             </svg>
@@ -350,18 +350,18 @@ export default function EditarServicoPage() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           <Tabs tabs={tabs} />
 
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-6 mt-6 border-t border-slate-100">
             <button
               type="button"
               onClick={() => router.push(`/servicos/${servicoId}`)}
-              className="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-medium py-2.5 px-6 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 w-full sm:w-auto text-sm"
+              className="bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 font-medium py-2.5 px-6 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 w-full sm:w-auto text-sm"
               disabled={isSubmitting}
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="bg-brand-600 dark:bg-brand-500 hover:bg-brand-700 dark:hover:bg-brand-600 text-white font-medium py-2.5 px-6 rounded-lg disabled:opacity-50 transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 w-full sm:w-auto text-sm"
+              className="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2.5 px-6 rounded-lg disabled:opacity-50 transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 w-full sm:w-auto text-sm"
               disabled={isSubmitting}
             >
               {isSubmitting ? "Salvando..." : "Salvar Alterações"}

@@ -35,7 +35,7 @@ function Marca({ recolhido }: { recolhido: boolean }) {
   return (
     <Link href="/painel" className="flex items-center gap-3 px-2 h-16 shrink-0" title="WSS Service Solutions">
       <span className="grid place-items-center w-9 h-9 rounded-xl bg-[#ffffff] shadow-card shrink-0 overflow-hidden">
-        <Image src="/logo2.png" alt="" width={36} height={36} className="scale-150" />
+        <Image src="/logo-icone.png" alt="" width={36} height={36} />
       </span>
       {!recolhido && (
         <span className="leading-tight">
@@ -72,7 +72,7 @@ function Navegacao({ recolhido, aoNavegar }: { recolhido: boolean; aoNavegar?: (
                     className={`group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 ${
                       ativo
                         ? "bg-white/12 text-white shadow-[inset_2px_0_0_0_var(--color-brand-300)]"
-                        : "text-brand-100/80 hover:bg-white/6 hover:text-white"
+                        : "text-white/75 hover:bg-white/6 hover:text-white"
                     } ${recolhido ? "justify-center" : ""}`}
                   >
                     <Icone className={`w-5 h-5 shrink-0 ${ativo ? "text-white" : "text-brand-300 group-hover:text-white"}`} />
@@ -271,7 +271,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={alternar}
-          className="m-3 flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-brand-200 hover:bg-white/6 hover:text-white transition-colors"
+          className="m-3 flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-white/60 hover:bg-white/6 hover:text-white transition-colors"
           title={recolhido ? "Abrir menu" : "Recolher menu"}
         >
           {recolhido ? <ChevronDoubleRightIcon className="w-4 h-4" /> : <ChevronDoubleLeftIcon className="w-4 h-4" />}
@@ -289,7 +289,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setMenuCelular(false)}
-                className="p-2 text-brand-200 hover:text-white"
+                className="p-2 text-white/60 hover:text-white"
                 aria-label="Fechar menu"
               >
                 <XMarkIcon className="w-6 h-6" />

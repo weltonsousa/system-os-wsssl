@@ -223,7 +223,7 @@ export default function EditarClientePage() {
     }
   };
 
-  const inputClassName = "mt-1 block w-full shadow-sm sm:text-sm border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:ring-brand-500 focus:border-brand-500 bg-slate-50 dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-brand-400 dark:focus:border-brand-400 dark:placeholder-slate-500 transition-colors";
+  const inputClassName = "mt-1 block w-full shadow-sm sm:text-sm border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:ring-brand-500 focus:border-brand-500 bg-slate-50 transition-colors";
 
   const tabs: TabItem[] = [
     {
@@ -347,7 +347,7 @@ export default function EditarClientePage() {
             </Field>
           </div>
 
-          <hr className="border-slate-200 dark:border-slate-800 my-4" />
+          <hr className="border-slate-200 my-4" />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Field id="cep" label="CEP" error={errors.cep?.message}>
@@ -421,14 +421,14 @@ export default function EditarClientePage() {
             </div>
           )}
 
-          <div className="flex items-center gap-3 p-4 bg-slate-50 border border-slate-200 dark:bg-slate-800/50 dark:border-slate-700 rounded-lg">
+          <div className="flex items-center gap-3 p-4 bg-slate-50 border border-slate-200 rounded-lg">
             <input
               id="ativo"
               type="checkbox"
               {...register("ativo")}
-              className="w-5 h-5 text-brand-600 bg-white border-slate-300 rounded focus:ring-brand-600 dark:bg-slate-700 dark:border-slate-600 dark:focus:ring-brand-500"
+              className="w-5 h-5 text-brand-600 bg-white border-slate-300 rounded focus:ring-brand-600"
             />
-            <label htmlFor="ativo" className="text-sm font-medium text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+            <label htmlFor="ativo" className="text-sm font-medium text-slate-700 cursor-pointer select-none">
               Cliente Ativo
             </label>
           </div>
@@ -452,7 +452,7 @@ export default function EditarClientePage() {
       <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl flex items-center justify-center min-h-[50vh]">
         <div className="flex flex-col items-center gap-4">
           <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-slate-500 dark:text-slate-400 font-medium">Carregando formulário...</p>
+          <p className="text-slate-500 font-medium">Carregando formulário...</p>
         </div>
       </div>
     );
@@ -461,7 +461,7 @@ export default function EditarClientePage() {
   if (error && !isSubmitting && !watchedTipoPessoa) {
     return (
       <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl">
-        <div className="text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-400 p-4 rounded-lg border border-red-200 dark:border-red-500/20 mb-6 flex items-center gap-3">
+        <div className="text-red-600 bg-red-50 p-4 rounded-lg border border-red-200 mb-6 flex items-center gap-3">
           <p className="text-sm font-medium">Erro: {error}</p>
         </div>
       </div>
@@ -470,18 +470,18 @@ export default function EditarClientePage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl flex-1">
-      <div className="bg-white/80 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-4 sm:p-8 transition-colors">
+      <div className="bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-8 transition-colors">
         <div className="mb-6">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
             Editar Cliente
           </h1>
-          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             Atualize as informações do cliente nos campos abaixo.
           </p>
         </div>
 
         {error && (
-          <div className="text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-400 p-4 rounded-lg border border-red-200 dark:border-red-500/20 mb-6 flex items-center gap-3">
+          <div className="text-red-600 bg-red-50 p-4 rounded-lg border border-red-200 mb-6 flex items-center gap-3">
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
             </svg>
@@ -492,11 +492,11 @@ export default function EditarClientePage() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-8">
           <Tabs tabs={tabs} />
 
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-between items-center gap-4 pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-between items-center gap-4 pt-6 mt-6 border-t border-slate-100">
             <button
               type="button"
               onClick={handleDelete}
-              className="bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20 hover:bg-rose-100 dark:hover:bg-rose-500/20 font-medium py-2.5 px-6 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-rose-500 w-full sm:w-auto text-sm disabled:opacity-50"
+              className="bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 font-medium py-2.5 px-6 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-rose-500 w-full sm:w-auto text-sm disabled:opacity-50"
               disabled={isSubmitting}
             >
               Excluir Cliente
@@ -505,14 +505,14 @@ export default function EditarClientePage() {
               <button
                 type="button"
                 onClick={() => router.back()}
-                className="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-medium py-2.5 px-6 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 w-full sm:w-auto text-sm"
+                className="bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 font-medium py-2.5 px-6 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 w-full sm:w-auto text-sm"
                 disabled={isSubmitting}
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="bg-brand-600 dark:bg-brand-500 hover:bg-brand-700 dark:hover:bg-brand-600 text-white font-medium py-2.5 px-6 rounded-lg disabled:opacity-50 transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 w-full sm:w-auto text-sm"
+                className="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2.5 px-6 rounded-lg disabled:opacity-50 transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 w-full sm:w-auto text-sm"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Salvando..." : "Salvar Alterações"}

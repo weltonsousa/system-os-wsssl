@@ -145,7 +145,7 @@ export default function ServicoDetailPage() {
       <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl flex items-center justify-center min-h-[50vh]">
         <div className="flex flex-col items-center gap-4">
           <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-slate-500 dark:text-slate-400 font-medium">Carregando dados da OS...</p>
+          <p className="text-slate-500 font-medium">Carregando dados da OS...</p>
         </div>
       </div>
     );
@@ -154,16 +154,16 @@ export default function ServicoDetailPage() {
   if (error && !isUpdatingStatus) {
     return (
       <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl">
-        <div className="text-red-600 bg-red-50 dark:bg-red-500/10 dark:text-red-400 p-4 rounded-lg border border-red-200 dark:border-red-500/20 mb-6 flex items-center gap-3">
+        <div className="text-red-600 bg-red-50 p-4 rounded-lg border border-red-200 mb-6 flex items-center gap-3">
           <p className="text-sm font-medium">Erro: {error}</p>
         </div>
       </div>
     );
   }
 
-  if (!servico) return <p className="text-center mt-8 dark:text-slate-200">Serviço não encontrado.</p>;
+  if (!servico) return <p className="text-center mt-8">Serviço não encontrado.</p>;
 
-  const inputClassName = "mt-1 block w-full shadow-sm sm:text-sm border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:ring-brand-500 focus:border-brand-500 bg-white dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-brand-400 dark:focus:border-brand-400 transition-colors";
+  const inputClassName = "mt-1 block w-full shadow-sm sm:text-sm border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:ring-brand-500 focus:border-brand-500 bg-white transition-colors";
 
   const tabs: TabItem[] = [
     {
@@ -173,102 +173,102 @@ export default function ServicoDetailPage() {
       content: (
         <div className="space-y-6 pt-4">
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-100 dark:border-slate-800/60">
-              <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-3 flex items-center gap-2">
+            <div className="bg-slate-50 p-5 rounded-xl border border-slate-100">
+              <h2 className="text-lg font-semibold text-slate-800 mb-3 flex items-center gap-2">
                 Informações do Cliente
               </h2>
               <div className="space-y-2 text-sm">
-                <p className="text-slate-600 dark:text-slate-400">
-                  <strong className="text-slate-800 dark:text-slate-300">Nome/Razão Social:</strong> {servico.cliente?.nome_completo || servico.cliente?.razao_social}
+                <p className="text-slate-600">
+                  <strong className="text-slate-800">Nome/Razão Social:</strong> {servico.cliente?.nome_completo || servico.cliente?.razao_social}
                 </p>
-                <p className="text-slate-600 dark:text-slate-400">
-                  <strong className="text-slate-800 dark:text-slate-300">Email:</strong> {servico.cliente?.email}
+                <p className="text-slate-600">
+                  <strong className="text-slate-800">Email:</strong> {servico.cliente?.email}
                 </p>
-                <p className="text-slate-600 dark:text-slate-400">
-                  <strong className="text-slate-800 dark:text-slate-300">Telefone:</strong> {servico.cliente?.telefone_principal}
+                <p className="text-slate-600">
+                  <strong className="text-slate-800">Telefone:</strong> {servico.cliente?.telefone_principal}
                 </p>
               </div>
               <div className="mt-4">
                 <Link href={`/clientes/${servico.id_cliente}/editar`}
-                  className="text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 transition-colors">
+                  className="text-sm font-medium text-brand-600 hover:text-brand-700 transition-colors">
                   Ver/Editar Cliente &rarr;
                 </Link>
               </div>
             </div>
 
-            <div className="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-100 dark:border-slate-800/60">
-              <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-3 flex items-center gap-2">
+            <div className="bg-slate-50 p-5 rounded-xl border border-slate-100">
+              <h2 className="text-lg font-semibold text-slate-800 mb-3 flex items-center gap-2">
                 Informações do Serviço
               </h2>
               <div className="space-y-2 text-sm">
-                <p className="text-slate-600 dark:text-slate-400">
-                  <strong className="text-slate-800 dark:text-slate-300">Tipo de Serviço:</strong> {servico.tipo_servico?.nome_tipo_servico}
+                <p className="text-slate-600">
+                  <strong className="text-slate-800">Tipo de Serviço:</strong> {servico.tipo_servico?.nome_tipo_servico}
                 </p>
-                <p className="text-slate-600 dark:text-slate-400">
-                  <strong className="text-slate-800 dark:text-slate-300">Status Atual:</strong>
-                  <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300">
+                <p className="text-slate-600">
+                  <strong className="text-slate-800">Status Atual:</strong>
+                  <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
                     {servico.status_atual?.nome_status}
                   </span>
                 </p>
                 {servico.recorrente && (
-                  <p className="text-slate-600 dark:text-slate-400">
-                    <strong className="text-slate-800 dark:text-slate-300">Cobrança Recorrente:</strong>
-                    <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-100 text-brand-800 dark:bg-brand-500/20 dark:text-brand-300">
+                  <p className="text-slate-600">
+                    <strong className="text-slate-800">Cobrança Recorrente:</strong>
+                    <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-100 text-brand-800">
                       {servico.numero_recorrencia ?? "?"} de {servico.total_recorrencias ?? "?"}
                     </span>
                   </p>
                 )}
-                <p className="text-slate-600 dark:text-slate-400">
-                  <strong className="text-slate-800 dark:text-slate-300">Data de Entrada:</strong> {formatarData(servico.data_entrada!)}
+                <p className="text-slate-600">
+                  <strong className="text-slate-800">Data de Entrada:</strong> {formatarData(servico.data_entrada!)}
                 </p>
                 {servico.data_cobranca && (
-                  <p className="text-slate-600 dark:text-slate-400">
-                    <strong className="text-slate-800 dark:text-slate-300">Data da Cobrança:</strong> {formatarData(servico.data_cobranca)}
+                  <p className="text-slate-600">
+                    <strong className="text-slate-800">Data da Cobrança:</strong> {formatarData(servico.data_cobranca)}
                   </p>
                 )}
                 {servico.data_previsao_saida && (
-                  <p className="text-slate-600 dark:text-slate-400">
-                    <strong className="text-slate-800 dark:text-slate-300">Previsão de Saída:</strong> {formatarData(servico.data_previsao_saida)}
+                  <p className="text-slate-600">
+                    <strong className="text-slate-800">Previsão de Saída:</strong> {formatarData(servico.data_previsao_saida)}
                   </p>
                 )}
                 {servico.data_efetiva_saida && (
-                  <p className="text-slate-600 dark:text-slate-400">
-                    <strong className="text-slate-800 dark:text-slate-300">Data Efetiva de Saída:</strong> {formatarData(servico.data_efetiva_saida)}
+                  <p className="text-slate-600">
+                    <strong className="text-slate-800">Data Efetiva de Saída:</strong> {formatarData(servico.data_efetiva_saida)}
                   </p>
                 )}
               </div>
             </div>
           </div>
 
-          <div className="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-100 dark:border-slate-800/60">
-            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-2">Descrição do Problema</h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 whitespace-pre-wrap">{servico.descricao_problema}</p>
+          <div className="bg-slate-50 p-5 rounded-xl border border-slate-100">
+            <h2 className="text-lg font-semibold text-slate-800 mb-2">Descrição do Problema</h2>
+            <p className="text-sm text-slate-600 whitespace-pre-wrap">{servico.descricao_problema}</p>
           </div>
 
           {servico.recorrente && servico.repeticoes && servico.repeticoes.length > 0 && (
-            <div className="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-100 dark:border-slate-800/60">
-              <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-3">Lançamentos desta Cobrança Recorrente</h2>
-              <ul className="divide-y divide-slate-200 dark:divide-slate-700/60">
+            <div className="bg-slate-50 p-5 rounded-xl border border-slate-100">
+              <h2 className="text-lg font-semibold text-slate-800 mb-3">Lançamentos desta Cobrança Recorrente</h2>
+              <ul className="divide-y divide-slate-200">
                 {servico.repeticoes.map((rep) => (
                   <li key={rep.id_servico} className="py-2 flex items-center justify-between text-sm gap-3">
                     <div className="flex items-center gap-3">
-                      <span className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold ${rep.id_servico === servico.id_servico ? "bg-brand-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300"}`}>
+                      <span className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold ${rep.id_servico === servico.id_servico ? "bg-brand-600 text-white" : "bg-slate-200 text-slate-600"}`}>
                         {rep.numero_recorrencia ?? "?"}
                       </span>
-                      <span className="text-slate-600 dark:text-slate-400">
+                      <span className="text-slate-600">
                         {formatarData(rep.data_entrada)}
                       </span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
                         {rep.status_atual?.nome_status}
                       </span>
                       {rep.valor_servico ? (
-                        <span className="text-slate-600 dark:text-slate-400">R$ {rep.valor_servico.toFixed(2)}</span>
+                        <span className="text-slate-600">R$ {rep.valor_servico.toFixed(2)}</span>
                       ) : null}
                     </div>
                     {rep.id_servico === servico.id_servico ? (
-                      <span className="text-xs italic text-slate-400 dark:text-slate-500">OS atual</span>
+                      <span className="text-xs italic text-slate-400">OS atual</span>
                     ) : (
-                      <Link href={`/servicos/${rep.id_servico}`} className="text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 font-medium">
+                      <Link href={`/servicos/${rep.id_servico}`} className="text-brand-600 hover:text-brand-700 font-medium">
                         Ver OS &rarr;
                       </Link>
                     )}
@@ -286,55 +286,55 @@ export default function ServicoDetailPage() {
       icon: ComputerDesktopIcon,
       content: (
         <div className="space-y-6 pt-4">
-          <div className="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-100 dark:border-slate-800/60">
-            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-4">Detalhes do Equipamento</h2>
+          <div className="bg-slate-50 p-5 rounded-xl border border-slate-100">
+            <h2 className="text-lg font-semibold text-slate-800 mb-4">Detalhes do Equipamento</h2>
             {servico.equipamento_descricao || servico.equipamento_marca || servico.equipamento_modelo || servico.equipamento_num_serie ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 {servico.equipamento_descricao && (
-                  <p className="text-slate-600 dark:text-slate-400">
-                    <strong className="text-slate-800 dark:text-slate-300 block mb-1">Descrição:</strong>
+                  <p className="text-slate-600">
+                    <strong className="text-slate-800 block mb-1">Descrição:</strong>
                     {servico.equipamento_descricao}
                   </p>
                 )}
                 {servico.equipamento_marca && (
-                  <p className="text-slate-600 dark:text-slate-400">
-                    <strong className="text-slate-800 dark:text-slate-300 block mb-1">Marca:</strong>
+                  <p className="text-slate-600">
+                    <strong className="text-slate-800 block mb-1">Marca:</strong>
                     {servico.equipamento_marca}
                   </p>
                 )}
                 {servico.equipamento_modelo && (
-                  <p className="text-slate-600 dark:text-slate-400">
-                    <strong className="text-slate-800 dark:text-slate-300 block mb-1">Modelo:</strong>
+                  <p className="text-slate-600">
+                    <strong className="text-slate-800 block mb-1">Modelo:</strong>
                     {servico.equipamento_modelo}
                   </p>
                 )}
                 {servico.equipamento_num_serie && (
-                  <p className="text-slate-600 dark:text-slate-400">
-                    <strong className="text-slate-800 dark:text-slate-300 block mb-1">Nº de Série:</strong>
+                  <p className="text-slate-600">
+                    <strong className="text-slate-800 block mb-1">Nº de Série:</strong>
                     {servico.equipamento_num_serie}
                   </p>
                 )}
               </div>
             ) : (
-              <p className="text-sm text-slate-500 dark:text-slate-400 italic">Nenhum equipamento registrado para esta OS.</p>
+              <p className="text-sm text-slate-500 italic">Nenhum equipamento registrado para esta OS.</p>
             )}
           </div>
 
-          <div className="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-100 dark:border-slate-800/60">
-            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-2">Descrição da Solução</h2>
+          <div className="bg-slate-50 p-5 rounded-xl border border-slate-100">
+            <h2 className="text-lg font-semibold text-slate-800 mb-2">Descrição da Solução</h2>
             {servico.descricao_solucao ? (
-              <p className="text-sm text-slate-600 dark:text-slate-400 whitespace-pre-wrap">{servico.descricao_solucao}</p>
+              <p className="text-sm text-slate-600 whitespace-pre-wrap">{servico.descricao_solucao}</p>
             ) : (
-              <p className="text-sm text-slate-500 dark:text-slate-400 italic">Solução ainda não documentada.</p>
+              <p className="text-sm text-slate-500 italic">Solução ainda não documentada.</p>
             )}
           </div>
 
-          <div className="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-100 dark:border-slate-800/60">
-            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-2">Observações Internas</h2>
+          <div className="bg-slate-50 p-5 rounded-xl border border-slate-100">
+            <h2 className="text-lg font-semibold text-slate-800 mb-2">Observações Internas</h2>
             {servico.observacoes_internas ? (
-              <p className="text-sm text-slate-600 dark:text-slate-400 whitespace-pre-wrap">{servico.observacoes_internas}</p>
+              <p className="text-sm text-slate-600 whitespace-pre-wrap">{servico.observacoes_internas}</p>
             ) : (
-              <p className="text-sm text-slate-500 dark:text-slate-400 italic">Sem observações internas registrados.</p>
+              <p className="text-sm text-slate-500 italic">Sem observações internas registrados.</p>
             )}
           </div>
         </div>
@@ -346,39 +346,39 @@ export default function ServicoDetailPage() {
       icon: BanknotesIcon,
       content: (
         <div className="space-y-6 pt-4">
-          <div className="bg-slate-50 dark:bg-slate-800/40 p-5 rounded-xl border border-slate-100 dark:border-slate-800/60">
-            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-4">Valores Fechados</h2>
+          <div className="bg-slate-50 p-5 rounded-xl border border-slate-100">
+            <h2 className="text-lg font-semibold text-slate-800 mb-4">Valores Fechados</h2>
             {(servico.valor_servico || servico.valor_pecas || servico.valor_mao_de_obra) ? (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
                 {servico.valor_pecas !== null && (
-                  <div className="bg-white dark:bg-slate-800 p-4 border border-slate-200 dark:border-slate-700 rounded-lg">
-                    <p className="text-slate-500 dark:text-slate-400 mb-1">Valor das Peças</p>
-                    <p className="text-lg font-semibold text-slate-800 dark:text-slate-200">R$ {servico.valor_pecas?.toFixed(2)}</p>
+                  <div className="bg-white p-4 border border-slate-200 rounded-lg">
+                    <p className="text-slate-500 mb-1">Valor das Peças</p>
+                    <p className="text-lg font-semibold text-slate-800">R$ {servico.valor_pecas?.toFixed(2)}</p>
                   </div>
                 )}
                 {servico.valor_mao_de_obra !== null && (
-                  <div className="bg-white dark:bg-slate-800 p-4 border border-slate-200 dark:border-slate-700 rounded-lg">
-                    <p className="text-slate-500 dark:text-slate-400 mb-1">Mão de Obra</p>
-                    <p className="text-lg font-semibold text-slate-800 dark:text-slate-200">R$ {servico.valor_mao_de_obra?.toFixed(2)}</p>
+                  <div className="bg-white p-4 border border-slate-200 rounded-lg">
+                    <p className="text-slate-500 mb-1">Mão de Obra</p>
+                    <p className="text-lg font-semibold text-slate-800">R$ {servico.valor_mao_de_obra?.toFixed(2)}</p>
                   </div>
                 )}
                 {servico.valor_servico !== null && (
-                  <div className="bg-brand-50 dark:bg-brand-900/20 shadow-sm p-4 border border-brand-100 dark:border-brand-500/30 rounded-lg">
-                    <p className="text-brand-600/80 dark:text-brand-400 mb-1">Valor Total</p>
-                    <p className="text-xl font-bold text-brand-700 dark:text-brand-300">R$ {servico.valor_servico?.toFixed(2)}</p>
+                  <div className="bg-brand-50 shadow-sm p-4 border border-brand-100 rounded-lg">
+                    <p className="text-brand-600/80 mb-1">Valor Total</p>
+                    <p className="text-xl font-bold text-brand-700">R$ {servico.valor_servico?.toFixed(2)}</p>
                   </div>
                 )}
               </div>
             ) : (
-              <p className="text-sm text-slate-500 dark:text-slate-400 italic">Nenhum valor financeiro lançado nesta OS.</p>
+              <p className="text-sm text-slate-500 italic">Nenhum valor financeiro lançado nesta OS.</p>
             )}
           </div>
 
-          <div className="bg-white/50 dark:bg-slate-800/20 p-5 rounded-xl border border-slate-200 dark:border-slate-700/50">
-            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-4">Atualizar Status do Serviço</h2>
+          <div className="bg-white/50 p-5 rounded-xl border border-slate-200">
+            <h2 className="text-lg font-semibold text-slate-800 mb-4">Atualizar Status do Serviço</h2>
             <div className="flex flex-col sm:flex-row gap-3 items-end">
               <div className="flex-grow w-full">
-                <label htmlFor="novo_status" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Novo Status</label>
+                <label htmlFor="novo_status" className="block text-sm font-medium text-slate-700 mb-1">Novo Status</label>
                 <select
                   id="novo_status"
                   value={novoStatusId}
@@ -394,7 +394,7 @@ export default function ServicoDetailPage() {
                 </select>
               </div>
               <div className="flex-grow w-full">
-                <label htmlFor="observacao_mudanca_status" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Observação (Opcional)</label>
+                <label htmlFor="observacao_mudanca_status" className="block text-sm font-medium text-slate-700 mb-1">Observação (Opcional)</label>
                 <input
                   type="text"
                   id="observacao_mudanca_status"
@@ -416,31 +416,31 @@ export default function ServicoDetailPage() {
           </div>
 
           <div className="pt-4">
-            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-200 mb-4">Histórico de Status</h2>
+            <h2 className="text-lg font-semibold text-slate-800 mb-4">Histórico de Status</h2>
             {servico.historico && servico.historico.length > 0 ? (
-              <ul className="space-y-3 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent dark:before:via-slate-700">
+              <ul className="space-y-3 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent">
                 {servico.historico.map((item, id) => (
                   <li key={item.id_historico_servico} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                    <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white dark:border-slate-900 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                    <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white bg-slate-100 text-slate-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                       <span className="text-xs font-bold">{servico.historico!.length - id}</span>
                     </div>
-                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-200 dark:border-slate-700/50 bg-white/50 dark:bg-slate-800/30 shadow-sm">
+                    <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-200 bg-white/50 shadow-sm">
                       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-1">
-                        <div className="font-medium text-emerald-600 dark:text-emerald-400 text-sm">{item.status_novo.nome_status}</div>
-                        <time className="text-xs font-medium text-slate-500 dark:text-slate-400">{formatarDataHora(item.data_alteracao)}</time>
+                        <div className="font-medium text-emerald-600 text-sm">{item.status_novo.nome_status}</div>
+                        <time className="text-xs font-medium text-slate-500">{formatarDataHora(item.data_alteracao)}</time>
                       </div>
-                      <div className="text-slate-600 dark:text-slate-400 text-sm">
+                      <div className="text-slate-600 text-sm">
                         {item.status_anterior ? (
-                          <>Mudou de <span className="font-medium text-slate-700 dark:text-slate-300">{item.status_anterior.nome_status}</span></>
+                          <>Mudou de <span className="font-medium text-slate-700">{item.status_anterior.nome_status}</span></>
                         ) : "Status inicial definido."}
                       </div>
-                      {item.observacao && <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 p-2 bg-slate-50 dark:bg-slate-800/80 rounded border border-slate-100 dark:border-slate-700"><em>{item.observacao}</em></p>}
+                      {item.observacao && <p className="text-xs text-slate-500 mt-2 p-2 bg-slate-50 rounded border border-slate-100"><em>{item.observacao}</em></p>}
                     </div>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-slate-500 dark:text-slate-400 italic bg-slate-50 dark:bg-slate-800/40 p-4 rounded-lg border border-slate-100 dark:border-slate-800/60">Nenhum histórico de status para este serviço.</p>
+              <p className="text-sm text-slate-500 italic bg-slate-50 p-4 rounded-lg border border-slate-100">Nenhum histórico de status para este serviço.</p>
             )}
           </div>
 
@@ -457,21 +457,21 @@ export default function ServicoDetailPage() {
 
   return (
     <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl flex-1">
-      <div className="bg-white/80 dark:bg-slate-900/90 backdrop-blur-sm border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-4 sm:p-8 transition-colors">
+      <div className="bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-8 transition-colors">
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
               Detalhes da Ordem de Serviço
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 font-mono">
+            <p className="text-sm text-slate-500 mt-1 font-mono">
               OS: {servico.id_servico?.substring(0, 12)}...
             </p>
           </div>
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
               onClick={handleDeleteServico}
-              className="bg-rose-50 text-rose-600 dark:bg-rose-500/10 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20 hover:bg-rose-100 dark:hover:bg-rose-500/20 font-medium py-2 px-4 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-rose-500 text-sm disabled:opacity-50 flex-1 sm:flex-none text-center"
+              className="bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 font-medium py-2 px-4 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-rose-500 text-sm disabled:opacity-50 flex-1 sm:flex-none text-center"
               disabled={isLoading || isUpdatingStatus}
             >
               Excluir
@@ -479,13 +479,13 @@ export default function ServicoDetailPage() {
             <button
               type="button"
               onClick={() => router.back()}
-              className="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-medium py-2.5 px-6 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 w-full sm:w-auto text-sm"
+              className="bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 font-medium py-2.5 px-6 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 w-full sm:w-auto text-sm"
             >
               Cancelar
             </button>
             <Link
               href={`/servicos/${servicoId}/editar`}
-              className="bg-brand-600 dark:bg-brand-500 hover:bg-brand-700 dark:hover:bg-brand-600 text-white font-medium py-2 px-6 rounded-lg transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 text-sm flex-1 sm:flex-none text-center"
+              className="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-6 rounded-lg transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 text-sm flex-1 sm:flex-none text-center"
             >
               Editar OS
             </Link>
