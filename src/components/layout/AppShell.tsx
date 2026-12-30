@@ -217,7 +217,7 @@ function BuscaGlobal() {
         ref={campo}
         type="search"
         placeholder="Buscar OS, cliente ou equipamento"
-        className="w-full h-10 rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-16 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition"
+        className="w-full h-10 rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-16 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-[var(--superficie)] focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition"
       />
       <kbd className="absolute right-3 top-1/2 -translate-y-1/2 rounded border border-slate-200 bg-white px-1.5 text-[10px] font-medium text-slate-400">
         Ctrl K

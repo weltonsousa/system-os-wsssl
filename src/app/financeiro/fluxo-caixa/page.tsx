@@ -59,10 +59,10 @@ export default function FluxoCaixaPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h1 className="text-3xl font-bold text-slate-800">Fluxo de caixa</h1>
         <div className="flex flex-wrap items-center gap-2 text-sm">
-          <button onClick={() => andar(-1)} className="border border-slate-300 rounded-md py-2 px-3" aria-label="Mês anterior">&larr;</button>
+          <button onClick={() => andar(-1)} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" aria-label="Mês anterior">&larr;</button>
           <span className="font-medium text-slate-800 w-36 text-center">{MESES[mes - 1]} de {ano}</span>
-          <button onClick={() => andar(1)} className="border border-slate-300 rounded-md py-2 px-3" aria-label="Próximo mês">&rarr;</button>
-          <select className="border border-slate-300 rounded-md p-2 text-slate-900" value={idConta} onChange={(e) => setIdConta(e.target.value)} aria-label="Conta">
+          <button onClick={() => andar(1)} className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" aria-label="Próximo mês">&rarr;</button>
+          <select className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" value={idConta} onChange={(e) => setIdConta(e.target.value)} aria-label="Conta">
             <option value="">Todas as contas</option>
             {contas.map((c) => <option key={c.id_conta} value={c.id_conta}>{c.nome}</option>)}
           </select>

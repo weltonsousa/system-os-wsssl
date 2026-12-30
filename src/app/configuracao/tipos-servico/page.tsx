@@ -89,14 +89,14 @@ export default function TiposServicoPage() {
             type="text"
             name="search"
             placeholder="Buscar por tipo, descrição..."
-            className="border p-2 rounded w-full md:w-1/3"
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition w-full md:w-1/3"
             defaultValue={searchTerm}
           />
           <select
             name="status_filter"
             value={statusFilter}
             onChange={handleStatusFilterChange}
-            className="border p-2 rounded w-full md:w-1/4"
+            className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition w-full md:w-1/4"
           >
             <option value="" >Todos os Tipos de Serviço</option>
             {tiposServico.map(tipos => (

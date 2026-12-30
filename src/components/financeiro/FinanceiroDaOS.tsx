@@ -126,7 +126,7 @@ export default function FinanceiroDaOS({ servico }: { servico: Servico }) {
               {parcelas === 1 && (
                 <div className="sm:col-span-2 flex flex-wrap items-center gap-3 text-slate-700">
                   <label className="flex items-center gap-2"><input type="checkbox" checked={recebido} onChange={(e) => setRecebido(e.target.checked)} /> Já foi recebido</label>
-                  {recebido && <input type="date" className="border border-slate-300 rounded-md p-1.5 text-slate-900" value={dataRecebimento} onChange={(e) => setDataRecebimento(e.target.value)} aria-label="Data do recebimento" />}
+                  {recebido && <input type="date" className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" value={dataRecebimento} onChange={(e) => setDataRecebimento(e.target.value)} aria-label="Data do recebimento" />}
                 </div>
               )}
               <div className="sm:col-span-2 flex justify-end">

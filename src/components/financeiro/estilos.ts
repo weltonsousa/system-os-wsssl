@@ -1,5 +1,5 @@
 export const inputClass =
-  "mt-1 block w-full border border-slate-300 rounded-md p-2 text-slate-900 bg-white focus:ring-brand-500 focus:border-brand-500 text-sm";
+  "mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition bg-white focus:ring-brand-500 focus:border-brand-500 text-sm";
 
 export const corSituacao: Record<string, string> = {
   ABERTO: "bg-sky-100 text-sky-800",

@@ -221,7 +221,7 @@ export default function RelatoriosPage() {
               id="filtroDataInicioServicos"
               value={filtroDataInicioServicos}
               onChange={(e) => setFiltroDataInicioServicos(e.target.value)}
-              className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
+              className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition border"
             />
           </div>
           <div>
@@ -231,7 +231,7 @@ export default function RelatoriosPage() {
               id="filtroDataFimServicos"
               value={filtroDataFimServicos}
               onChange={(e) => setFiltroDataFimServicos(e.target.value)}
-              className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
+              className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition border"
             />
           </div>
         </div>
@@ -303,7 +303,7 @@ export default function RelatoriosPage() {
               id="filtroDataInicioFaturamento"
               value={filtroDataInicioFaturamento}
               onChange={(e) => setFiltroDataInicioFaturamento(e.target.value)}
-              className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
+              className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition border"
               required
             />
           </div>
@@ -314,7 +314,7 @@ export default function RelatoriosPage() {
               id="filtroDataFimFaturamento"
               value={filtroDataFimFaturamento}
               onChange={(e) => setFiltroDataFimFaturamento(e.target.value)}
-              className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
+              className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition border"
               required
             />
           </div>

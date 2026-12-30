@@ -128,33 +128,33 @@ export default function FinanceiroPage() {
 
       <Card>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4 text-sm">
-          <select className="border border-slate-300 rounded-md p-2 text-slate-900" value={filtros.tipo} onChange={(e) => mudar("tipo", e.target.value)} aria-label="Tipo">
+          <select className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" value={filtros.tipo} onChange={(e) => mudar("tipo", e.target.value)} aria-label="Tipo">
             <option value="">A pagar e a receber</option>
             <option value="PAGAR">Só a pagar</option>
             <option value="RECEBER">Só a receber</option>
           </select>
-          <select className="border border-slate-300 rounded-md p-2 text-slate-900" value={filtros.situacao} onChange={(e) => mudar("situacao", e.target.value)} aria-label="Situação">
+          <select className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" value={filtros.situacao} onChange={(e) => mudar("situacao", e.target.value)} aria-label="Situação">
             <option value="">Todas (sem canceladas)</option>
             <option value="PENDENTE">Em aberto e atrasadas</option>
             <option value="ATRASADO">Só atrasadas</option>
             <option value="PAGO">Pagas / recebidas</option>
             <option value="CANCELADO">Canceladas</option>
           </select>
-          <select className="border border-slate-300 rounded-md p-2 text-slate-900" value={filtros.id_categoria} onChange={(e) => mudar("id_categoria", e.target.value)} aria-label="Categoria">
+          <select className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" value={filtros.id_categoria} onChange={(e) => mudar("id_categoria", e.target.value)} aria-label="Categoria">
             <option value="">Todas as categorias</option>
             {categoriasFiltro.map((c) => <option key={c.id_categoria} value={c.id_categoria}>{c.nome}</option>)}
           </select>
-          <input className="border border-slate-300 rounded-md p-2 text-slate-900" placeholder="Buscar descrição, cliente ou fornecedor" defaultValue={filtros.search} onKeyDown={(e) => e.key === "Enter" && mudar("search", (e.target as HTMLInputElement).value)} onBlur={(e) => e.target.value !== filtros.search && mudar("search", e.target.value)} />
-          <select className="border border-slate-300 rounded-md p-2 text-slate-900" value={filtros.campo_data} onChange={(e) => mudar("campo_data", e.target.value)} aria-label="Data usada no filtro do mês">
+          <input className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" placeholder="Buscar descrição, cliente ou fornecedor" defaultValue={filtros.search} onKeyDown={(e) => e.key === "Enter" && mudar("search", (e.target as HTMLInputElement).value)} onBlur={(e) => e.target.value !== filtros.search && mudar("search", e.target.value)} />
+          <select className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" value={filtros.campo_data} onChange={(e) => mudar("campo_data", e.target.value)} aria-label="Data usada no filtro do mês">
             <option value="vencimento">Mês pelo vencimento</option>
             <option value="pagamento">Mês pelo pagamento</option>
             <option value="competencia">Mês pela competência</option>
           </select>
-          <select className="border border-slate-300 rounded-md p-2 text-slate-900" value={filtros.mes} onChange={(e) => mudar("mes", e.target.value)} aria-label="Mês">
+          <select className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" value={filtros.mes} onChange={(e) => mudar("mes", e.target.value)} aria-label="Mês">
             <option value="">Todos os meses</option>
             {MESES.map((m, i) => <option key={m} value={String(i + 1)}>{m}</option>)}
           </select>
-          <select className="border border-slate-300 rounded-md p-2 text-slate-900" value={filtros.ano} onChange={(e) => mudar("ano", e.target.value)} aria-label="Ano" disabled={!filtros.mes}>
+          <select className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" value={filtros.ano} onChange={(e) => mudar("ano", e.target.value)} aria-label="Ano" disabled={!filtros.mes}>
             {anos.map((a) => <option key={a} value={a}>{a}</option>)}
           </select>
           <a href={`/api/financeiro/lancamentos?${parametros({ formato: "csv" })}`} className="border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium py-2 px-4 rounded-md text-center">Exportar CSV</a>

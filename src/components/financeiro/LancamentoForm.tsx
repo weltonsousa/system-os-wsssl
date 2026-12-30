@@ -211,14 +211,14 @@ export default function LancamentoForm({ lancamento, tipoInicial = "PAGAR" }: Pr
               {modo !== "UNICO" && (
                 <div className="flex items-center gap-2 text-sm text-slate-700">
                   <label htmlFor="quantidade">{modo === "PARCELADO" ? "Número de parcelas" : "Repetir por quantos meses"}</label>
-                  <input id="quantidade" type="number" min={2} max={60} value={quantidade} onChange={(e) => setQuantidade(Math.max(2, Math.min(60, Number(e.target.value) || 2)))} className="w-20 border border-slate-300 rounded-md p-1.5 text-slate-900" />
+                  <input id="quantidade" type="number" min={2} max={60} value={quantidade} onChange={(e) => setQuantidade(Math.max(2, Math.min(60, Number(e.target.value) || 2)))} className="w-20 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" />
                 </div>
               )}
               {previa && <p className="text-xs text-slate-500">{previa}.</p>}
               {modo === "UNICO" && (
                 <div className="flex flex-wrap items-center gap-3 text-sm text-slate-700">
                   <label className="flex items-center gap-2"><input type="checkbox" checked={pago} onChange={(e) => setPago(e.target.checked)} /> {tipo === "PAGAR" ? "Já foi paga" : "Já foi recebida"}</label>
-                  {pago && <input type="date" value={dataPagamento} onChange={(e) => setDataPagamento(e.target.value)} className="border border-slate-300 rounded-md p-1.5 text-slate-900" aria-label="Data do pagamento" />}
+                  {pago && <input type="date" value={dataPagamento} onChange={(e) => setDataPagamento(e.target.value)} className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" aria-label="Data do pagamento" />}
                 </div>
               )}
             </div>

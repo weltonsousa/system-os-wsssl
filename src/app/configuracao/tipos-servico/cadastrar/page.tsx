@@ -86,13 +86,13 @@ export default function CadastrarServicoPage() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
             <label htmlFor="nome_tipo_servico" className="block text-sm font-medium text-slate-700">Tipo de Serviço</label>
-            <input type="text" id="nome_tipo_servico" {...register("nome_tipo_servico")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900" />
+            <input type="text" id="nome_tipo_servico" {...register("nome_tipo_servico")} className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" />
             {errors.nome_tipo_servico && <p className="text-red-500 text-xs mt-1">{errors.nome_tipo_servico?.message}</p>}
           </div>
 
           <div>
             <label htmlFor="descricao" className="block text-sm font-medium text-slate-700">Descrição</label>
-            <textarea id="descricao" {...register("descricao")} rows={3} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900" />
+            <textarea id="descricao" {...register("descricao")} rows={3} className="mt-1 block w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition" />
             {errors.descricao && <p className="text-red-500 text-xs mt-1">{errors.descricao?.message}</p>}
           </div>
 
