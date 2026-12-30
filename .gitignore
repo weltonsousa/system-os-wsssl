@@ -52,3 +52,6 @@ src/components/ui/README.md
 env.zip
 /my-skills
 /.agent
+# bancos SQLite locais de teste
+*.db
+*.db-journal
