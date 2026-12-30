@@ -58,7 +58,11 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
           id_conta: d.id_conta || null,
           valor,
           data_vencimento: new Date(d.data_vencimento),
-          data_competencia: servico.data_efetiva_saida ?? new Date(d.data_vencimento),
+          // Competência pela mesma regra do faturamento: a saída, se não for anterior à entrada; senão a entrada.
+          data_competencia:
+            servico.data_efetiva_saida && servico.data_efetiva_saida >= servico.data_entrada
+              ? servico.data_efetiva_saida
+              : servico.data_entrada,
           forma_pagamento: d.forma_pagamento || null,
           id_cliente: servico.id_cliente,
           id_servico,

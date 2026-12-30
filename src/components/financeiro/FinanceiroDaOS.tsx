@@ -15,7 +15,13 @@ export default function FinanceiroDaOS({ servico }: { servico: Servico }) {
   const [contas, setContas] = useState<ContaFinanceira[]>([]);
   const [baixando, setBaixando] = useState<Lancamento | null>(null);
   const [parcelas, setParcelas] = useState(1);
-  const [vencimento, setVencimento] = useState(servico.data_efetiva_saida ? diaDoInstante(servico.data_efetiva_saida) : hojeNaEmpresa());
+  // Mesma regra do faturamento: a saída vale quando não é anterior à entrada
+  // (cobranças recorrentes antigas têm a saída gravada no dia em que a série foi criada).
+  const saidaValida =
+    servico.data_efetiva_saida && (!servico.data_entrada || new Date(servico.data_efetiva_saida) >= new Date(servico.data_entrada))
+      ? servico.data_efetiva_saida
+      : null;
+  const [vencimento, setVencimento] = useState(diaDoInstante(saidaValida ?? servico.data_entrada) || hojeNaEmpresa());
   const [recebido, setRecebido] = useState(false);
   const [dataRecebimento, setDataRecebimento] = useState(hojeNaEmpresa());
   const [forma, setForma] = useState("");
