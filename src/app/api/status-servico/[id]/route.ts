@@ -88,7 +88,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
         descricao: "",
       },
     });
-    return NextResponse.json(null, { status: 204 });
+    return new NextResponse(null, { status: 204 });
   } catch (error) {
     console.error(`Erro ao deletar serviço ${id_status_servico}:`, error);
     // Verificar se o erro é devido a restrições de chave estrangeira (ex: se houver pagamentos vinculados, etc.)

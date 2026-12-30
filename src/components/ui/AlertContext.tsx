@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useState, ReactNode } from 'react';
 import AlertModal, { AlertType } from './AlertModal';
 
 interface AlertContextType {
@@ -39,15 +39,15 @@ export function AlertProvider({ children }: AlertProviderProps) {
     });
   };
 
-  const showSuccess = (message: string, title: string = 'Sucesso!') => {
+  const showSuccess = (message: string, title: string = 'Pronto') => {
     showAlert('success', title, message);
   };
 
-  const showError = (message: string, title: string = 'Erro!') => {
+  const showError = (message: string, title: string = 'Não deu certo') => {
     showAlert('error', title, message);
   };
 
-  const showWarning = (message: string, title: string = 'Atenção!') => {
+  const showWarning = (message: string, title: string = 'Atenção') => {
     showAlert('warning', title, message);
   };
 
@@ -55,9 +55,9 @@ export function AlertProvider({ children }: AlertProviderProps) {
     showAlert('info', title, message);
   };
 
-  const closeAlert = () => {
+  const closeAlert = useCallback(() => {
     setAlert(prev => ({ ...prev, isOpen: false }));
-  };
+  }, []);
 
   return (
     <AlertContext.Provider value={{ showAlert, showSuccess, showError, showWarning, showInfo }}>

@@ -137,7 +137,7 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
       where: { id_cliente },
       data: { ativo: false },
     });
-    return NextResponse.json(null, { status: 204 });
+    return new NextResponse(null, { status: 204 });
   } catch (error) {
     console.error(`Erro ao deletar cliente ${id_cliente}:`, error);
     return NextResponse.json({ error: "Erro interno do servidor" }, { status: 500 });

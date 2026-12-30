@@ -1,6 +1,18 @@
-import React from 'react';
+"use client";
 
-export type AlertType = 'success' | 'error' | 'warning' | 'info';
+// Avisos do sistema, no leiaute novo (claro e escuro):
+// - sucesso e informação aparecem como um aviso discreto no canto, que some sozinho;
+// - erro e atenção abrem uma janela no centro, que pede um clique para fechar.
+import React, { useEffect } from "react";
+import {
+  CheckCircleIcon,
+  ExclamationTriangleIcon,
+  InformationCircleIcon,
+  XCircleIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
+
+export type AlertType = "success" | "error" | "warning" | "info";
 
 interface AlertModalProps {
   isOpen: boolean;
@@ -10,89 +22,81 @@ interface AlertModalProps {
   message: string;
 }
 
-const alertStyles = {
-  success: {
-    icon: '✓',
-    bgColor: 'bg-emerald-50',
-    borderColor: 'border-emerald-200',
-    iconColor: 'text-emerald-600',
-    titleColor: 'text-emerald-900',
-    messageColor: 'text-emerald-700',
-    buttonColor: 'bg-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500',
-  },
-  error: {
-    icon: '✕',
-    bgColor: 'bg-rose-50',
-    borderColor: 'border-rose-200',
-    iconColor: 'text-rose-600',
-    titleColor: 'text-rose-900',
-    messageColor: 'text-rose-700',
-    buttonColor: 'bg-rose-600 hover:bg-rose-700 focus:ring-rose-500',
-  },
-  warning: {
-    icon: '⚠',
-    bgColor: 'bg-amber-50',
-    borderColor: 'border-amber-200',
-    iconColor: 'text-amber-600',
-    titleColor: 'text-amber-900',
-    messageColor: 'text-amber-700',
-    buttonColor: 'bg-amber-600 hover:bg-amber-700 focus:ring-amber-500',
-  },
-  info: {
-    icon: 'ℹ',
-    bgColor: 'bg-brand-50',
-    borderColor: 'border-brand-200',
-    iconColor: 'text-brand-600',
-    titleColor: 'text-brand-900',
-    messageColor: 'text-brand-700',
-    buttonColor: 'bg-brand-600 hover:bg-brand-700 focus:ring-brand-500',
-  },
+const estilos: Record<AlertType, { icone: React.ComponentType<React.SVGProps<SVGSVGElement>>; circulo: string; barra: string }> = {
+  success: { icone: CheckCircleIcon, circulo: "bg-emerald-50 text-emerald-600", barra: "bg-emerald-500" },
+  info: { icone: InformationCircleIcon, circulo: "bg-brand-50 text-brand-600", barra: "bg-brand-500" },
+  warning: { icone: ExclamationTriangleIcon, circulo: "bg-amber-50 text-amber-600", barra: "bg-amber-500" },
+  error: { icone: XCircleIcon, circulo: "bg-rose-50 text-rose-600", barra: "bg-rose-500" },
 };
 
+const TEMPO_AVISO_MS = 3500;
+
 export default function AlertModal({ isOpen, onClose, type, title, message }: AlertModalProps) {
+  const discreto = type === "success" || type === "info";
+  const { icone: Icone, circulo, barra } = estilos[type];
+
+  // O aviso discreto some sozinho; a janela fecha com Esc.
+  useEffect(() => {
+    if (!isOpen) return;
+    const tecla = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", tecla);
+    const tempo = discreto ? window.setTimeout(onClose, TEMPO_AVISO_MS) : undefined;
+    return () => {
+      window.removeEventListener("keydown", tecla);
+      if (tempo) window.clearTimeout(tempo);
+    };
+  }, [isOpen, discreto, onClose, message]);
+
   if (!isOpen) return null;
 
-  const styles = alertStyles[type];
+  if (discreto) {
+    return (
+      <div className="pointer-events-none fixed inset-x-0 top-4 z-[60] flex justify-center px-4 sm:inset-x-auto sm:right-6 sm:top-20 sm:justify-end">
+        <div
+          role="status"
+          aria-live="polite"
+          className="animar-entrada pointer-events-auto relative flex w-full max-w-sm items-start gap-3 overflow-hidden rounded-xl border border-slate-200 bg-white p-4 pl-5 shadow-elevado"
+        >
+          <span className={`absolute inset-y-0 left-0 w-1 ${barra}`} />
+          <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full ${circulo}`}>
+            <Icone className="h-5 w-5" />
+          </span>
+          <div className="min-w-0 flex-1 pt-0.5">
+            <p className="text-sm font-semibold text-slate-900">{title}</p>
+            {message && <p className="mt-0.5 text-sm text-slate-600">{message}</p>}
+          </div>
+          <button type="button" onClick={onClose} className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Fechar aviso">
+            <XMarkIcon className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
-      <div className="flex min-h-screen items-center justify-center p-4">
-        {/* Backdrop */}
-        <div
-          className="fixed inset-0 bg-black bg-opacity-50 transition-opacity"
-          onClick={onClose}
-        />
-
-        {/* Modal */}
-        <div className={`relative transform overflow-hidden rounded-lg ${styles.bgColor} border ${styles.borderColor} shadow-xl transition-all duration-300 ease-out sm:my-8 sm:w-full sm:max-w-lg`}>
-          <div className="px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
-            <div className="sm:flex sm:items-start">
-              <div className={`mx-auto flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full ${styles.bgColor} sm:mx-0 sm:h-10 sm:w-10`}>
-                <span className={`text-2xl font-bold ${styles.iconColor}`}>
-                  {styles.icon}
-                </span>
-              </div>
-              <div className="mt-3 text-center sm:ml-4 sm:mt-0 sm:text-left">
-                <h3 className={`text-lg font-medium leading-6 ${styles.titleColor}`}>
-                  {title}
-                </h3>
-                <div className="mt-2">
-                  <p className={`text-sm ${styles.messageColor}`}>
-                    {message}
-                  </p>
-                </div>
-              </div>
-            </div>
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4" role="alertdialog" aria-modal="true" aria-labelledby="aviso-titulo">
+      <div className="absolute inset-0 bg-black/50 backdrop-blur-[1px]" onClick={onClose} />
+      <div className="animar-entrada relative w-full max-w-md rounded-[var(--radius-card)] border border-slate-200 bg-white p-6 shadow-elevado">
+        <div className="flex items-start gap-4">
+          <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${circulo}`}>
+            <Icone className="h-6 w-6" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h3 id="aviso-titulo" className="font-display text-lg font-semibold text-slate-900">
+              {title}
+            </h3>
+            <p className="mt-1 text-sm text-slate-600 whitespace-pre-line">{message}</p>
           </div>
-          <div className="bg-slate-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
-            <button
-              type="button"
-              className={`inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold text-white shadow-sm sm:ml-3 sm:w-auto ${styles.buttonColor}`}
-              onClick={onClose}
-            >
-              OK
-            </button>
-          </div>
+        </div>
+        <div className="mt-6 flex justify-end">
+          <button
+            type="button"
+            autoFocus
+            onClick={onClose}
+            className="inline-flex h-10 items-center rounded-lg bg-brand-600 px-5 text-sm font-medium text-white shadow-sm hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+          >
+            Entendi
+          </button>
         </div>
       </div>
     </div>
