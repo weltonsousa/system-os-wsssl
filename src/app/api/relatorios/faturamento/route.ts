@@ -51,13 +51,17 @@ export async function GET(request: NextRequest) {
       status_atual: filtroStatusFinal,
       valor_servico: { gt: 0 },
       OR: [
+        // OS com data de cobrança: contam no dia da cobrança (agora ou a data futura informada).
+        { data_cobranca: { gte: inicio, lte: fimEfetivo } },
         {
+          data_cobranca: null,
           AND: [
             { data_efetiva_saida: { gte: inicio, lte: fimEfetivo } },
             { data_efetiva_saida: { gte: campos.data_entrada } },
           ],
         },
         {
+          data_cobranca: null,
           data_entrada: { gte: inicio, lte: fimEfetivo },
           OR: [
             { data_efetiva_saida: null },
@@ -83,8 +87,9 @@ export async function GET(request: NextRequest) {
     });
 
     // Data usada no relatório: a mesma regra do filtro acima.
-    const dataReferencia = (s: { data_entrada: Date; data_efetiva_saida: Date | null }) =>
-      s.data_efetiva_saida && s.data_efetiva_saida >= s.data_entrada ? s.data_efetiva_saida : s.data_entrada;
+    const dataReferencia = (s: { data_entrada: Date; data_efetiva_saida: Date | null; data_cobranca: Date | null }) =>
+      s.data_cobranca ??
+      (s.data_efetiva_saida && s.data_efetiva_saida >= s.data_entrada ? s.data_efetiva_saida : s.data_entrada);
 
     const servicosFaturados = servicosEncontrados
       .map((s) => ({ ...s, data_referencia: dataReferencia(s) }))

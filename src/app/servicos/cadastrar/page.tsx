@@ -10,7 +10,13 @@ import { useEffect, useState } from "react";
 import { WrenchScrewdriverIcon, ComputerDesktopIcon, CurrencyDollarIcon } from "@heroicons/react/24/outline";
 import { Tabs, TabItem } from "@/components/ui/Tabs";
 import { Field } from "@/components/ui/Field";
-import { diaParaISO } from "@/lib/datas";
+import { diaDoInstante, diaParaISO, inicioDoDia } from "@/lib/datas";
+import { hojeNaEmpresa } from "@/lib/financeiro";
+
+/** Daqui a 30 dias (AAAA-MM-DD, fuso de Fortaleza): sugestão para a cobrança futura. */
+function daqui30Dias(): string {
+  return diaDoInstante(new Date(inicioDoDia(hojeNaEmpresa()).getTime() + 30 * 24 * 60 * 60 * 1000));
+}
 import { calcularTotalOS } from "@/lib/valores";
 
 const servicoFormSchema = z.object({
@@ -26,10 +32,16 @@ const servicoFormSchema = z.object({
   valor_pecas: z.number().nullable().optional(),
   valor_mao_de_obra: z.number().nullable().optional(),
   recorrente: z.boolean().optional(),
-  quantidade_repeticoes: z.number().nullable().optional(),
+  // Número total de cobranças (parcelas), contando a primeira. Ex.: 10x = 10.
+  total_cobrancas: z.number().nullable().optional(),
+  cobranca_modo: z.enum(["AGORA", "FUTURA"]).optional(),
+  data_cobranca: z.string().optional().nullable(),
 }).refine(
-  (data) => !data.recorrente || (data.quantidade_repeticoes ?? 0) >= 1,
-  { message: "Informe quantas vezes a cobrança deve se repetir", path: ["quantidade_repeticoes"] }
+  (data) => !data.recorrente || (data.total_cobrancas ?? 0) >= 2,
+  { message: "Informe o total de cobranças (2 ou mais)", path: ["total_cobrancas"] }
+).refine(
+  (data) => data.cobranca_modo !== "FUTURA" || !!data.data_cobranca,
+  { message: "Informe a data da cobrança", path: ["data_cobranca"] }
 );
 
 type ServicoFormData = z.infer<typeof servicoFormSchema>;
@@ -71,9 +83,11 @@ export default function CadastrarServicoPage() {
     formState: { errors },
   } = useForm<ServicoFormData>({
     resolver: zodResolver(servicoFormSchema),
+    defaultValues: { cobranca_modo: "AGORA", data_cobranca: daqui30Dias() },
   });
 
   const recorrente = watch("recorrente");
+  const cobrancaModo = watch("cobranca_modo");
   const valorPecas = watch("valor_pecas");
   const valorMaoDeObra = watch("valor_mao_de_obra");
 
@@ -107,7 +121,12 @@ export default function CadastrarServicoPage() {
         ...data,
         // Dia escolhido = meia-noite em Fortaleza (antes era meia-noite em UTC, que aparecia como o dia anterior).
         data_previsao_saida: diaParaISO(data.data_previsao_saida),
-        quantidade_repeticoes: data.recorrente ? data.quantidade_repeticoes : undefined,
+        // A tela pede o total de cobranças; a API recebe quantas repetições vêm depois da primeira.
+        quantidade_repeticoes: data.recorrente && data.total_cobrancas ? data.total_cobrancas - 1 : undefined,
+        recorrente: !!data.recorrente,
+        data_cobranca: data.cobranca_modo === "FUTURA" ? diaParaISO(data.data_cobranca) : null,
+        total_cobrancas: undefined,
+        cobranca_modo: undefined,
       };
 
       const response = await fetch("/api/servicos", {
@@ -243,6 +262,31 @@ export default function CadastrarServicoPage() {
           </div>
 
           <div className="p-4 bg-slate-50 border border-slate-200 dark:bg-slate-800/50 dark:border-slate-700 rounded-lg space-y-3">
+            <p className="text-sm font-medium text-slate-700 dark:text-slate-200">Quando cobrar</p>
+            <div className="flex flex-wrap gap-6 text-sm text-slate-700 dark:text-slate-200">
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input type="radio" value="AGORA" {...register("cobranca_modo")} /> Cobrar agora
+              </label>
+              <label className="flex items-center gap-2 cursor-pointer">
+                <input type="radio" value="FUTURA" {...register("cobranca_modo")} /> Cobrar em data futura
+              </label>
+            </div>
+            {cobrancaModo === "FUTURA" && (
+              <div className="pl-6 max-w-xs">
+                <Field
+                  id="data_cobranca"
+                  label={recorrente ? "Data da 1ª cobrança" : "Data da cobrança"}
+                  required
+                  error={errors.data_cobranca?.message}
+                  helper="O valor entra no faturamento nesta data, e não no dia em que a OS foi aberta."
+                >
+                  <input type="date" id="data_cobranca" {...register("data_cobranca")} className={inputClassName} />
+                </Field>
+              </div>
+            )}
+          </div>
+
+          <div className="p-4 bg-slate-50 border border-slate-200 dark:bg-slate-800/50 dark:border-slate-700 rounded-lg space-y-3">
             <div className="flex items-center gap-3">
               <input
                 id="recorrente"
@@ -251,27 +295,27 @@ export default function CadastrarServicoPage() {
                 className="w-5 h-5 text-violet-600 bg-white border-slate-300 rounded focus:ring-violet-600 dark:bg-slate-700 dark:border-slate-600 dark:focus:ring-violet-500"
               />
               <label htmlFor="recorrente" className="text-sm font-medium text-slate-700 dark:text-slate-200 cursor-pointer select-none">
-                Repetir esta cobrança nos meses seguintes
+                Parcelar ou repetir esta cobrança todo mês
               </label>
             </div>
             {recorrente && (
               <div className="pl-8 max-w-xs">
                 <Field
-                  id="quantidade_repeticoes"
-                  label="Quantidade de meses seguintes"
+                  id="total_cobrancas"
+                  label="Total de cobranças (parcelas)"
                   required
-                  error={errors.quantidade_repeticoes?.message}
-                  helper="Serão criadas automaticamente novas OS's com os mesmos dados e valores nos meses seguintes, para não precisar lançar a cobrança manualmente todo mês."
+                  error={errors.total_cobrancas?.message}
+                  helper="Conta a primeira. Ex.: 10x = 10. Cada cobrança vira uma OS com o mesmo valor, uma por mês a partir da primeira cobrança."
                 >
                   <input
                     type="number"
-                    min={1}
-                    max={60}
+                    min={2}
+                    max={61}
                     step={1}
-                    id="quantidade_repeticoes"
-                    {...register("quantidade_repeticoes", { valueAsNumber: true })}
+                    id="total_cobrancas"
+                    {...register("total_cobrancas", { valueAsNumber: true })}
                     className={inputClassName}
-                    placeholder="Ex: 3"
+                    placeholder="Ex: 10"
                   />
                 </Field>
               </div>

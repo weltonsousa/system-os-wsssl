@@ -14,6 +14,7 @@ const servicoUpdateSchema = z.object({
   equipamento_num_serie: z.string().optional().nullable(),
   data_previsao_saida: z.string().datetime({ offset: true }).optional().nullable(),
   data_efetiva_saida: z.string().datetime({ offset: true }).optional().nullable(),
+  data_cobranca: z.string().datetime({ offset: true }).optional().nullable(),
   id_status_atual: z.string().cuid({ message: "ID de status inválido." }).optional(),
   valor_servico: z.number().optional().nullable(),
   valor_pecas: z.number().optional().nullable(),

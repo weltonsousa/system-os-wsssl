@@ -118,6 +118,9 @@ model Servico {
   data_entrada          DateTime      @default(now()) @db.Timestamptz(3)
   data_previsao_saida   DateTime?     @db.Timestamptz(3)
   data_efetiva_saida    DateTime?     @db.Timestamptz(3)
+  // Quando a cobrança vence: agora ou numa data futura (ex.: 30 dias depois).
+  // É a data que o faturamento usa. Vazia nas OS antigas, que seguem a regra antiga (saída ou entrada).
+  data_cobranca         DateTime?     @db.Timestamptz(3)
   status_atual          StatusServico @relation("ServicoStatusAtual", fields: [id_status_atual], references: [id_status_servico])
   id_status_atual       String
   // Dinheiro em numeric(12,2). O total é sempre peças + mão de obra (calculado pelo sistema).
@@ -145,6 +148,7 @@ model Servico {
   @@index([id_tipo_servico])
   @@index([id_status_atual])
   @@index([id_servico_origem])
+  @@index([data_cobranca])
   @@map("servicos")
 }
 

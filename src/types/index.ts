@@ -109,6 +109,7 @@ export interface Servico {
   data_entrada?: string; // ISOString
   data_previsao_saida?: string | null; // ISOString
   data_efetiva_saida?: string | null; // ISOString
+  data_cobranca?: string | null; // ISOString: quando a cobrança vence (agora ou data futura)
   data_referencia?: string; // ISOString: data usada no relatório de faturamento
   id_status_atual: string;
   status_atual?: StatusServico; // Para exibição

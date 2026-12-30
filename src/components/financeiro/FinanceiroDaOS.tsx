@@ -21,7 +21,7 @@ export default function FinanceiroDaOS({ servico }: { servico: Servico }) {
     servico.data_efetiva_saida && (!servico.data_entrada || new Date(servico.data_efetiva_saida) >= new Date(servico.data_entrada))
       ? servico.data_efetiva_saida
       : null;
-  const [vencimento, setVencimento] = useState(diaDoInstante(saidaValida ?? servico.data_entrada) || hojeNaEmpresa());
+  const [vencimento, setVencimento] = useState(diaDoInstante(servico.data_cobranca ?? saidaValida ?? servico.data_entrada) || hojeNaEmpresa());
   const [recebido, setRecebido] = useState(false);
   const [dataRecebimento, setDataRecebimento] = useState(hojeNaEmpresa());
   const [forma, setForma] = useState("");

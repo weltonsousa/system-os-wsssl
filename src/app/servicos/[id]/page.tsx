@@ -221,6 +221,11 @@ export default function ServicoDetailPage() {
                 <p className="text-slate-600 dark:text-slate-400">
                   <strong className="text-slate-800 dark:text-slate-300">Data de Entrada:</strong> {formatarData(servico.data_entrada!)}
                 </p>
+                {servico.data_cobranca && (
+                  <p className="text-slate-600 dark:text-slate-400">
+                    <strong className="text-slate-800 dark:text-slate-300">Data da Cobrança:</strong> {formatarData(servico.data_cobranca)}
+                  </p>
+                )}
                 {servico.data_previsao_saida && (
                   <p className="text-slate-600 dark:text-slate-400">
                     <strong className="text-slate-800 dark:text-slate-300">Previsão de Saída:</strong> {formatarData(servico.data_previsao_saida)}

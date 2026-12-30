@@ -168,6 +168,7 @@ export default function ServicosPage() {
                   <th className="py-3 px-4 text-left text-black">Cliente</th>
                   <th className="py-3 px-4 text-left text-black">Tipo de Serviço</th>
                   <th className="py-3 px-4 text-left text-black">Data Entrada</th>
+                  <th className="py-3 px-4 text-left text-black">Cobrança</th>
                   <th className="py-3 px-4 text-left text-black">Status</th>
                   <th className="py-3 px-4 text-left text-black">Valor Total</th>
                   <th className="py-3 px-4 text-left text-black">Ações</th>
@@ -180,6 +181,7 @@ export default function ServicosPage() {
                     <td className="py-3 px-4 text-black">{servico.cliente?.nome_completo || servico.cliente?.razao_social}</td>
                     <td className="py-3 px-4 text-black">{servico.tipo_servico?.nome_tipo_servico}</td>
                     <td className="py-3 px-4 text-black">{formatarData(servico.data_entrada!)}</td>
+                    <td className="py-3 px-4 text-black">{formatarData(servico.data_cobranca ?? servico.data_entrada!)}</td>
                     <td className="py-3 px-4 text-black">{servico.status_atual?.nome_status}</td>
                     <td className="py-3 px-4 text-black">R$ {(servico.valor_servico || 0).toFixed(2)}</td>
                     <td className="py-3 px-4">

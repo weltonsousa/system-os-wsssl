@@ -21,6 +21,8 @@ const servicoSchema = z.object({
   observacoes_internas: z.string().optional().nullable(),
   recorrente: z.boolean().optional().default(false),
   quantidade_repeticoes: z.number().int().min(1).max(60).optional().nullable(),
+  // Data da (primeira) cobrança. Vazia: cobra agora, na data de abertura da OS.
+  data_cobranca: z.string().datetime({ offset: true }).optional().nullable(),
 }).refine(
   (data) => !data.recorrente || (data.quantidade_repeticoes ?? 0) >= 1,
   { message: "Informe quantas vezes a cobrança deve se repetir nos meses seguintes.", path: ["quantidade_repeticoes"] }
@@ -49,7 +51,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Nenhum status está marcado como inicial. Configure os status primeiro." }, { status: 500 });
     }
 
-    const { recorrente, quantidade_repeticoes, ...dadosRecebidos } = data;
+    const { recorrente, quantidade_repeticoes, data_cobranca, ...dadosRecebidos } = data;
     // O total da OS é sempre calculado: peças + mão de obra. O valor enviado pela tela é ignorado.
     const dadosServico = {
       ...dadosRecebidos,
@@ -57,6 +59,8 @@ export async function POST(request: NextRequest) {
     };
     const totalRecorrencias = recorrente ? (quantidade_repeticoes ?? 0) + 1 : undefined;
     const dataEntrada = new Date();
+    // Cobrar agora (data de abertura) ou numa data futura informada. As repetições seguem mês a mês a partir dela.
+    const primeiraCobranca = data_cobranca ? new Date(data_cobranca) : dataEntrada;
     const idStatusInicial = statusInicial.id_status_servico;
 
     // Tudo em uma única transação: se algo falhar, nenhuma OS, repetição ou histórico fica pela metade.
@@ -66,6 +70,7 @@ export async function POST(request: NextRequest) {
           ...dadosServico,
           id_status_atual: idStatusInicial, // Toda OS nova começa no status marcado como inicial
           data_entrada: dataEntrada,
+          data_cobranca: primeiraCobranca,
           // A OS acabou de ser aberta: ainda não saiu. O valor explícito evita o DEFAULT now() do banco.
           data_efetiva_saida: null,
           recorrente: !!recorrente,
@@ -95,7 +100,9 @@ export async function POST(request: NextRequest) {
             equipamento_marca: dadosServico.equipamento_marca,
             equipamento_modelo: dadosServico.equipamento_modelo,
             equipamento_num_serie: dadosServico.equipamento_num_serie,
-            data_entrada: adicionarMeses(dataEntrada, i),
+            // Cada repetição é uma cobrança do mês: entra e vence na data da sua cobrança.
+            data_entrada: adicionarMeses(primeiraCobranca, i),
+            data_cobranca: adicionarMeses(primeiraCobranca, i),
             data_previsao_saida: dadosServico.data_previsao_saida
               ? adicionarMeses(new Date(dadosServico.data_previsao_saida), i)
               : null,
@@ -165,11 +172,12 @@ export async function GET(request: NextRequest) {
     }
     if (/^\d{4}-\d{2}$/.test(mes_referencia)) {
       const [ano, mes] = mes_referencia.split("-").map(Number);
-      // Mês no fuso de Fortaleza, e não no UTC do servidor.
-      whereClause.data_entrada = {
-        gte: inicioDoMes(ano, mes),
-        lt: inicioDoMesSeguinte(ano, mes),
-      };
+      // Mês no fuso de Fortaleza, e não no UTC do servidor. A OS entra no mês da cobrança;
+      // as antigas, sem data de cobrança, no mês da entrada.
+      const periodo = { gte: inicioDoMes(ano, mes), lt: inicioDoMesSeguinte(ano, mes) };
+      whereClause.AND = [
+        { OR: [{ data_cobranca: periodo }, { data_cobranca: null, data_entrada: periodo }] },
+      ];
     }
 
     const servicos = await prisma.servico.findMany({

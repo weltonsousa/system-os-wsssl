@@ -23,6 +23,7 @@ const servicoUpdateFormSchema = z.object({
   equipamento_modelo: z.string().optional().nullable(),
   equipamento_num_serie: z.string().optional().nullable(),
   data_previsao_saida: z.string().optional().nullable(),
+  data_cobranca: z.string().optional().nullable(),
   data_efetiva_saida: z.string().optional().nullable(),
   id_status_atual: z.string().min(1, "Status é obrigatório"),
   valor_servico: z.number().nullable().optional(),
@@ -111,6 +112,7 @@ export default function EditarServicoPage() {
             ...servicoData,
             data_previsao_saida: diaDoInstante(servicoData.data_previsao_saida),
             data_efetiva_saida: diaDoInstante(servicoData.data_efetiva_saida),
+            data_cobranca: diaDoInstante(servicoData.data_cobranca),
           };
           reset(formattedData);
         } else {
@@ -135,6 +137,7 @@ export default function EditarServicoPage() {
         // Dias escolhidos = meia-noite em Fortaleza.
         data_previsao_saida: diaParaISO(data.data_previsao_saida),
         data_efetiva_saida: diaParaISO(data.data_efetiva_saida),
+        data_cobranca: diaParaISO(data.data_cobranca),
       };
 
       const response = await fetch(`/api/servicos/${servicoId}`, {
@@ -265,6 +268,9 @@ export default function EditarServicoPage() {
             </Field>
             <Field id="data_efetiva_saida" label="Data Efetiva de Saída" error={errors.data_efetiva_saida?.message}>
               <input type="date" id="data_efetiva_saida" {...register("data_efetiva_saida")} className={inputClassName} />
+            </Field>
+            <Field id="data_cobranca" label="Data da Cobrança" error={errors.data_cobranca?.message} helper="Dia em que o valor entra no faturamento. Vazio: usa a saída ou a entrada.">
+              <input type="date" id="data_cobranca" {...register("data_cobranca")} className={inputClassName} />
             </Field>
           </div>
 
