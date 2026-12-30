@@ -348,7 +348,7 @@ export default function RelatoriosPage() {
                     <td className="px-4 py-2 text-sm text-slate-900">{s.cliente?.tipo_pessoa === "FISICA" ? s.cliente?.nome_completo : s.cliente?.razao_social}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.cliente?.tipo_pessoa}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.tipo_servico?.nome_tipo_servico}</td>
-                    <td className="px-4 py-2 text-sm text-slate-500">{s.data_efetiva_saida ? new Date(s.data_efetiva_saida).toLocaleDateString() : ""}</td>
+                    <td className="px-4 py-2 text-sm text-slate-500">{(s.data_referencia ?? s.data_efetiva_saida) ? new Date((s.data_referencia ?? s.data_efetiva_saida)!).toLocaleDateString() : ""}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.valor_servico?.toFixed(2)}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.valor_pecas?.toFixed(2)}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.valor_mao_de_obra?.toFixed(2)}</td>

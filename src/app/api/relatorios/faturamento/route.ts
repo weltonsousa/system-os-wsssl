@@ -40,14 +40,28 @@ export async function GET(request: NextRequest) {
     // Nunca conta saídas no futuro (ex.: repetições de cobranças recorrentes ainda não realizadas).
     const fimEfetivo = fim > agora ? agora : fim;
 
-    // Faturado = OS com status "Fechado", com valor, cuja saída caiu no período.
-    // OS fechadas sem data de saída registrada entram pela data de entrada.
+    // Faturado = OS com status "Fechado" e com valor, contada no mês de referência:
+    // - pela data de saída, quando ela existe e não é anterior à entrada;
+    // - pela data de entrada, quando não há saída ou a saída é anterior à entrada
+    //   (caso das repetições recorrentes antigas, gravadas com a saída do dia em que a série foi criada).
+    const campos = prisma.servico.fields;
     const whereClause: Prisma.ServicoWhereInput = {
       status_atual: { nome_status: STATUS_FECHADO },
       valor_servico: { gt: 0 },
       OR: [
-        { data_efetiva_saida: { gte: inicio, lte: fimEfetivo } },
-        { data_efetiva_saida: null, data_entrada: { gte: inicio, lte: fimEfetivo } },
+        {
+          AND: [
+            { data_efetiva_saida: { gte: inicio, lte: fimEfetivo } },
+            { data_efetiva_saida: { gte: campos.data_entrada } },
+          ],
+        },
+        {
+          data_entrada: { gte: inicio, lte: fimEfetivo },
+          OR: [
+            { data_efetiva_saida: null },
+            { data_efetiva_saida: { lt: campos.data_entrada } },
+          ],
+        },
       ],
     };
 
@@ -57,14 +71,22 @@ export async function GET(request: NextRequest) {
       };
     }
 
-    const servicosFaturados = await prisma.servico.findMany({
+    const servicosEncontrados = await prisma.servico.findMany({
       where: whereClause,
       include: {
         cliente: { select: { nome_completo: true, razao_social: true, tipo_pessoa: true, email: true } },
         tipo_servico: { select: { nome_tipo_servico: true } },
       },
-      orderBy: [{ data_efetiva_saida: "asc" }, { data_entrada: "asc" }],
+      orderBy: [{ data_entrada: "asc" }],
     });
+
+    // Data usada no relatório: a mesma regra do filtro acima.
+    const dataReferencia = (s: { data_entrada: Date; data_efetiva_saida: Date | null }) =>
+      s.data_efetiva_saida && s.data_efetiva_saida >= s.data_entrada ? s.data_efetiva_saida : s.data_entrada;
+
+    const servicosFaturados = servicosEncontrados
+      .map((s) => ({ ...s, data_referencia: dataReferencia(s) }))
+      .sort((a, b) => a.data_referencia.getTime() - b.data_referencia.getTime());
 
     const totalFaturado = servicosFaturados.reduce((acc, servico) => acc + (servico.valor_servico || 0), 0);
 
@@ -72,7 +94,7 @@ export async function GET(request: NextRequest) {
       let csvData = "OS;Data Saida;Cliente;Tipo Pessoa;Email Cliente;Tipo Servico;Valor Servico\n";
       servicosFaturados.forEach(s => {
         const clienteNome = s.cliente?.tipo_pessoa === "FISICA" ? s.cliente?.nome_completo : s.cliente?.razao_social;
-        csvData += `${s.id_servico};${new Date(s.data_efetiva_saida ?? s.data_entrada).toLocaleDateString()};${clienteNome || "N/A"};${s.cliente?.tipo_pessoa || "N/A"};${s.cliente?.email || "N/A"};${s.tipo_servico?.nome_tipo_servico || "N/A"};${s.valor_servico?.toFixed(2) || "0.00"}\n`;
+        csvData += `${s.id_servico};${new Date(s.data_referencia).toLocaleDateString()};${clienteNome || "N/A"};${s.cliente?.tipo_pessoa || "N/A"};${s.cliente?.email || "N/A"};${s.tipo_servico?.nome_tipo_servico || "N/A"};${s.valor_servico?.toFixed(2) || "0.00"}\n`;
       });
       csvData += `\nTotal Faturado;;;;;;R$ ${totalFaturado.toFixed(2)}\n`;
       return new NextResponse(csvData, {
@@ -132,7 +154,7 @@ export async function GET(request: NextRequest) {
           const clienteNome = s.cliente?.tipo_pessoa === "FISICA" ? s.cliente?.nome_completo : s.cliente?.razao_social;
           const row = [
             s.id_servico.substring(0, 10) || '',
-            new Date(s.data_efetiva_saida ?? s.data_entrada).toLocaleDateString(),
+            new Date(s.data_referencia).toLocaleDateString(),
             clienteNome || '',
             s.cliente?.tipo_pessoa || '',
             s.tipo_servico?.nome_tipo_servico || '',
