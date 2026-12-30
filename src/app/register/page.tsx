@@ -46,36 +46,36 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
+    <div className="flex min-h-screen items-center justify-center bg-slate-100">
       <form onSubmit={handleSubmit} className="bg-white p-8 rounded shadow-md w-80">
         <h2 className="text-2xl font-bold mb-6 text-center text-black">Registrar</h2>
         {error && <div className="mb-4 text-red-500">{error}</div>}
         {success && <div className="mb-4 text-green-600">{success}</div>}
         <div className="mb-4">
-          <label className="block mb-1 text-gray-500">Nome</label>
+          <label className="block mb-1 text-slate-500">Nome</label>
           <input
             type="text"
-            className="w-full border px-3 py-2 rounded text-gray-500"
+            className="w-full border px-3 py-2 rounded text-slate-500"
             value={name}
             onChange={e => setName(e.target.value)}
             required
           />
         </div>
         <div className="mb-4">
-          <label className="block mb-1 text-gray-500">Email</label>
+          <label className="block mb-1 text-slate-500">Email</label>
           <input
             type="email"
-            className="w-full border px-3 py-2 rounded text-gray-500"
+            className="w-full border px-3 py-2 rounded text-slate-500"
             value={email}
             onChange={e => setEmail(e.target.value)}
             required
           />
         </div>
         <div className="mb-6">
-          <label className="block mb-1 text-gray-500">Senha</label>
+          <label className="block mb-1 text-slate-500">Senha</label>
           <input
             type="password"
-            className="w-full border px-3 py-2 rounded text-gray-500"
+            className="w-full border px-3 py-2 rounded text-slate-500"
             value={password}
             onChange={e => setPassword(e.target.value)}
             required
@@ -83,7 +83,7 @@ export default function RegisterPage() {
         </div>
         <button
           type="submit"
-          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition"
+          className="w-full bg-brand-600 text-white py-2 rounded hover:bg-brand-700 transition"
         >
           Registrar
         </button>

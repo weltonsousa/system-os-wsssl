@@ -144,7 +144,7 @@ export default function ServicoDetailPage() {
     return (
       <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl flex items-center justify-center min-h-[50vh]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-violet-600 border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin"></div>
           <p className="text-slate-500 dark:text-slate-400 font-medium">Carregando dados da OS...</p>
         </div>
       </div>
@@ -163,7 +163,7 @@ export default function ServicoDetailPage() {
 
   if (!servico) return <p className="text-center mt-8 dark:text-slate-200">Serviço não encontrado.</p>;
 
-  const inputClassName = "mt-1 block w-full shadow-sm sm:text-sm border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:ring-violet-500 focus:border-violet-500 bg-white dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-violet-400 dark:focus:border-violet-400 transition-colors";
+  const inputClassName = "mt-1 block w-full shadow-sm sm:text-sm border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:ring-brand-500 focus:border-brand-500 bg-white dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-brand-400 dark:focus:border-brand-400 transition-colors";
 
   const tabs: TabItem[] = [
     {
@@ -190,7 +190,7 @@ export default function ServicoDetailPage() {
               </div>
               <div className="mt-4">
                 <Link href={`/clientes/${servico.id_cliente}/editar`}
-                  className="text-sm font-medium text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 transition-colors">
+                  className="text-sm font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 transition-colors">
                   Ver/Editar Cliente &rarr;
                 </Link>
               </div>
@@ -213,7 +213,7 @@ export default function ServicoDetailPage() {
                 {servico.recorrente && (
                   <p className="text-slate-600 dark:text-slate-400">
                     <strong className="text-slate-800 dark:text-slate-300">Cobrança Recorrente:</strong>
-                    <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-violet-100 text-violet-800 dark:bg-violet-500/20 dark:text-violet-300">
+                    <span className="ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-100 text-brand-800 dark:bg-brand-500/20 dark:text-brand-300">
                       {servico.numero_recorrencia ?? "?"} de {servico.total_recorrencias ?? "?"}
                     </span>
                   </p>
@@ -252,7 +252,7 @@ export default function ServicoDetailPage() {
                 {servico.repeticoes.map((rep) => (
                   <li key={rep.id_servico} className="py-2 flex items-center justify-between text-sm gap-3">
                     <div className="flex items-center gap-3">
-                      <span className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold ${rep.id_servico === servico.id_servico ? "bg-violet-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300"}`}>
+                      <span className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-semibold ${rep.id_servico === servico.id_servico ? "bg-brand-600 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300"}`}>
                         {rep.numero_recorrencia ?? "?"}
                       </span>
                       <span className="text-slate-600 dark:text-slate-400">
@@ -268,7 +268,7 @@ export default function ServicoDetailPage() {
                     {rep.id_servico === servico.id_servico ? (
                       <span className="text-xs italic text-slate-400 dark:text-slate-500">OS atual</span>
                     ) : (
-                      <Link href={`/servicos/${rep.id_servico}`} className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 font-medium">
+                      <Link href={`/servicos/${rep.id_servico}`} className="text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 font-medium">
                         Ver OS &rarr;
                       </Link>
                     )}
@@ -363,9 +363,9 @@ export default function ServicoDetailPage() {
                   </div>
                 )}
                 {servico.valor_servico !== null && (
-                  <div className="bg-indigo-50 dark:bg-violet-900/20 shadow-sm p-4 border border-indigo-100 dark:border-violet-500/30 rounded-lg">
-                    <p className="text-indigo-600/80 dark:text-violet-400 mb-1">Valor Total</p>
-                    <p className="text-xl font-bold text-indigo-700 dark:text-violet-300">R$ {servico.valor_servico?.toFixed(2)}</p>
+                  <div className="bg-brand-50 dark:bg-brand-900/20 shadow-sm p-4 border border-brand-100 dark:border-brand-500/30 rounded-lg">
+                    <p className="text-brand-600/80 dark:text-brand-400 mb-1">Valor Total</p>
+                    <p className="text-xl font-bold text-brand-700 dark:text-brand-300">R$ {servico.valor_servico?.toFixed(2)}</p>
                   </div>
                 )}
               </div>
@@ -485,7 +485,7 @@ export default function ServicoDetailPage() {
             </button>
             <Link
               href={`/servicos/${servicoId}/editar`}
-              className="bg-violet-600 dark:bg-violet-500 hover:bg-violet-700 dark:hover:bg-violet-600 text-white font-medium py-2 px-6 rounded-lg transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-violet-500 text-sm flex-1 sm:flex-none text-center"
+              className="bg-brand-600 dark:bg-brand-500 hover:bg-brand-700 dark:hover:bg-brand-600 text-white font-medium py-2 px-6 rounded-lg transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 text-sm flex-1 sm:flex-none text-center"
             >
               Editar OS
             </Link>

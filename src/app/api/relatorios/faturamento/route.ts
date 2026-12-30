@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 import type { Prisma } from "@prisma/client";
-import { filtroStatusFinal } from "@/lib/status";
+import { dataReferencia, filtroFaturamento } from "@/lib/faturamento";
 import { formatarData } from "@/lib/datas";
 import { somarValores } from "@/lib/valores";
 import PDFDocument from "pdfkit";
@@ -38,38 +38,7 @@ export async function GET(request: NextRequest) {
   try {
     const inicio = new Date(data_inicio);
     const fim = new Date(data_fim);
-    const agora = new Date();
-    // Nunca conta saídas no futuro (ex.: repetições de cobranças recorrentes ainda não realizadas).
-    const fimEfetivo = fim > agora ? agora : fim;
-
-    // Faturado = OS com status final (concluída) e com valor, contada no mês de referência:
-    // - pela data de saída, quando ela existe e não é anterior à entrada;
-    // - pela data de entrada, quando não há saída ou a saída é anterior à entrada
-    //   (caso das repetições recorrentes antigas, gravadas com a saída do dia em que a série foi criada).
-    const campos = prisma.servico.fields;
-    const whereClause: Prisma.ServicoWhereInput = {
-      status_atual: filtroStatusFinal,
-      valor_servico: { gt: 0 },
-      OR: [
-        // OS com data de cobrança: contam no dia da cobrança (agora ou a data futura informada).
-        { data_cobranca: { gte: inicio, lte: fimEfetivo } },
-        {
-          data_cobranca: null,
-          AND: [
-            { data_efetiva_saida: { gte: inicio, lte: fimEfetivo } },
-            { data_efetiva_saida: { gte: campos.data_entrada } },
-          ],
-        },
-        {
-          data_cobranca: null,
-          data_entrada: { gte: inicio, lte: fimEfetivo },
-          OR: [
-            { data_efetiva_saida: null },
-            { data_efetiva_saida: { lt: campos.data_entrada } },
-          ],
-        },
-      ],
-    };
+    const whereClause: Prisma.ServicoWhereInput = filtroFaturamento(inicio, fim);
 
     if (tipo_pessoa_cliente && tipo_pessoa_cliente !== "TODOS") {
       whereClause.cliente = {
@@ -85,11 +54,6 @@ export async function GET(request: NextRequest) {
       },
       orderBy: [{ data_entrada: "asc" }],
     });
-
-    // Data usada no relatório: a mesma regra do filtro acima.
-    const dataReferencia = (s: { data_entrada: Date; data_efetiva_saida: Date | null; data_cobranca: Date | null }) =>
-      s.data_cobranca ??
-      (s.data_efetiva_saida && s.data_efetiva_saida >= s.data_entrada ? s.data_efetiva_saida : s.data_entrada);
 
     const servicosFaturados = servicosEncontrados
       .map((s) => ({ ...s, data_referencia: dataReferencia(s) }))

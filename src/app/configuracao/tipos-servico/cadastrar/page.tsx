@@ -86,13 +86,13 @@ export default function CadastrarServicoPage() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
           <div>
             <label htmlFor="nome_tipo_servico" className="block text-sm font-medium text-slate-700">Tipo de Serviço</label>
-            <input type="text" id="nome_tipo_servico" {...register("nome_tipo_servico")} className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900" />
+            <input type="text" id="nome_tipo_servico" {...register("nome_tipo_servico")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900" />
             {errors.nome_tipo_servico && <p className="text-red-500 text-xs mt-1">{errors.nome_tipo_servico?.message}</p>}
           </div>
 
           <div>
             <label htmlFor="descricao" className="block text-sm font-medium text-slate-700">Descrição</label>
-            <textarea id="descricao" {...register("descricao")} rows={3} className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900" />
+            <textarea id="descricao" {...register("descricao")} rows={3} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900" />
             {errors.descricao && <p className="text-red-500 text-xs mt-1">{errors.descricao?.message}</p>}
           </div>
 
@@ -107,7 +107,7 @@ export default function CadastrarServicoPage() {
             </button>
             <button
               type="submit"
-              className="bg-violet-600 dark:bg-violet-500 hover:bg-violet-700 dark:hover:bg-violet-600 text-white font-medium py-2.5 px-6 rounded-lg disabled:opacity-50 transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-violet-500 w-full sm:w-auto text-sm"
+              className="bg-brand-600 dark:bg-brand-500 hover:bg-brand-700 dark:hover:bg-brand-600 text-white font-medium py-2.5 px-6 rounded-lg disabled:opacity-50 transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 w-full sm:w-auto text-sm"
               disabled={isSubmitting}
             >
               {isSubmitting ? "Salvando..." : "Salvar Tipo de Serviço"}

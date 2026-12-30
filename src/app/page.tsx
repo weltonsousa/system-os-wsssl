@@ -5,7 +5,7 @@ import { buttonVariants } from '@/components/ui/Button';
 
 export default function HomePage() {
   return (
-    <div className="max-w-4xl mx-auto space-y-12">
+    <div className="min-h-screen px-4 py-12"><div className="max-w-4xl mx-auto space-y-12">
       <section className="text-center space-y-6 pt-12">
         <h1 className="text-5xl md:text-6xl font-display font-bold text-slate-900 tracking-tighter">
           WS Service Solutions
@@ -16,9 +16,9 @@ export default function HomePage() {
       </section>
 
       <div className="grid md:grid-cols-2 gap-8">
-        <Card className="hover:border-indigo-200 transition-colors group">
+        <Card className="hover:border-brand-200 transition-colors group">
           <div className="p-2 space-y-4">
-            <h3 className="text-lg font-semibold text-slate-900 group-hover:text-indigo-600 transition-colors">
+            <h3 className="text-lg font-semibold text-slate-900 group-hover:text-brand-600 transition-colors">
               Soluções em TI
             </h3>
             <p className="text-slate-500 text-sm leading-relaxed">
@@ -36,12 +36,12 @@ export default function HomePage() {
           </div>
         </Card>
 
-        <Card className="hover:border-indigo-200 transition-colors">
+        <Card className="hover:border-brand-200 transition-colors">
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-slate-900">Sobre o Sistema</h3>
             <p className="text-slate-500 text-sm leading-relaxed">
               Desenvolvido para otimizar processos e garantir a satisfação do cliente.
-              Utilize a navegação superior para acessar os módulos de Clientes, Serviços e Relatórios.
+              Utilize o menu lateral para acessar os módulos de Clientes, Serviços e Relatórios.
             </p>
             <div className="pt-4">
               <Link href="/login" className={buttonVariants('primary', 'md', 'w-full')}>
@@ -57,6 +57,7 @@ export default function HomePage() {
           Internal System v2.0
         </p>
       </footer>
+    </div>
     </div>
   );
 }

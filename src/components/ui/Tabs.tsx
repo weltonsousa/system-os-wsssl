@@ -38,7 +38,7 @@ export function Tabs({ tabs, defaultTab }: TabsProps) {
                             id={`tab-${tab.id}`}
                             onClick={() => setActiveTab(tab.id)}
                             className={`flex-1 flex items-center justify-center gap-2 py-2.5 text-sm font-medium leading-5 rounded-lg transition-all duration-300 ${isActive
-                                    ? "bg-white text-violet-600 shadow-sm dark:bg-slate-900 dark:text-violet-400"
+                                    ? "bg-white text-brand-600 shadow-sm dark:bg-slate-900 dark:text-brand-400"
                                     : "text-slate-600 hover:bg-slate-200/50 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-slate-200"
                                 }`}
                         >

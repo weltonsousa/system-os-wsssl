@@ -77,12 +77,12 @@ function ListaCategorias({ tipo, categorias, recarregar }: { tipo: TipoLancament
             <span className="space-x-3 whitespace-nowrap">
               {editando === c.id_categoria ? (
                 <>
-                  <button onClick={() => salvarNome(c)} className="text-indigo-600">Salvar</button>
+                  <button onClick={() => salvarNome(c)} className="text-brand-600">Salvar</button>
                   <button onClick={() => setEditando(null)} className="text-slate-500">Voltar</button>
                 </>
               ) : (
                 <>
-                  {c.ativo && <button onClick={() => { setEditando(c.id_categoria); setNome(c.nome); }} className="text-indigo-600">Renomear</button>}
+                  {c.ativo && <button onClick={() => { setEditando(c.id_categoria); setNome(c.nome); }} className="text-brand-600">Renomear</button>}
                   <button onClick={() => alternar(c)} className={c.ativo ? "text-rose-600" : "text-emerald-700"}>{c.ativo ? "Remover" : "Reativar"}</button>
                 </>
               )}
@@ -92,7 +92,7 @@ function ListaCategorias({ tipo, categorias, recarregar }: { tipo: TipoLancament
       </ul>
       <form onSubmit={criar} className="mt-3 flex gap-2">
         <input className="border border-slate-300 rounded-md p-2 flex-1 text-sm text-slate-900" placeholder="Nova categoria" value={nova} onChange={(e) => setNova(e.target.value)} />
-        <button className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md text-sm">Adicionar</button>
+        <button className="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-md text-sm">Adicionar</button>
       </form>
     </Card>
   );
@@ -147,7 +147,7 @@ function ListaContas({ contas, recarregar }: { contas: ContaFinanceira[]; recarr
                 {c.nome} <span className="text-xs text-slate-500">· {LABEL_TIPO_CONTA[c.tipo]} · saldo inicial {formatarMoeda(c.saldo_inicial)}{c.data_saldo_inicial ? ` em ${diaDoInstante(c.data_saldo_inicial).split("-").reverse().join("/")}` : ""}</span>
               </span>
               <span className="space-x-3 whitespace-nowrap">
-                {c.ativo && <button onClick={() => setForm({ id_conta: c.id_conta, nome: c.nome, tipo: c.tipo, saldo: valorParaCampo(c.saldo_inicial), data: diaDoInstante(c.data_saldo_inicial) })} className="text-indigo-600">Editar</button>}
+                {c.ativo && <button onClick={() => setForm({ id_conta: c.id_conta, nome: c.nome, tipo: c.tipo, saldo: valorParaCampo(c.saldo_inicial), data: diaDoInstante(c.data_saldo_inicial) })} className="text-brand-600">Editar</button>}
                 <button onClick={() => alternar(c)} className={c.ativo ? "text-rose-600" : "text-emerald-700"}>{c.ativo ? "Remover" : "Reativar"}</button>
               </span>
             </li>
@@ -163,7 +163,7 @@ function ListaContas({ contas, recarregar }: { contas: ContaFinanceira[]; recarr
         <input className={inputClass} type="date" value={form.data} onChange={(e) => setForm({ ...form, data: e.target.value })} aria-label="Data do saldo inicial" />
         <div className="sm:col-span-2 flex justify-end gap-2">
           {form.id_conta && <button type="button" onClick={() => setForm(vazio)} className="border border-slate-300 text-slate-700 py-2 px-4 rounded-md">Voltar</button>}
-          <button className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md">{form.id_conta ? "Salvar conta" : "Adicionar conta"}</button>
+          <button className="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-md">{form.id_conta ? "Salvar conta" : "Adicionar conta"}</button>
         </div>
       </form>
     </Card>

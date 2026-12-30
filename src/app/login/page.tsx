@@ -1,5 +1,6 @@
 "use client";
 import { useAlert } from "@/components/ui/AlertContext";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/utils/supabase/client";
@@ -42,50 +43,90 @@ export default function Login() {
     }
   };
 
+  const campo =
+    "w-full h-11 px-3 rounded-lg border border-slate-300 bg-white text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-100 transition disabled:opacity-60";
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-100">
-      <div className="bg-white p-8 rounded-lg shadow-md w-96">
-        <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">
-          Acessar o Sistema
-        </h2>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div className="mb-4">
-            <label className="block mb-2 text-sm font-medium text-gray-700">
-              Email
-            </label>
-            <input
-              type="email"
-              placeholder="seu@email.com"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              disabled={isLoading}
-            />
+    <div className="min-h-screen grid lg:grid-cols-2">
+      <section className="relative hidden lg:flex flex-col justify-between overflow-hidden bg-gradient-to-br from-brand-800 via-brand-900 to-brand-950 p-12 text-white">
+        <div
+          aria-hidden
+          className="absolute -right-32 -top-32 w-[28rem] h-[28rem] rounded-full bg-brand-500/20 blur-3xl"
+        />
+        <div
+          aria-hidden
+          className="absolute -left-24 bottom-0 w-80 h-80 rounded-full bg-brand-300/10 blur-3xl"
+        />
+        <div className="relative flex items-center gap-3">
+          <span className="grid place-items-center w-11 h-11 rounded-xl bg-white overflow-hidden">
+            <Image src="/logo2.png" alt="" width={44} height={44} className="scale-150" />
+          </span>
+          <span className="leading-tight">
+            <span className="block font-display text-lg font-semibold text-white">WSS Service</span>
+            <span className="block text-[11px] uppercase tracking-[0.2em] text-brand-200">Solutions</span>
+          </span>
+        </div>
+        <div className="relative max-w-md space-y-4">
+          <h1 className="font-display text-4xl font-semibold leading-tight text-white">
+            Ordens de serviço, vendas e financeiro num só lugar.
+          </h1>
+          <p className="text-brand-100/80">
+            Acompanhe cada atendimento do equipamento à entrega, e veja o que entra e sai do caixa da empresa.
+          </p>
+        </div>
+        <p className="relative text-xs text-brand-200/70">© {new Date().getFullYear()} WSS Service Solutions</p>
+      </section>
+
+      <section className="flex items-center justify-center p-6 sm:p-12 bg-white">
+        <div className="w-full max-w-sm">
+          <div className="lg:hidden mb-8 flex justify-center">
+            <Image src="/logo2.png" alt="WSS Service Solutions" width={120} height={120} />
           </div>
-          <div className="mb-6">
-            <label className="block mb-2 text-sm font-medium text-gray-700">
-              Senha
-            </label>
-            <input
-              type="password"
-              placeholder="Senha"
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-900"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
+          <h2 className="font-display text-2xl font-semibold text-slate-900">Acessar o sistema</h2>
+          <p className="mt-1 mb-8 text-sm text-slate-500">Entre com o e-mail e a senha da sua conta.</p>
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <label htmlFor="email" className="block mb-1.5 text-sm font-medium text-slate-700">
+                E-mail
+              </label>
+              <input
+                id="email"
+                type="email"
+                autoComplete="email"
+                placeholder="seu@email.com"
+                className={campo}
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                disabled={isLoading}
+              />
+            </div>
+            <div>
+              <label htmlFor="senha" className="block mb-1.5 text-sm font-medium text-slate-700">
+                Senha
+              </label>
+              <input
+                id="senha"
+                type="password"
+                autoComplete="current-password"
+                placeholder="Sua senha"
+                className={campo}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                disabled={isLoading}
+              />
+            </div>
+            <button
+              type="submit"
               disabled={isLoading}
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={isLoading}
-            className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed transition duration-200"
-          >
-            {isLoading ? 'Entrando...' : 'Entrar'}
-          </button>
-        </form>
-      </div>
+              className="w-full h-11 rounded-lg bg-brand-600 text-white font-medium shadow-sm hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            >
+              {isLoading ? "Entrando..." : "Entrar"}
+            </button>
+          </form>
+        </div>
+      </section>
     </div>
   );
 }

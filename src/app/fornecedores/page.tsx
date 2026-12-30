@@ -62,7 +62,7 @@ export default function FornecedoresPage() {
           <h1 className="text-3xl font-bold text-slate-800">Fornecedores</h1>
           <Link
             href="/fornecedores/cadastrar"
-            className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors shadow-sm"
+            className="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-md transition-colors shadow-sm"
           >
             Cadastrar
           </Link>
@@ -74,12 +74,12 @@ export default function FornecedoresPage() {
             name="search"
             placeholder="Buscar por nome, CPF/CNPJ ou email..."
             defaultValue={searchTerm}
-            className="border-slate-300 focus:ring-indigo-500 focus:border-indigo-500 p-2 rounded-md w-full sm:w-1/2 text-slate-900 border"
+            className="border-slate-300 focus:ring-brand-500 focus:border-brand-500 p-2 rounded-md w-full sm:w-1/2 text-slate-900 border"
           />
           <select
             name="tipo"
             defaultValue={tipoFiltro}
-            className="border-slate-300 focus:ring-indigo-500 focus:border-indigo-500 p-2 rounded-md text-slate-900 border"
+            className="border-slate-300 focus:ring-brand-500 focus:border-brand-500 p-2 rounded-md text-slate-900 border"
           >
             <option value="">Todos os tipos</option>
             <option value="TI">T.I.</option>
@@ -102,7 +102,7 @@ export default function FornecedoresPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full bg-white shadow-md rounded-lg">
-              <thead className="bg-gray-400">
+              <thead className="bg-slate-400">
                 <tr>
                   <th className="py-3 px-4 text-left text-black">Nome/Razão Social</th>
                   <th className="py-3 px-4 text-left text-black">Tipo</th>
@@ -114,14 +114,14 @@ export default function FornecedoresPage() {
               </thead>
               <tbody>
                 {fornecedores.map((fornecedor) => (
-                  <tr key={fornecedor.id_fornecedor} className="border-b hover:bg-gray-50">
+                  <tr key={fornecedor.id_fornecedor} className="border-b hover:bg-slate-50">
                     <td className="py-3 px-4 text-black">
                       {fornecedor.tipo_pessoa === "FISICA"
                         ? fornecedor.nome_completo
                         : fornecedor.razao_social}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-700">
+                      <span className="inline-block px-2 py-0.5 rounded-full text-xs font-medium bg-brand-100 text-brand-700">
                         {LABEL_TIPO[fornecedor.tipo_fornecedor] ?? fornecedor.tipo_fornecedor}
                       </span>
                     </td>
@@ -152,7 +152,7 @@ export default function FornecedoresPage() {
             <button
               onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
               disabled={currentPage === 1}
-              className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-l disabled:opacity-50"
+              className="bg-slate-300 hover:bg-slate-400 text-slate-800 font-bold py-2 px-4 rounded-l disabled:opacity-50"
             >
               Anterior
             </button>
@@ -162,7 +162,7 @@ export default function FornecedoresPage() {
             <button
               onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
               disabled={currentPage === totalPages}
-              className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-r disabled:opacity-50"
+              className="bg-slate-300 hover:bg-slate-400 text-slate-800 font-bold py-2 px-4 rounded-r disabled:opacity-50"
             >
               Próxima
             </button>

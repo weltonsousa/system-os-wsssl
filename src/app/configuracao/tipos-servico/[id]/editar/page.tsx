@@ -106,22 +106,22 @@ export default function EditarTiposServicoPage() {
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
 
         <div>
-          <label htmlFor="nome_tipo_servico" className="block text-sm font-medium text-gray-700">Nome do Tipo de Serviço</label>
+          <label htmlFor="nome_tipo_servico" className="block text-sm font-medium text-slate-700">Nome do Tipo de Serviço</label>
           <input id="nome_tipo_servico" {...register("nome_tipo_servico")} />
           {errors.nome_tipo_servico && <p className="text-red-500 text-xs mt-1">{errors.nome_tipo_servico.message}</p>}
         </div>
 
         <h2 className="text-xl font-semibold pt-4 border-t mt-6">Descrição</h2>
         <div>
-          <label htmlFor="descricao" className="block text-sm font-medium text-gray-700">Descrição do Tipo de Serviço</label>
-          <input type="text" id="descricao" {...register("descricao")} className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2" />
+          <label htmlFor="descricao" className="block text-sm font-medium text-slate-700">Descrição do Tipo de Serviço</label>
+          <input type="text" id="descricao" {...register("descricao")} className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2" />
         </div>
 
         <div className="flex justify-end space-x-3 pt-4">
           <button
             type="button"
             onClick={() => router.push(`/configuracao/tipos-servico`)} // Voltar para detalhes
-            className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded"
+            className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2 px-4 rounded"
             disabled={isSubmitting}
           >
             Cancelar

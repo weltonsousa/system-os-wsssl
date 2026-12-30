@@ -223,7 +223,7 @@ export default function EditarClientePage() {
     }
   };
 
-  const inputClassName = "mt-1 block w-full shadow-sm sm:text-sm border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:ring-violet-500 focus:border-violet-500 bg-slate-50 dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-violet-400 dark:focus:border-violet-400 dark:placeholder-slate-500 transition-colors";
+  const inputClassName = "mt-1 block w-full shadow-sm sm:text-sm border border-slate-300 rounded-lg p-2.5 text-slate-900 focus:ring-brand-500 focus:border-brand-500 bg-slate-50 dark:bg-slate-800/50 dark:border-slate-700 dark:text-slate-100 dark:focus:ring-brand-400 dark:focus:border-brand-400 dark:placeholder-slate-500 transition-colors";
 
   const tabs: TabItem[] = [
     {
@@ -426,7 +426,7 @@ export default function EditarClientePage() {
               id="ativo"
               type="checkbox"
               {...register("ativo")}
-              className="w-5 h-5 text-violet-600 bg-white border-slate-300 rounded focus:ring-violet-600 dark:bg-slate-700 dark:border-slate-600 dark:focus:ring-violet-500"
+              className="w-5 h-5 text-brand-600 bg-white border-slate-300 rounded focus:ring-brand-600 dark:bg-slate-700 dark:border-slate-600 dark:focus:ring-brand-500"
             />
             <label htmlFor="ativo" className="text-sm font-medium text-slate-700 dark:text-slate-200 cursor-pointer select-none">
               Cliente Ativo
@@ -451,7 +451,7 @@ export default function EditarClientePage() {
     return (
       <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl flex items-center justify-center min-h-[50vh]">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-violet-600 border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border-4 border-brand-600 border-t-transparent rounded-full animate-spin"></div>
           <p className="text-slate-500 dark:text-slate-400 font-medium">Carregando formulário...</p>
         </div>
       </div>
@@ -512,7 +512,7 @@ export default function EditarClientePage() {
               </button>
               <button
                 type="submit"
-                className="bg-violet-600 dark:bg-violet-500 hover:bg-violet-700 dark:hover:bg-violet-600 text-white font-medium py-2.5 px-6 rounded-lg disabled:opacity-50 transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-violet-500 w-full sm:w-auto text-sm"
+                className="bg-brand-600 dark:bg-brand-500 hover:bg-brand-700 dark:hover:bg-brand-600 text-white font-medium py-2.5 px-6 rounded-lg disabled:opacity-50 transition-colors shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 w-full sm:w-auto text-sm"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Salvando..." : "Salvar Alterações"}

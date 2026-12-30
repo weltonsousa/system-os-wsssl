@@ -79,7 +79,7 @@ export default function StatusServicoPage() {
       <Card>
         <div className="flex justify-between items-center mb-6">
           <h1 className="text-3xl font-bold">Status de Serviço</h1>
-          <Link href="/configuracao/status-servico/cadastrar" className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors shadow-sm">
+          <Link href="/configuracao/status-servico/cadastrar" className="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-md transition-colors shadow-sm">
             Cadastrar
           </Link>
         </div>
@@ -96,7 +96,7 @@ export default function StatusServicoPage() {
             name="status_filter"
             value={statusFilter}
             onChange={handleStatusFilterChange}
-            className="border p-2 rounded w-full md:w-1/4 hover:bg-gray-700 hover:text-white"
+            className="border p-2 rounded w-full md:w-1/4 hover:bg-slate-700 hover:text-white"
           >
             <option value="" >Todos os Status</option>
             {statusServico.map(status => (
@@ -105,7 +105,7 @@ export default function StatusServicoPage() {
               </option>
             ))}
           </select>
-          <button type="submit" className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
+          <button type="submit" className="bg-slate-500 hover:bg-slate-700 text-white font-bold py-2 px-4 rounded">
             Buscar
           </button>
         </form>
@@ -118,7 +118,7 @@ export default function StatusServicoPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="min-w-full bg-white shadow-md rounded-lg">
-              <thead className="bg-gray-400">
+              <thead className="bg-slate-400">
                 <tr>
                   <th className="py-3 px-4 text-left text-black">Status</th>
                   <th className="py-3 px-4 text-left text-black">Ações</th>
@@ -126,11 +126,11 @@ export default function StatusServicoPage() {
               </thead>
               <tbody>
                 {statusServico.map((statu) => (
-                  <tr key={statu.id_status_servico} className="border-b hover:bg-gray-50">
+                  <tr key={statu.id_status_servico} className="border-b hover:bg-slate-50">
                     <td className="py-3 px-4 text-black">{statu.nome_status}</td>
                     {/* <td className="py-3 px-4 text-black">{statu.descricao}</td> */}
                     <td className="py-3 px-4 text-black">
-                      <Link href={`/configuracao/status-servico/${statu.id_status_servico}`} className="text-blue-500 hover:underline mr-2">
+                      <Link href={`/configuracao/status-servico/${statu.id_status_servico}`} className="text-brand-500 hover:underline mr-2">
                         Editar
                       </Link>
                       {/* Adicionar link para editar e botão de excluir posteriormente */}
@@ -147,7 +147,7 @@ export default function StatusServicoPage() {
             <button
               onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
               disabled={currentPage === 1}
-              className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-l disabled:opacity-50"
+              className="bg-slate-300 hover:bg-slate-400 text-slate-800 font-bold py-2 px-4 rounded-l disabled:opacity-50"
             >
               Anterior
             </button>
@@ -157,7 +157,7 @@ export default function StatusServicoPage() {
             <button
               onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
               disabled={currentPage === totalPages}
-              className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-r disabled:opacity-50"
+              className="bg-slate-300 hover:bg-slate-400 text-slate-800 font-bold py-2 px-4 rounded-r disabled:opacity-50"
             >
               Próxima
             </button>

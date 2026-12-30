@@ -106,7 +106,7 @@ export default function FluxoCaixaPage() {
                 </thead>
                 <tbody>
                   {dias.map((d) => (
-                    <tr key={d.dia} className={`border-b border-slate-100 text-slate-800 ${d.dia === hoje ? "bg-indigo-50" : ""}`}>
+                    <tr key={d.dia} className={`border-b border-slate-100 text-slate-800 ${d.dia === hoje ? "bg-brand-50" : ""}`}>
                       <td className="py-2 px-3 whitespace-nowrap">{d.dia.split("-").reverse().join("/")}</td>
                       <td className="py-2 px-3 text-right text-emerald-700">{d.entradas_realizadas ? formatarMoeda(d.entradas_realizadas) : ""}</td>
                       <td className="py-2 px-3 text-right text-rose-700">{d.saidas_realizadas ? formatarMoeda(d.saidas_realizadas) : ""}</td>

@@ -238,7 +238,7 @@ export default function LancamentoForm({ lancamento, tipoInicial = "PAGAR" }: Pr
 
           <div className="flex justify-end gap-3">
             <button type="button" onClick={() => router.back()} className="border border-slate-300 text-slate-700 hover:bg-slate-50 font-medium py-2 px-4 rounded-md text-sm">Cancelar</button>
-            <button type="submit" disabled={salvando} className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md text-sm disabled:opacity-50">
+            <button type="submit" disabled={salvando} className="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-md text-sm disabled:opacity-50">
               {salvando ? "Salvando..." : "Salvar"}
             </button>
           </div>

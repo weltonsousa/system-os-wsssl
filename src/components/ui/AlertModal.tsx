@@ -40,12 +40,12 @@ const alertStyles = {
   },
   info: {
     icon: 'ℹ',
-    bgColor: 'bg-indigo-50',
-    borderColor: 'border-indigo-200',
-    iconColor: 'text-indigo-600',
-    titleColor: 'text-indigo-900',
-    messageColor: 'text-indigo-700',
-    buttonColor: 'bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500',
+    bgColor: 'bg-brand-50',
+    borderColor: 'border-brand-200',
+    iconColor: 'text-brand-600',
+    titleColor: 'text-brand-900',
+    messageColor: 'text-brand-700',
+    buttonColor: 'bg-brand-600 hover:bg-brand-700 focus:ring-brand-500',
   },
 };
 
@@ -84,7 +84,7 @@ export default function AlertModal({ isOpen, onClose, type, title, message }: Al
               </div>
             </div>
           </div>
-          <div className="bg-gray-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
+          <div className="bg-slate-50 px-4 py-3 sm:flex sm:flex-row-reverse sm:px-6">
             <button
               type="button"
               className={`inline-flex w-full justify-center rounded-md px-3 py-2 text-sm font-semibold text-white shadow-sm sm:ml-3 sm:w-auto ${styles.buttonColor}`}

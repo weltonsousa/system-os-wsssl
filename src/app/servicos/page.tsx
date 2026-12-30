@@ -2,9 +2,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Servico, PaginatedResponse, TipoServico, StatusServico } from "@/types";
 import Card from "@/components/ui/Card";
+import PageHeader from "@/components/ui/PageHeader";
+import StatusBadge from "@/components/ui/StatusBadge";
+import { buttonVariants } from "@/components/ui/Button";
+import { formatarMoeda } from "@/lib/financeiro";
+import { ChevronRightIcon, MagnifyingGlassIcon, PlusIcon, WrenchScrewdriverIcon } from "@heroicons/react/24/outline";
 import { formatarData } from "@/lib/datas";
 
 async function fetchServicos(page: number = 1, limit: number = 10, search: string = "", status_filter: string = "", mes_referencia: string = "") {
@@ -42,7 +48,7 @@ async function fetchStatusServico() {
   return json.data as StatusServico[];
 }
 
-export default function ServicosPage() {
+function ListaServicos() {
   const [servicos, setServicos] = useState<Servico[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -53,6 +59,16 @@ export default function ServicosPage() {
   const [statusServicos, setStatusServicos] = useState<StatusServico[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  // Busca vinda da barra do topo (/servicos?busca=...).
+  const parametros = useSearchParams();
+  const buscaDaUrl = parametros.get("busca");
+  useEffect(() => {
+    if (buscaDaUrl !== null) {
+      setSearchTerm(buscaDaUrl);
+      setCurrentPage(1);
+    }
+  }, [buscaDaUrl]);
 
   useEffect(() => {
     Promise.all([
@@ -101,33 +117,41 @@ export default function ServicosPage() {
     setCurrentPage(1); // Reset to first page on filter change
   };
 
-  return (
-    <div className="container mx-auto p-4 max-w-6xl">
-      <Card>
-        <div className="flex justify-between items-center mb-6">
-          <h1 className="text-3xl font-bold text-slate-800">Ordens de Serviço</h1>
-          <Link href="/servicos/cadastrar" className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md transition-colors shadow-sm">
-            Cadastrar
-          </Link>
-        </div>
+  const campo =
+    "h-10 rounded-lg border border-slate-200 bg-white px-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-400 focus:ring-2 focus:ring-brand-100 outline-none transition";
+  const agora = Date.now();
+  const filtrando = Boolean(searchTerm || statusFilter || mesReferencia);
 
-        <form onSubmit={handleSearch} className="mb-6 flex flex-wrap gap-2 items-center">
-          <input
-            type="text"
-            name="search"
-            placeholder="Buscar por OS, cliente, descrição..."
-            className="border-slate-300 focus:ring-indigo-500 focus:border-indigo-500 p-2 rounded-md w-full md:w-1/3 text-slate-900 border"
-            defaultValue={searchTerm}
-          />
-          <select
-            name="status_filter"
-            value={statusFilter}
-            onChange={handleStatusFilterChange}
-            className="border-slate-300 focus:ring-indigo-500 focus:border-indigo-500 p-2 rounded-md w-full md:w-1/4 text-slate-900 border"
-          >
-            <option value="" >Todos os Status</option>
-            {statusServicos.map(status => (
-              <option key={status.id_status_servico} value={status.id_status_servico} >
+  return (
+    <div className="animar-entrada">
+      <PageHeader
+        titulo="Ordens de serviço"
+        descricao="Atendimentos, vendas e cobranças recorrentes."
+        acoes={
+          <Link href="/servicos/cadastrar" className={buttonVariants("primary", "md")}>
+            <PlusIcon className="w-4 h-4" />
+            Nova OS
+          </Link>
+        }
+      />
+
+      <Card noPadding>
+        <form onSubmit={handleSearch} className="flex flex-wrap items-center gap-2 border-b border-slate-100 p-4">
+          <div className="relative w-full md:w-80">
+            <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <input
+              key={searchTerm}
+              type="text"
+              name="search"
+              placeholder="Buscar por OS, cliente, descrição..."
+              className={`${campo} w-full pl-9`}
+              defaultValue={searchTerm}
+            />
+          </div>
+          <select name="status_filter" value={statusFilter} onChange={handleStatusFilterChange} className={`${campo} w-full md:w-48`}>
+            <option value="">Todos os status</option>
+            {statusServicos.map((status) => (
+              <option key={status.id_status_servico} value={status.id_status_servico}>
                 {status.nome_status}
               </option>
             ))}
@@ -137,87 +161,139 @@ export default function ServicosPage() {
             name="mes_referencia"
             value={mesReferencia}
             onChange={handleMesReferenciaChange}
-            title="Filtrar por mês da Data de Entrada"
-            className="border-slate-300 focus:ring-indigo-500 focus:border-indigo-500 p-2 rounded-md w-full md:w-auto text-slate-900 border"
+            title="Filtrar pelo mês da cobrança (ou da entrada, nas OS antigas)"
+            className={`${campo} w-full md:w-auto`}
           />
-          {mesReferencia && (
-            <button
-              type="button"
-              onClick={() => { setMesReferencia(""); setCurrentPage(1); }}
-              className="text-sm text-slate-500 hover:text-slate-700 underline"
-            >
-              Limpar mês
-            </button>
-          )}
-          <button type="submit" className="bg-slate-700 hover:bg-slate-800 text-white font-medium py-2 px-4 rounded-md transition-colors shadow-sm">
+          <button type="submit" className={buttonVariants("secondary", "md")}>
             Buscar
           </button>
+          {filtrando && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchTerm("");
+                setStatusFilter("");
+                setMesReferencia("");
+                setCurrentPage(1);
+              }}
+              className="text-sm font-medium text-slate-500 hover:text-slate-800"
+            >
+              Limpar filtros
+            </button>
+          )}
         </form>
 
-        {error && <p className="text-red-500 bg-red-100 p-3 rounded mb-4">{error}</p>}
-        {loading ? (
-          <p>Carregando serviços...</p>
-        ) : servicos.length === 0 ? (
-          <p>Nenhuma ordem de serviço encontrada.</p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full bg-white shadow-md rounded-lg">
-              <thead className="bg-gray-400">
-                <tr>
-                  <th className="py-3 px-4 text-left text-black">OS</th>
-                  <th className="py-3 px-4 text-left text-black">Cliente</th>
-                  <th className="py-3 px-4 text-left text-black">Tipo de Serviço</th>
-                  <th className="py-3 px-4 text-left text-black">Data Entrada</th>
-                  <th className="py-3 px-4 text-left text-black">Cobrança</th>
-                  <th className="py-3 px-4 text-left text-black">Status</th>
-                  <th className="py-3 px-4 text-left text-black">Valor Total</th>
-                  <th className="py-3 px-4 text-left text-black">Ações</th>
-                </tr>
-              </thead>
-              <tbody>
-                {servicos.map((servico) => (
-                  <tr key={servico.id_servico} className="border-b hover:bg-gray-50">
-                    <td className="py-3 px-4 text-black">{servico.id_servico?.substring(0, 8)}...</td>
-                    <td className="py-3 px-4 text-black">{servico.cliente?.nome_completo || servico.cliente?.razao_social}</td>
-                    <td className="py-3 px-4 text-black">{servico.tipo_servico?.nome_tipo_servico}</td>
-                    <td className="py-3 px-4 text-black">{formatarData(servico.data_entrada!)}</td>
-                    <td className="py-3 px-4 text-black">{formatarData(servico.data_cobranca ?? servico.data_entrada!)}</td>
-                    <td className="py-3 px-4 text-black">{servico.status_atual?.nome_status}</td>
-                    <td className="py-3 px-4 text-black">R$ {(servico.valor_servico || 0).toFixed(2)}</td>
-                    <td className="py-3 px-4">
-                      <Link href={`/servicos/${servico.id_servico}`}
-                        className="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-medium py-2.5 px-6 rounded-lg transition-colors focus:ring-2 focus:ring-offset-2 focus:ring-slate-500 w-full sm:w-auto text-sm"
-                      >
-                        Detalhes
-                      </Link>
-                      {/* Adicionar link para editar e botão de excluir posteriormente */}
-                    </td>
+        {error && <p className="m-4 rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
+
+        <div className="overflow-x-auto">
+          <table className="min-w-full text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50/80 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+                <th className="py-3 pl-4 pr-3">Cliente</th>
+                <th className="px-3 py-3">Tipo</th>
+                <th className="px-3 py-3">Entrada</th>
+                <th className="px-3 py-3">Cobrança</th>
+                <th className="px-3 py-3">Status</th>
+                <th className="px-3 py-3 text-right">Total</th>
+                <th className="py-3 pl-3 pr-4"><span className="sr-only">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {loading ? (
+                Array.from({ length: 6 }).map((_, i) => (
+                  <tr key={i}>
+                    {Array.from({ length: 7 }).map((__, j) => (
+                      <td key={j} className="px-4 py-4">
+                        <div className="h-3.5 rounded bg-slate-100 animate-pulse" style={{ width: `${50 + ((i + j) % 4) * 12}%` }} />
+                      </td>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+                ))
+              ) : servicos.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="px-4 py-16 text-center">
+                    <WrenchScrewdriverIcon className="mx-auto w-10 h-10 text-slate-300" />
+                    <p className="mt-3 font-medium text-slate-900">
+                      {filtrando ? "Nenhuma OS encontrada com esses filtros" : "Nenhuma OS cadastrada ainda"}
+                    </p>
+                    <p className="mt-1 text-slate-500">
+                      {filtrando ? "Tente outra busca ou limpe os filtros." : "Cadastre a primeira para começar."}
+                    </p>
+                    {!filtrando && (
+                      <Link href="/servicos/cadastrar" className={buttonVariants("primary", "md", "mt-4")}>
+                        Cadastrar primeira OS
+                      </Link>
+                    )}
+                  </td>
+                </tr>
+              ) : (
+                servicos.map((servico) => {
+                  const atrasada =
+                    !servico.status_atual?.final &&
+                    Boolean(servico.data_previsao_saida) &&
+                    new Date(servico.data_previsao_saida!).getTime() < agora;
+                  return (
+                    <tr key={servico.id_servico} className="group hover:bg-slate-50/80 transition-colors">
+                      <td className="py-3 pl-4 pr-3">
+                        <Link href={`/servicos/${servico.id_servico}`} className="block">
+                          <span className="block font-medium text-slate-900 group-hover:text-brand-700">
+                            {servico.cliente?.nome_completo || servico.cliente?.razao_social || "Cliente sem nome"}
+                          </span>
+                          <span className="block max-w-xs truncate text-xs text-slate-500">
+                            {servico.equipamento_descricao || servico.descricao_problema}
+                            {servico.recorrente && servico.numero_recorrencia
+                              ? ` · parcela ${servico.numero_recorrencia}${servico.total_recorrencias ? ` de ${servico.total_recorrencias}` : ""}`
+                              : ""}
+                          </span>
+                        </Link>
+                      </td>
+                      <td className="px-3 py-3 text-slate-600">{servico.tipo_servico?.nome_tipo_servico}</td>
+                      <td className="px-3 py-3 text-slate-600 tabular">{formatarData(servico.data_entrada!)}</td>
+                      <td className="px-3 py-3 text-slate-600 tabular">{formatarData(servico.data_cobranca ?? servico.data_entrada!)}</td>
+                      <td className="px-3 py-3">
+                        <StatusBadge status={servico.status_atual} atrasada={atrasada} />
+                      </td>
+                      <td className="px-3 py-3 text-right font-medium text-slate-900 tabular">
+                        {formatarMoeda(servico.valor_servico || 0)}
+                      </td>
+                      <td className="py-3 pl-3 pr-4 text-right">
+                        <Link
+                          href={`/servicos/${servico.id_servico}`}
+                          className="inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-800"
+                        >
+                          Abrir
+                          <ChevronRightIcon className="w-4 h-4" />
+                        </Link>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
 
         {totalPages > 1 && (
-          <div className="mt-6 flex justify-center items-center">
-            <button
-              onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-              disabled={currentPage === 1}
-              className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium py-2 px-4 rounded-l-md disabled:opacity-50 transition-colors"
-            >
-              Anterior
-            </button>
-            <span className="px-4 text-slate-600">
+          <div className="flex items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 text-sm">
+            <span className="text-slate-500">
               Página {currentPage} de {totalPages}
             </span>
-            <button
-              onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-              disabled={currentPage === totalPages}
-              className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-medium py-2 px-4 rounded-r-md disabled:opacity-50 transition-colors"
-            >
-              Próxima
-            </button>
+            <div className="flex gap-2">
+              <button
+                onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                disabled={currentPage === 1}
+                className={buttonVariants("outline", "sm")}
+              >
+                Anterior
+              </button>
+              <button
+                onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                disabled={currentPage === totalPages}
+                className={buttonVariants("outline", "sm")}
+              >
+                Próxima
+              </button>
+            </div>
           </div>
         )}
       </Card>
@@ -225,3 +301,10 @@ export default function ServicosPage() {
   );
 }
 
+export default function ServicosPage() {
+  return (
+    <Suspense>
+      <ListaServicos />
+    </Suspense>
+  );
+}

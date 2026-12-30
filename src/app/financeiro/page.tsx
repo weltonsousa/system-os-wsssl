@@ -165,7 +165,7 @@ export default function FinanceiroPage() {
         ) : !dados || dados.data.length === 0 ? (
           <div className="text-center py-10 text-slate-600">
             <p>Nenhum lançamento neste filtro.</p>
-            <Link href="/financeiro/lancar?tipo=PAGAR" className="inline-block mt-3 text-indigo-600 hover:text-indigo-700 font-medium">Lançar a primeira conta a pagar &rarr;</Link>
+            <Link href="/financeiro/lancar?tipo=PAGAR" className="inline-block mt-3 text-brand-600 hover:text-brand-700 font-medium">Lançar a primeira conta a pagar &rarr;</Link>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -189,7 +189,7 @@ export default function FinanceiroPage() {
                       {l.descricao}
                       {l.parcela && <span className="ml-1 text-xs text-slate-500">({l.parcela}/{l.total_parcelas})</span>}
                       {(l.fornecedor || l.cliente) && <span className="block text-xs text-slate-500 ml-4">{nomePessoa(l.fornecedor) || nomePessoa(l.cliente)}</span>}
-                      {l.id_servico && <Link href={`/servicos/${l.id_servico}`} className="block text-xs text-indigo-600 ml-4">Ver OS</Link>}
+                      {l.id_servico && <Link href={`/servicos/${l.id_servico}`} className="block text-xs text-brand-600 ml-4">Ver OS</Link>}
                     </td>
                     <td className="py-2 px-3">{l.categoria?.nome}</td>
                     <td className={`py-2 px-3 text-right whitespace-nowrap font-medium ${l.tipo === "PAGAR" ? "text-rose-700" : "text-emerald-700"}`}>
@@ -203,7 +203,7 @@ export default function FinanceiroPage() {
                     <td className="py-2 px-3 whitespace-nowrap space-x-2">
                       {l.status === "ABERTO" && <button onClick={() => setBaixando(l)} className="text-emerald-700 hover:text-emerald-800 font-medium">{l.tipo === "PAGAR" ? "Pagar" : "Receber"}</button>}
                       {l.status === "PAGO" && <button onClick={() => acao(l, "estornar")} className="text-slate-600 hover:text-slate-800">Desfazer baixa</button>}
-                      {l.status !== "PAGO" && <Link href={`/financeiro/${l.id_lancamento}/editar`} className="text-indigo-600 hover:text-indigo-700">Editar</Link>}
+                      {l.status !== "PAGO" && <Link href={`/financeiro/${l.id_lancamento}/editar`} className="text-brand-600 hover:text-brand-700">Editar</Link>}
                       {l.status === "ABERTO" && <button onClick={() => acao(l, "cancelar")} className="text-slate-600 hover:text-slate-800">Cancelar</button>}
                       {l.status === "CANCELADO" && <button onClick={() => acao(l, "reabrir")} className="text-slate-600 hover:text-slate-800">Reabrir</button>}
                       {l.status !== "PAGO" && <button onClick={() => acao(l, "excluir")} className="text-rose-600 hover:text-rose-700">Excluir</button>}

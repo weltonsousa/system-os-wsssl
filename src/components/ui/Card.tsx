@@ -13,7 +13,7 @@ const Card = forwardRef<HTMLDivElement, CardProps>(({
     return (
         <div
             ref={ref}
-            className={`bg-white/80 backdrop-blur-sm border border-slate-200 rounded-lg shadow-sm ${noPadding ? '' : 'p-6'} ${className}`}
+            className={`bg-white border border-slate-200/80 rounded-[var(--radius-card)] shadow-card ${noPadding ? '' : 'p-6'} ${className}`}
             {...props}
         >
             {children}

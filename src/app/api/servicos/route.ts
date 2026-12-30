@@ -165,6 +165,7 @@ export async function GET(request: NextRequest) {
         { equipamento_descricao: { contains: search, mode: "insensitive" } },
         { cliente: { nome_completo: { contains: search, mode: "insensitive" } } },
         { cliente: { razao_social: { contains: search, mode: "insensitive" } } },
+        { cliente: { nome_fantasia: { contains: search, mode: "insensitive" } } },
       ];
     }
     if (status_filter) {
@@ -190,7 +191,7 @@ export async function GET(request: NextRequest) {
           select: { id_tipo_servico: true, nome_tipo_servico: true },
         },
         status_atual: {
-          select: { id_status_servico: true, nome_status: true },
+          select: { id_status_servico: true, nome_status: true, inicial: true, final: true },
         },
       },
       skip: skip,

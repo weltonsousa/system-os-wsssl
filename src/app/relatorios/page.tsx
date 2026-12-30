@@ -205,7 +205,7 @@ export default function RelatoriosPage() {
               id="filtroStatusId"
               value={filtroStatusId}
               onChange={(e) => setFiltroStatusId(e.target.value)}
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-slate-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md text-slate-900 bg-white border"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-slate-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md text-slate-900 bg-white border"
               disabled={loadingStatus}
             >
               <option value="">Todos os Status</option>
@@ -221,7 +221,7 @@ export default function RelatoriosPage() {
               id="filtroDataInicioServicos"
               value={filtroDataInicioServicos}
               onChange={(e) => setFiltroDataInicioServicos(e.target.value)}
-              className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
+              className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
             />
           </div>
           <div>
@@ -231,17 +231,17 @@ export default function RelatoriosPage() {
               id="filtroDataFimServicos"
               value={filtroDataFimServicos}
               onChange={(e) => setFiltroDataFimServicos(e.target.value)}
-              className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
+              className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
             />
           </div>
         </div>
         <div className="flex space-x-3 mb-6">
-          <button onClick={handleExibirRelatorioServicosStatus} className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md disabled:opacity-50 transition-colors shadow-sm" disabled={loadingResultadoServicos}>
+          <button onClick={handleExibirRelatorioServicosStatus} className="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-md disabled:opacity-50 transition-colors shadow-sm" disabled={loadingResultadoServicos}>
             {loadingResultadoServicos ? "Carregando..." : "Exibir Resultado"}
           </button>
           {/* <button onClick={() => handleDownloadRelatorio("servicos-status", "csv")} className="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">Baixar CSV</button> */}
           <button onClick={() => handleDownloadRelatorio("servicos-status", "pdf")} className="bg-rose-500 hover:bg-rose-600 text-white font-medium py-2 px-4 rounded-md transition-colors shadow-sm">Baixar PDF</button>
-          {/* <button onClick={() => handleDownloadRelatorio("servicos-status", "json")} className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Baixar JSON</button> */}
+          {/* <button onClick={() => handleDownloadRelatorio("servicos-status", "json")} className="bg-brand-500 hover:bg-brand-700 text-white font-bold py-2 px-4 rounded">Baixar JSON</button> */}
         </div>
         {/* Tabela de resultado */}
         {resultadoServicosStatus && resultadoServicosStatus.length > 0 && (
@@ -289,7 +289,7 @@ export default function RelatoriosPage() {
               id="filtroTipoPessoaFaturamento"
               value={filtroTipoPessoaFaturamento}
               onChange={(e) => setFiltroTipoPessoaFaturamento(e.target.value as "TODOS" | "FISICA" | "JURIDICA")}
-              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-slate-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md text-slate-900 bg-white border"
+              className="mt-1 block w-full pl-3 pr-10 py-2 text-base border-slate-300 focus:outline-none focus:ring-brand-500 focus:border-brand-500 sm:text-sm rounded-md text-slate-900 bg-white border"
             >
               <option value="TODOS">Todos</option>
               <option value={TipoPessoa.FISICA} >Pessoa Física</option>
@@ -303,7 +303,7 @@ export default function RelatoriosPage() {
               id="filtroDataInicioFaturamento"
               value={filtroDataInicioFaturamento}
               onChange={(e) => setFiltroDataInicioFaturamento(e.target.value)}
-              className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
+              className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
               required
             />
           </div>
@@ -314,13 +314,13 @@ export default function RelatoriosPage() {
               id="filtroDataFimFaturamento"
               value={filtroDataFimFaturamento}
               onChange={(e) => setFiltroDataFimFaturamento(e.target.value)}
-              className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
+              className="mt-1 focus:ring-brand-500 focus:border-brand-500 block w-full shadow-sm sm:text-sm border-slate-300 rounded-md p-2 text-slate-900 border"
               required
             />
           </div>
         </div>
         <div className="flex space-x-3 mb-6">
-          <button onClick={handleExibirRelatorioFaturamento} className="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-4 rounded-md disabled:opacity-50 transition-colors shadow-sm" disabled={loadingResultadoFaturamento}>
+          <button onClick={handleExibirRelatorioFaturamento} className="bg-brand-600 hover:bg-brand-700 text-white font-medium py-2 px-4 rounded-md disabled:opacity-50 transition-colors shadow-sm" disabled={loadingResultadoFaturamento}>
             {loadingResultadoFaturamento ? "Carregando..." : "Exibir Resultado"}
           </button>
           <button onClick={() => handleDownloadRelatorio("faturamento", "pdf")} className="bg-rose-500 hover:bg-rose-600 text-white font-medium py-2 px-4 rounded-md transition-colors shadow-sm">Baixar PDF</button>

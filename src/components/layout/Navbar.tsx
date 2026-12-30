@@ -40,7 +40,7 @@ const Navbar = () => {
       <nav className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div>
-            <Link href={user ? "/painel" : "/"} className="font-display font-bold text-xl text-slate-900 tracking-tight hover:text-indigo-600 transition-colors">
+            <Link href={user ? "/painel" : "/"} className="font-display font-bold text-xl text-slate-900 tracking-tight hover:text-brand-600 transition-colors">
               WS Service Solutions
             </Link>
           </div>
@@ -73,7 +73,7 @@ const Navbar = () => {
           <div className="md:hidden">
             <button
               onClick={toggleMenu}
-              className="p-2 text-slate-600 hover:text-indigo-600 focus:outline-none"
+              className="p-2 text-slate-600 hover:text-brand-600 focus:outline-none"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 {isMenuOpen ? (
@@ -96,12 +96,12 @@ const Navbar = () => {
                     <p className="text-sm text-slate-500">Logado como</p>
                     <p className="font-medium text-slate-900">{user.user_metadata.full_name}</p>
                   </div>
-                  <Link href="/clientes" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-indigo-600">Clientes</Link>
-                  <Link href="/servicos" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-indigo-600">Serviços</Link>
-                  <Link href="/fornecedores" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-indigo-600">Fornecedores</Link>
-                  <Link href="/financeiro" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-indigo-600">Financeiro</Link>
-                  <Link href="/relatorios" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-indigo-600">Relatórios</Link>
-                  <Link href="/configuracao" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-indigo-600">Configuração</Link>
+                  <Link href="/clientes" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-brand-600">Clientes</Link>
+                  <Link href="/servicos" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-brand-600">Serviços</Link>
+                  <Link href="/fornecedores" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-brand-600">Fornecedores</Link>
+                  <Link href="/financeiro" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-brand-600">Financeiro</Link>
+                  <Link href="/relatorios" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-brand-600">Relatórios</Link>
+                  <Link href="/configuracao" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-600 hover:text-brand-600">Configuração</Link>
                   <button
                     onClick={handleLogout}
                     className="w-full text-left py-2 text-rose-600 hover:text-rose-700 font-medium"
