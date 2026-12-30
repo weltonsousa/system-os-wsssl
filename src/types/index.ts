@@ -143,3 +143,63 @@ export interface PaginatedResponse<T> {
   totalPages: number;
 }
 
+
+// Financeiro (fase 3)
+export type TipoLancamento = "PAGAR" | "RECEBER";
+export type StatusLancamento = "ABERTO" | "PAGO" | "CANCELADO";
+export type SituacaoLancamento = StatusLancamento | "ATRASADO";
+export type TipoContaFinanceira = "CAIXA" | "BANCO" | "CARTAO" | "OUTRA";
+
+export interface CategoriaFinanceira {
+  id_categoria: string;
+  nome: string;
+  tipo: TipoLancamento;
+  descricao?: string | null;
+  ordem?: number | null;
+  ativo: boolean;
+  _count?: { lancamentos: number };
+}
+
+export interface ContaFinanceira {
+  id_conta: string;
+  nome: string;
+  tipo: TipoContaFinanceira;
+  saldo_inicial: number;
+  data_saldo_inicial?: string | null;
+  ativo: boolean;
+  _count?: { lancamentos: number };
+}
+
+export interface Lancamento {
+  id_lancamento: string;
+  tipo: TipoLancamento;
+  descricao: string;
+  id_categoria: string;
+  categoria?: { id_categoria: string; nome: string };
+  id_conta?: string | null;
+  conta?: { id_conta: string; nome: string } | null;
+  valor: number;
+  data_competencia: string;
+  data_vencimento: string;
+  data_pagamento?: string | null;
+  valor_pago?: number | null;
+  status: StatusLancamento;
+  situacao: SituacaoLancamento;
+  forma_pagamento?: string | null;
+  id_cliente?: string | null;
+  cliente?: { id_cliente: string; nome_completo?: string | null; razao_social?: string | null; nome_fantasia?: string | null } | null;
+  id_fornecedor?: string | null;
+  fornecedor?: { id_fornecedor: string; nome_completo?: string | null; razao_social?: string | null; nome_fantasia?: string | null } | null;
+  id_servico?: string | null;
+  parcela?: number | null;
+  total_parcelas?: number | null;
+  id_grupo?: string | null;
+  recorrente: boolean;
+  observacao?: string | null;
+}
+
+export interface TotaisLancamentos {
+  pagar: { aberto: number; atrasado: number; pago: number; previsto: number };
+  receber: { aberto: number; atrasado: number; pago: number; previsto: number };
+  quantidade: number;
+}

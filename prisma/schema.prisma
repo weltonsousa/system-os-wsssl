@@ -24,6 +24,26 @@ enum TipoFornecedor {
   GERAL
 }
 
+// Financeiro (fase 3): PAGAR = despesa da empresa, RECEBER = receita.
+enum TipoLancamento {
+  PAGAR
+  RECEBER
+}
+
+// "Atrasado" não é gravado: é ABERTO com vencimento antes de hoje (fuso de Fortaleza).
+enum StatusLancamento {
+  ABERTO
+  PAGO
+  CANCELADO
+}
+
+enum TipoContaFinanceira {
+  CAIXA
+  BANCO
+  CARTAO
+  OUTRA
+}
+
 model Cliente {
   id_cliente          String     @id @default(cuid())
   tipo_pessoa         TipoPessoa
@@ -53,7 +73,8 @@ model Cliente {
   data_atualizacao    DateTime   @updatedAt @db.Timestamptz(3)
   ativo               Boolean    @default(true)
 
-  servicos Servico[]
+  servicos    Servico[]
+  lancamentos Lancamento[]
 
   @@map("clientes")
 }
@@ -117,7 +138,8 @@ model Servico {
   numero_recorrencia  Int?
   total_recorrencias  Int?
 
-  historico HistoricoServico[]
+  historico   HistoricoServico[]
+  lancamentos Lancamento[]
 
   @@index([id_cliente])
   @@index([id_tipo_servico])
@@ -180,7 +202,83 @@ model Fornecedor {
   data_cadastro       DateTime       @default(now()) @db.Timestamptz(3)
   data_atualizacao    DateTime       @default(now()) @updatedAt @db.Timestamptz(3)
 
+  lancamentos Lancamento[]
+
   @@map("fornecedores")
+}
+
+// Categorias do financeiro: as de PAGAR são despesas (contabilidade, impostos...)
+// e as de RECEBER são receitas (serviços, vendas...).
+model CategoriaFinanceira {
+  id_categoria String         @id @default(cuid())
+  nome         String
+  tipo         TipoLancamento
+  descricao    String?
+  ordem        Int?
+  ativo        Boolean        @default(true)
+  data_criacao DateTime       @default(now()) @db.Timestamptz(3)
+
+  lancamentos Lancamento[]
+
+  @@unique([nome, tipo])
+  @@map("categorias_financeiras")
+}
+
+// Onde o dinheiro entra e sai: caixa, conta bancária, cartão.
+model ContaFinanceira {
+  id_conta           String              @id @default(cuid())
+  nome               String              @unique
+  tipo               TipoContaFinanceira @default(BANCO)
+  saldo_inicial      Decimal             @default(0) @db.Decimal(12, 2)
+  data_saldo_inicial DateTime?           @db.Timestamptz(3)
+  ativo              Boolean             @default(true)
+  data_criacao       DateTime            @default(now()) @db.Timestamptz(3)
+
+  lancamentos Lancamento[]
+
+  @@map("contas_financeiras")
+}
+
+// Conta a pagar ou a receber. Parcelas e contas recorrentes de um mesmo lançamento
+// compartilham o grupo (id_grupo) e numeram-se em parcela / total_parcelas.
+model Lancamento {
+  id_lancamento    String              @id @default(cuid())
+  tipo             TipoLancamento
+  descricao        String
+  categoria        CategoriaFinanceira @relation(fields: [id_categoria], references: [id_categoria])
+  id_categoria     String
+  conta            ContaFinanceira?    @relation(fields: [id_conta], references: [id_conta], onDelete: SetNull)
+  id_conta         String?
+  valor            Decimal             @db.Decimal(12, 2)
+  data_competencia DateTime            @db.Timestamptz(3)
+  data_vencimento  DateTime            @db.Timestamptz(3)
+  data_pagamento   DateTime?           @db.Timestamptz(3)
+  valor_pago       Decimal?            @db.Decimal(12, 2)
+  status           StatusLancamento    @default(ABERTO)
+  forma_pagamento  String?
+  cliente          Cliente?            @relation(fields: [id_cliente], references: [id_cliente], onDelete: SetNull)
+  id_cliente       String?
+  fornecedor       Fornecedor?         @relation(fields: [id_fornecedor], references: [id_fornecedor], onDelete: SetNull)
+  id_fornecedor    String?
+  servico          Servico?            @relation(fields: [id_servico], references: [id_servico], onDelete: SetNull)
+  id_servico       String?
+  parcela          Int?
+  total_parcelas   Int?
+  id_grupo         String?
+  recorrente       Boolean             @default(false)
+  observacao       String?
+  data_criacao     DateTime            @default(now()) @db.Timestamptz(3)
+  data_atualizacao DateTime            @updatedAt @db.Timestamptz(3)
+
+  @@index([tipo, status, data_vencimento])
+  @@index([data_pagamento])
+  @@index([id_categoria])
+  @@index([id_conta])
+  @@index([id_cliente])
+  @@index([id_fornecedor])
+  @@index([id_servico])
+  @@index([id_grupo])
+  @@map("lancamentos")
 }
 
 model User {

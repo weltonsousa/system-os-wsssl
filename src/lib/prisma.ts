@@ -15,6 +15,13 @@ function criarCliente() {
         valor_pecas: { needs: { valor_pecas: true }, compute: (s) => paraNumero(s.valor_pecas) },
         valor_mao_de_obra: { needs: { valor_mao_de_obra: true }, compute: (s) => paraNumero(s.valor_mao_de_obra) },
       },
+      lancamento: {
+        valor: { needs: { valor: true }, compute: (l) => l.valor.toNumber() },
+        valor_pago: { needs: { valor_pago: true }, compute: (l) => paraNumero(l.valor_pago) },
+      },
+      contaFinanceira: {
+        saldo_inicial: { needs: { saldo_inicial: true }, compute: (c) => c.saldo_inicial.toNumber() },
+      },
     },
   });
 }

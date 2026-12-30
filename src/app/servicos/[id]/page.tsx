@@ -10,8 +10,10 @@ import { Tabs, TabItem } from "@/components/ui/Tabs";
 import {
   ClipboardDocumentListIcon,
   ComputerDesktopIcon,
-  BanknotesIcon
+  BanknotesIcon,
+  CurrencyDollarIcon
 } from "@heroicons/react/24/outline";
+import FinanceiroDaOS from "@/components/financeiro/FinanceiroDaOS";
 import { formatarData, formatarDataHora } from "@/lib/datas";
 
 async function fetchServico(id: string) {
@@ -91,7 +93,12 @@ export default function ServicoDetailPage() {
       setServico(updatedServico);
       fetchServico(servicoId).then(data => setServico(data));
       setObservacaoMudancaStatus("");
-      showSuccess("Status atualizado com sucesso!");
+      const statusFinal = statusDisponiveis.find(s => s.id_status_servico === novoStatusId)?.final;
+      showSuccess(
+        statusFinal && (servico.valor_servico ?? 0) > 0
+          ? "Status atualizado. Para lançar o valor da OS no financeiro, use a aba Financeiro."
+          : "Status atualizado com sucesso!"
+      );
     } catch (err: unknown) {
       if (err instanceof Error) {
         setError(err.message);
@@ -434,6 +441,12 @@ export default function ServicoDetailPage() {
 
         </div>
       )
+    },
+    {
+      id: "contas-receber",
+      label: "Financeiro",
+      icon: CurrencyDollarIcon,
+      content: <FinanceiroDaOS servico={servico} />
     }
   ];
 
