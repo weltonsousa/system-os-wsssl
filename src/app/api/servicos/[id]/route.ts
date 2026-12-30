@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { devolverItensDaOS } from "@/lib/estoque";
 import { z } from "zod";
 import { calcularTotalOS } from "@/lib/valores";
 
@@ -172,9 +173,11 @@ export async function DELETE(request: NextRequest, { params }: { params: Promise
   const id_servico = (await params).id;
 
   try {
-    // A exclusão em cascata do histórico é definida no schema do Prisma
-    await prisma.servico.delete({
-      where: { id_servico },
+    // A exclusão em cascata do histórico e dos itens é definida no schema do Prisma.
+    // Antes de apagar, os produtos da OS voltam para o estoque.
+    await prisma.$transaction(async (tx) => {
+      await devolverItensDaOS(tx, id_servico, "OS excluída");
+      await tx.servico.delete({ where: { id_servico } });
     });
     return new NextResponse(null, { status: 204 });
   } catch (error) {

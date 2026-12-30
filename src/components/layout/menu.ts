@@ -10,6 +10,7 @@ import {
   ChartBarIcon,
   TagIcon,
   Cog6ToothIcon,
+  ArchiveBoxIcon,
 } from "@heroicons/react/24/outline";
 
 export type ItemMenu = {
@@ -33,7 +34,10 @@ export const MENU: GrupoMenu[] = [
   },
   {
     titulo: "Comercial",
-    itens: [{ href: "/fornecedores", rotulo: "Fornecedores", icone: TruckIcon }],
+    itens: [
+      { href: "/produtos", rotulo: "Produtos e estoque", icone: ArchiveBoxIcon },
+      { href: "/fornecedores", rotulo: "Fornecedores", icone: TruckIcon },
+    ],
   },
   {
     titulo: "Financeiro",

@@ -134,15 +134,17 @@ model Servico {
 
   // Cobrança recorrente: quando marcado, esta OS faz parte de uma série
   // de lançamentos mensais gerados automaticamente a partir da OS de origem.
-  recorrente          Boolean   @default(false)
-  servico_origem      Servico?  @relation("RecorrenciaServico", fields: [id_servico_origem], references: [id_servico], onDelete: SetNull)
-  id_servico_origem   String?
-  repeticoes          Servico[] @relation("RecorrenciaServico")
-  numero_recorrencia  Int?
-  total_recorrencias  Int?
+  recorrente         Boolean   @default(false)
+  servico_origem     Servico?  @relation("RecorrenciaServico", fields: [id_servico_origem], references: [id_servico], onDelete: SetNull)
+  id_servico_origem  String?
+  repeticoes         Servico[] @relation("RecorrenciaServico")
+  numero_recorrencia Int?
+  total_recorrencias Int?
 
   historico   HistoricoServico[]
   lancamentos Lancamento[]
+  itens       ItemServico[]
+  movimentos  MovimentoEstoque[]
 
   @@index([id_cliente])
   @@index([id_tipo_servico])
@@ -207,6 +209,9 @@ model Fornecedor {
   data_atualizacao    DateTime       @default(now()) @updatedAt @db.Timestamptz(3)
 
   lancamentos Lancamento[]
+
+  produtos   Produto[]
+  movimentos MovimentoEstoque[]
 
   @@map("fornecedores")
 }
@@ -334,4 +339,83 @@ model VerificationToken {
 
   @@unique([identifier, token], map: "VerificationToken_identifier_token_key")
   @@map("verification_token")
+}
+
+// ---------------------------------------------------------------------------
+// Produtos e estoque (fase 4). O estoque baixa sozinho quando o produto entra
+// numa OS e volta quando ele sai da OS ou a OS é excluída. Cada mudança de
+// quantidade fica registrada em movimentos_estoque.
+// ---------------------------------------------------------------------------
+
+enum TipoMovimentoEstoque {
+  ENTRADA // compra ou entrada de fornecedor
+  SAIDA // uso ou venda numa OS
+  AJUSTE // contagem ou correção manual
+  ESTORNO // produto tirado da OS ou OS excluída (devolve ao estoque)
+}
+
+model Produto {
+  id_produto       String      @id @default(cuid())
+  codigo           String?     @unique // código interno ou SKU, opcional
+  nome             String
+  descricao        String?
+  categoria        String?
+  unidade          String      @default("UN")
+  preco_custo      Decimal     @default(0) @db.Decimal(12, 2)
+  preco_venda      Decimal     @default(0) @db.Decimal(12, 2)
+  // Quantidade atual. Muda só pelas rotas de estoque, junto com um movimento.
+  estoque_atual    Int         @default(0)
+  estoque_minimo   Int         @default(0)
+  fornecedor       Fornecedor? @relation(fields: [id_fornecedor], references: [id_fornecedor], onDelete: SetNull)
+  id_fornecedor    String?
+  ativo            Boolean     @default(true)
+  data_criacao     DateTime    @default(now()) @db.Timestamptz(3)
+  data_atualizacao DateTime    @updatedAt @db.Timestamptz(3)
+
+  movimentos MovimentoEstoque[]
+  itens      ItemServico[]
+
+  @@index([nome])
+  @@index([id_fornecedor])
+  @@map("produtos")
+}
+
+model MovimentoEstoque {
+  id_movimento   String               @id @default(cuid())
+  produto        Produto              @relation(fields: [id_produto], references: [id_produto], onDelete: Cascade)
+  id_produto     String
+  tipo           TipoMovimentoEstoque
+  // Positivo entra no estoque, negativo sai.
+  quantidade     Int
+  saldo_apos     Int
+  custo_unitario Decimal?             @db.Decimal(12, 2)
+  fornecedor     Fornecedor?          @relation(fields: [id_fornecedor], references: [id_fornecedor], onDelete: SetNull)
+  id_fornecedor  String?
+  servico        Servico?             @relation(fields: [id_servico], references: [id_servico], onDelete: SetNull)
+  id_servico     String?
+  observacao     String?
+  data_movimento DateTime             @default(now()) @db.Timestamptz(3)
+
+  @@index([id_produto, data_movimento(sort: Desc)])
+  @@index([id_servico])
+  @@index([id_fornecedor])
+  @@map("movimentos_estoque")
+}
+
+// Produto usado ou vendido numa OS. O valor das peças da OS continua sendo digitado
+// (por causa das vendas parceladas); a tela da OS oferece aplicar o total dos itens nas peças.
+model ItemServico {
+  id_item        String   @id @default(cuid())
+  servico        Servico  @relation(fields: [id_servico], references: [id_servico], onDelete: Cascade)
+  id_servico     String
+  produto        Produto  @relation(fields: [id_produto], references: [id_produto], onDelete: Restrict)
+  id_produto     String
+  quantidade     Int
+  preco_unitario Decimal  @db.Decimal(12, 2)
+  custo_unitario Decimal  @db.Decimal(12, 2)
+  data_criacao   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([id_servico])
+  @@index([id_produto])
+  @@map("itens_servico")
 }

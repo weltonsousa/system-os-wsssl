@@ -19,6 +19,17 @@ function criarCliente() {
         valor: { needs: { valor: true }, compute: (l) => l.valor.toNumber() },
         valor_pago: { needs: { valor_pago: true }, compute: (l) => paraNumero(l.valor_pago) },
       },
+      produto: {
+        preco_custo: { needs: { preco_custo: true }, compute: (p) => p.preco_custo.toNumber() },
+        preco_venda: { needs: { preco_venda: true }, compute: (p) => p.preco_venda.toNumber() },
+      },
+      movimentoEstoque: {
+        custo_unitario: { needs: { custo_unitario: true }, compute: (m) => paraNumero(m.custo_unitario) },
+      },
+      itemServico: {
+        preco_unitario: { needs: { preco_unitario: true }, compute: (i) => i.preco_unitario.toNumber() },
+        custo_unitario: { needs: { custo_unitario: true }, compute: (i) => i.custo_unitario.toNumber() },
+      },
       contaFinanceira: {
         saldo_inicial: { needs: { saldo_inicial: true }, compute: (c) => c.saldo_inicial.toNumber() },
       },

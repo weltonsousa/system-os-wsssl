@@ -85,6 +85,20 @@ export async function montarPainel() {
   const faturadoMes = serie[11];
   const faturadoAnterior = serie.find((s) => s.chave === mesAnterior.chave)!;
 
+  // Produtos no estoque mínimo ou abaixo (só os que têm mínimo definido).
+  const estoqueBaixo = await prisma.produto.findMany({
+    where: { ativo: true, estoque_minimo: { gt: 0 }, estoque_atual: { lte: prisma.produto.fields.estoque_minimo } },
+    orderBy: { estoque_atual: "asc" },
+    take: 6,
+    select: { id_produto: true, nome: true, unidade: true, estoque_atual: true, estoque_minimo: true },
+  });
+  const quantidadeEstoqueBaixo =
+    estoqueBaixo.length < 6
+      ? estoqueBaixo.length
+      : await prisma.produto.count({
+          where: { ativo: true, estoque_minimo: { gt: 0 }, estoque_atual: { lte: prisma.produto.fields.estoque_minimo } },
+        });
+
   // Pendente de cobrar: OS em aberto com valor (o que ainda vai virar faturamento).
   const valorEmAberto = await prisma.servico.aggregate({
     where: { ...naoConcluida, valor_servico: { gt: 0 } },
@@ -110,6 +124,7 @@ export async function montarPainel() {
       proximasEntregas,
       valorEmAberto: valorEmAberto._sum.valor_servico ? Number(valorEmAberto._sum.valor_servico) : 0,
     },
+    estoque: { baixo: estoqueBaixo, quantidadeBaixo: quantidadeEstoqueBaixo },
     faturamento: {
       mes: faturadoMes.valor,
       quantidadeMes: faturadoMes.quantidade,

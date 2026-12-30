@@ -204,3 +204,51 @@ export interface TotaisLancamentos {
   receber: { aberto: number; atrasado: number; pago: number; previsto: number };
   quantidade: number;
 }
+
+// Produtos e estoque (fase 4)
+export type TipoMovimentoEstoque = "ENTRADA" | "SAIDA" | "AJUSTE" | "ESTORNO";
+
+export interface Produto {
+  id_produto: string;
+  codigo?: string | null;
+  nome: string;
+  descricao?: string | null;
+  categoria?: string | null;
+  unidade: string;
+  preco_custo: number;
+  preco_venda: number;
+  estoque_atual: number;
+  estoque_minimo: number;
+  id_fornecedor?: string | null;
+  fornecedor?: { id_fornecedor: string; razao_social?: string | null; nome_fantasia?: string | null; nome_completo?: string | null } | null;
+  ativo: boolean;
+  data_criacao?: string;
+  data_atualizacao?: string;
+}
+
+export interface MovimentoEstoque {
+  id_movimento: string;
+  id_produto: string;
+  tipo: TipoMovimentoEstoque;
+  quantidade: number;
+  saldo_apos: number;
+  custo_unitario?: number | null;
+  observacao?: string | null;
+  data_movimento: string;
+  fornecedor?: { razao_social?: string | null; nome_fantasia?: string | null; nome_completo?: string | null } | null;
+  servico?: {
+    id_servico: string;
+    cliente?: { nome_completo?: string | null; razao_social?: string | null; nome_fantasia?: string | null } | null;
+  } | null;
+}
+
+export interface ItemServico {
+  id_item: string;
+  id_servico: string;
+  id_produto: string;
+  quantidade: number;
+  preco_unitario: number;
+  custo_unitario: number;
+  data_criacao: string;
+  produto?: { id_produto: string; nome: string; codigo?: string | null; unidade: string; estoque_atual: number } | null;
+}

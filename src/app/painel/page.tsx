@@ -8,6 +8,7 @@ import {
   ArrowTrendingUpIcon,
   ArrowTrendingDownIcon,
   CalendarDaysIcon,
+  ArchiveBoxIcon,
 } from "@heroicons/react/24/outline";
 import { resumoFinanceiro } from "@/lib/financeiro-resumo";
 import { montarPainel } from "@/lib/painel";
@@ -95,7 +96,7 @@ export default async function PainelPage() {
   ]);
 
   const primeiroNome = String(user.user_metadata?.full_name ?? "").split(" ")[0];
-  const { faturamento, os } = painel;
+  const { faturamento, os, estoque } = painel;
   const variacao = faturamento.variacao;
   const contas = financeiro ? [...financeiro.atrasados.itens, ...financeiro.proximos7Dias.itens].slice(0, 6) : [];
 
@@ -160,6 +161,20 @@ export default async function PainelPage() {
           }
         />
       </div>
+
+      {estoque.quantidadeBaixo > 0 && (
+        <Link
+          href="/produtos"
+          className="flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 hover:bg-amber-100 transition-colors"
+        >
+          <ArchiveBoxIcon className="h-5 w-5 shrink-0" />
+          <span className="min-w-0 flex-1 truncate">
+            {estoque.quantidadeBaixo === 1 ? "1 produto está" : `${estoque.quantidadeBaixo} produtos estão`} no estoque mínimo ou abaixo:{" "}
+            {estoque.baixo.map((p) => `${p.nome} (${p.estoque_atual} ${p.unidade})`).join(", ")}
+          </span>
+          <span className="shrink-0 font-medium">Ver produtos</span>
+        </Link>
+      )}
 
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="xl:col-span-2">

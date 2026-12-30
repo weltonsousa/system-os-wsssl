@@ -14,6 +14,8 @@ import {
   CurrencyDollarIcon
 } from "@heroicons/react/24/outline";
 import FinanceiroDaOS from "@/components/financeiro/FinanceiroDaOS";
+import ProdutosDaOS from "@/components/produtos/ProdutosDaOS";
+import { ArchiveBoxIcon } from "@heroicons/react/24/outline";
 import { formatarData, formatarDataHora } from "@/lib/datas";
 
 async function fetchServico(id: string) {
@@ -448,6 +450,12 @@ export default function ServicoDetailPage() {
       )
     },
     {
+      id: "produtos",
+      label: "Produtos",
+      icon: ArchiveBoxIcon,
+      content: <ProdutosDaOS servico={servico} aoMudarValores={() => fetchServico(servicoId).then((data) => setServico(data))} />
+    },
+    {
       id: "contas-receber",
       label: "Financeiro",
       icon: CurrencyDollarIcon,
@@ -456,8 +464,8 @@ export default function ServicoDetailPage() {
   ];
 
   return (
-    <div className="container mx-auto p-4 sm:p-6 mt-8 max-w-4xl flex-1">
-      <div className="bg-white/80 backdrop-blur-sm border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-8 transition-colors">
+    <div className="mx-auto max-w-5xl flex-1">
+      <div className="bg-white border border-slate-200/80 rounded-[var(--radius-card)] shadow-card p-4 sm:p-8 transition-colors">
 
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
           <div>
