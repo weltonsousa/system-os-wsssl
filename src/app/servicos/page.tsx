@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Servico, PaginatedResponse, TipoServico, StatusServico } from "@/types";
 import Card from "@/components/ui/Card";
+import { formatarData } from "@/lib/datas";
 
 async function fetchServicos(page: number = 1, limit: number = 10, search: string = "", status_filter: string = "", mes_referencia: string = "") {
   const params = new URLSearchParams({
@@ -178,7 +179,7 @@ export default function ServicosPage() {
                     <td className="py-3 px-4 text-black">{servico.id_servico?.substring(0, 8)}...</td>
                     <td className="py-3 px-4 text-black">{servico.cliente?.nome_completo || servico.cliente?.razao_social}</td>
                     <td className="py-3 px-4 text-black">{servico.tipo_servico?.nome_tipo_servico}</td>
-                    <td className="py-3 px-4 text-black">{new Date(servico.data_entrada!).toLocaleDateString()}</td>
+                    <td className="py-3 px-4 text-black">{formatarData(servico.data_entrada!)}</td>
                     <td className="py-3 px-4 text-black">{servico.status_atual?.nome_status}</td>
                     <td className="py-3 px-4 text-black">R$ {(servico.valor_servico || 0).toFixed(2)}</td>
                     <td className="py-3 px-4">

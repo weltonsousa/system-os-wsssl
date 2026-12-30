@@ -49,8 +49,8 @@ model Cliente {
   cidade              String?
   estado_uf           String?
   observacoes         String?
-  data_cadastro       DateTime   @default(now())
-  data_atualizacao    DateTime   @updatedAt
+  data_cadastro       DateTime   @default(now()) @db.Timestamptz(3)
+  data_atualizacao    DateTime   @updatedAt @db.Timestamptz(3)
   ativo               Boolean    @default(true)
 
   servicos Servico[]
@@ -72,6 +72,10 @@ model StatusServico {
   nome_status        String             @unique // Ex: Pendente, Em Análise, Concluído
   descricao          String?
   ordem              Int?
+  // Papel do status nas regras: o inicial é dado a toda OS nova; o final marca a OS concluída
+  // (entra no faturamento e grava a data de saída). Só um status pode ser inicial.
+  inicial            Boolean            @default(false)
+  final              Boolean            @default(false)
   servicos           Servico[]          @relation("ServicoStatusAtual")
   historico_anterior HistoricoServico[] @relation("StatusAnterior")
   historico_novo     HistoricoServico[] @relation("StatusNovo")
@@ -90,18 +94,19 @@ model Servico {
   equipamento_marca     String?
   equipamento_modelo    String?
   equipamento_num_serie String?
-  data_entrada          DateTime      @default(now())
-  data_previsao_saida   DateTime?
-  data_efetiva_saida    DateTime?
+  data_entrada          DateTime      @default(now()) @db.Timestamptz(3)
+  data_previsao_saida   DateTime?     @db.Timestamptz(3)
+  data_efetiva_saida    DateTime?     @db.Timestamptz(3)
   status_atual          StatusServico @relation("ServicoStatusAtual", fields: [id_status_atual], references: [id_status_servico])
   id_status_atual       String
-  valor_servico         Float?        @default(0.0)
-  valor_pecas           Float?        @default(0.0)
-  valor_mao_de_obra     Float?        @default(0.0)
+  // Dinheiro em numeric(12,2). O total é sempre peças + mão de obra (calculado pelo sistema).
+  valor_servico         Decimal?      @default(0) @db.Decimal(12, 2)
+  valor_pecas           Decimal?      @default(0) @db.Decimal(12, 2)
+  valor_mao_de_obra     Decimal?      @default(0) @db.Decimal(12, 2)
   descricao_solucao     String?
   observacoes_internas  String?
-  data_criacao          DateTime      @default(now())
-  data_atualizacao      DateTime      @updatedAt
+  data_criacao          DateTime      @default(now()) @db.Timestamptz(3)
+  data_atualizacao      DateTime      @updatedAt @db.Timestamptz(3)
 
   // Cobrança recorrente: quando marcado, esta OS faz parte de uma série
   // de lançamentos mensais gerados automaticamente a partir da OS de origem.
@@ -129,7 +134,7 @@ model HistoricoServico {
   id_status_anterior   String?
   status_novo          StatusServico  @relation("StatusNovo", fields: [id_status_novo], references: [id_status_servico])
   id_status_novo       String
-  data_alteracao       DateTime       @default(now())
+  data_alteracao       DateTime       @default(now()) @db.Timestamptz(3)
   observacao           String?
   // id_usuario_alteracao String?
 
@@ -172,19 +177,21 @@ model Fornecedor {
   condicoes_pagamento String?
   observacoes         String?
   ativo               Boolean        @default(true)
-  data_cadastro       DateTime       @default(now())
-  data_atualizacao    DateTime       @updatedAt
+  data_cadastro       DateTime       @default(now()) @db.Timestamptz(3)
+  data_atualizacao    DateTime       @default(now()) @updatedAt @db.Timestamptz(3)
 
   @@map("fornecedores")
 }
 
 model User {
-  id        String   @id @default(cuid())
+  id        String   @id(map: "User_pkey") @default(cuid())
   name      String
-  email     String   @unique
+  email     String   @unique(map: "User_email_key")
   password  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  @@map("user")
 }
 
 model Account {
@@ -208,18 +215,21 @@ model Account {
 }
 
 model Session {
-  id           String   @id @default(cuid())
-  sessionToken String   @unique
+  id           String   @id(map: "Session_pkey") @default(cuid())
+  sessionToken String   @unique(map: "Session_sessionToken_key")
   userId       String
   expires      DateTime
 
   // user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("session")
 }
 
 model VerificationToken {
   identifier String
-  token      String   @unique
+  token      String   @unique(map: "VerificationToken_token_key")
   expires    DateTime
 
-  @@unique([identifier, token])
+  @@unique([identifier, token], map: "VerificationToken_identifier_token_key")
+  @@map("verification_token")
 }

@@ -80,6 +80,8 @@ export interface StatusServico {
   nome_status: string;
   descricao?: string | null;
   ordem?: number | null;
+  inicial?: boolean;
+  final?: boolean;
 }
 
 export interface HistoricoServico {

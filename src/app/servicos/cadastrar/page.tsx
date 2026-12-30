@@ -10,6 +10,8 @@ import { useEffect, useState } from "react";
 import { WrenchScrewdriverIcon, ComputerDesktopIcon, CurrencyDollarIcon } from "@heroicons/react/24/outline";
 import { Tabs, TabItem } from "@/components/ui/Tabs";
 import { Field } from "@/components/ui/Field";
+import { diaParaISO } from "@/lib/datas";
+import { calcularTotalOS } from "@/lib/valores";
 
 const servicoFormSchema = z.object({
   id_cliente: z.string().min(1, "Cliente é obrigatório"),
@@ -76,7 +78,7 @@ export default function CadastrarServicoPage() {
   const valorMaoDeObra = watch("valor_mao_de_obra");
 
   useEffect(() => {
-    const total = (valorPecas || 0) + (valorMaoDeObra || 0);
+    const total = calcularTotalOS(Number.isNaN(valorPecas) ? 0 : valorPecas, Number.isNaN(valorMaoDeObra) ? 0 : valorMaoDeObra);
     setValue("valor_servico", total > 0 ? total : null);
   }, [valorPecas, valorMaoDeObra, setValue]);
 
@@ -103,7 +105,8 @@ export default function CadastrarServicoPage() {
     try {
       const payload = {
         ...data,
-        data_previsao_saida: data.data_previsao_saida ? new Date(data.data_previsao_saida).toISOString() : null,
+        // Dia escolhido = meia-noite em Fortaleza (antes era meia-noite em UTC, que aparecia como o dia anterior).
+        data_previsao_saida: diaParaISO(data.data_previsao_saida),
         quantidade_repeticoes: data.recorrente ? data.quantidade_repeticoes : undefined,
       };
 

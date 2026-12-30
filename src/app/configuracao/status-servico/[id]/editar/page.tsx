@@ -11,6 +11,9 @@ import { useEffect, useState } from "react";
 const statusServicoUpdateFormSchema = z.object({
   nome_status: z.string().min(1, "Nome do status de serviço é obrigatório"),
   descricao: z.string().min(1, "Descrição do tipo de serviço é obrigatória"),
+  ordem: z.number().int().nullable().optional(),
+  inicial: z.boolean().optional(),
+  final: z.boolean().optional(),
 });
 
 type StatusServicoUpdateFormData = z.infer<typeof statusServicoUpdateFormSchema>;
@@ -50,6 +53,9 @@ export default function EditarstatusServicoPage() {
             reset({
               nome_status: statusServico.nome_status ?? "",
               descricao: statusServico.descricao ?? "",
+              ordem: statusServico.ordem ?? null,
+              inicial: !!statusServico.inicial,
+              final: !!statusServico.final,
             });
             // Popula o formulário
           } else {
@@ -70,6 +76,7 @@ export default function EditarstatusServicoPage() {
     try {
       const payload = {
         ...data,
+        ordem: typeof data.ordem === "number" && !Number.isNaN(data.ordem) ? data.ordem : null,
       };
 
       const response = await fetch(`/api/status-servico/${servicoId}`, {
@@ -115,6 +122,20 @@ export default function EditarstatusServicoPage() {
         <div>
           <label htmlFor="descricao" className="block text-sm font-medium text-gray-700">Descrição do Tipo de Serviço</label>
           <input type="text" id="descricao" {...register("descricao")} className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2" />
+        </div>
+
+        <h2 className="text-xl font-semibold pt-4 border-t mt-6">Papel nas regras</h2>
+        <div>
+          <label htmlFor="ordem" className="block text-sm font-medium text-gray-700">Ordem na lista</label>
+          <input type="number" id="ordem" {...register("ordem", { setValueAs: (v) => (v === "" || v === null ? null : Number(v)) })} className="mt-1 focus:ring-indigo-500 focus:border-indigo-500 block w-full shadow-sm sm:text-sm border-gray-300 rounded-md p-2" />
+        </div>
+        <div className="flex items-center gap-2">
+          <input type="checkbox" id="inicial" {...register("inicial")} />
+          <label htmlFor="inicial" className="text-sm text-gray-700">Status inicial: toda OS nova começa nele (só um status pode ser o inicial)</label>
+        </div>
+        <div className="flex items-center gap-2">
+          <input type="checkbox" id="final" {...register("final")} />
+          <label htmlFor="final" className="text-sm text-gray-700">Status final: a OS está concluída, entra no faturamento e ganha a data de saída</label>
         </div>
 
         <div className="flex justify-end space-x-3 pt-4">

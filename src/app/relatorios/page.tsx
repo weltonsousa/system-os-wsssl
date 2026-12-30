@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { StatusServico, TipoPessoa, Servico } from "@/types";
 import { useAlert } from "@/components/ui/AlertContext";
 import Card from "@/components/ui/Card";
+import { fimDoDia, formatarData, inicioDoDia } from "@/lib/datas";
 
 async function fetchStatusServico() {
   const res = await fetch("/api/status-servico");
@@ -63,16 +64,16 @@ export default function RelatoriosPage() {
     if (tipoRelatorio === "servicos-status") {
       url = "/api/relatorios/servicos-status";
       if (filtroStatusId) params.append("status_id", filtroStatusId);
-      if (filtroDataInicioServicos) params.append("data_inicio", new Date(filtroDataInicioServicos).toISOString());
-      if (filtroDataFimServicos) params.append("data_fim", new Date(filtroDataFimServicos).toISOString());
+      if (filtroDataInicioServicos) params.append("data_inicio", inicioDoDia(filtroDataInicioServicos).toISOString());
+      if (filtroDataFimServicos) params.append("data_fim", fimDoDia(filtroDataFimServicos).toISOString());
     } else if (tipoRelatorio === "faturamento") {
       url = "/api/relatorios/faturamento";
       if (!filtroDataInicioFaturamento || !filtroDataFimFaturamento) {
         showError("Datas de início e fim são obrigatórias para o relatório de faturamento.");
         return;
       }
-      params.append("data_inicio", new Date(filtroDataInicioFaturamento).toISOString());
-      params.append("data_fim", new Date(filtroDataFimFaturamento).toISOString());
+      params.append("data_inicio", inicioDoDia(filtroDataInicioFaturamento).toISOString());
+      params.append("data_fim", fimDoDia(filtroDataFimFaturamento).toISOString());
       if (filtroTipoPessoaFaturamento) params.append("tipo_pessoa_cliente", filtroTipoPessoaFaturamento);
     }
 
@@ -129,8 +130,8 @@ export default function RelatoriosPage() {
       const params = new URLSearchParams();
       params.append("formato", "json");
       if (filtroStatusId) params.append("status_id", filtroStatusId);
-      if (filtroDataInicioServicos) params.append("data_inicio", new Date(filtroDataInicioServicos).toISOString());
-      if (filtroDataFimServicos) params.append("data_fim", new Date(filtroDataFimServicos).toISOString());
+      if (filtroDataInicioServicos) params.append("data_inicio", inicioDoDia(filtroDataInicioServicos).toISOString());
+      if (filtroDataFimServicos) params.append("data_fim", fimDoDia(filtroDataFimServicos).toISOString());
       const response = await fetch(`/api/relatorios/servicos-status?${params.toString()}`);
       if (!response.ok) {
         const errorData = await response.json();
@@ -165,8 +166,8 @@ export default function RelatoriosPage() {
         setLoadingResultadoFaturamento(false);
         return;
       }
-      params.append("data_inicio", new Date(filtroDataInicioFaturamento).toISOString());
-      params.append("data_fim", new Date(filtroDataFimFaturamento).toISOString());
+      params.append("data_inicio", inicioDoDia(filtroDataInicioFaturamento).toISOString());
+      params.append("data_fim", fimDoDia(filtroDataFimFaturamento).toISOString());
       if (filtroTipoPessoaFaturamento) params.append("tipo_pessoa_cliente", filtroTipoPessoaFaturamento);
       const response = await fetch(`/api/relatorios/faturamento?${params.toString()}`);
       if (!response.ok) {
@@ -264,7 +265,7 @@ export default function RelatoriosPage() {
                     <td className="px-4 py-2 text-sm text-slate-900">{s.cliente?.tipo_pessoa === "FISICA" ? s.cliente?.nome_completo : s.cliente?.razao_social}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.cliente?.tipo_pessoa}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.tipo_servico?.nome_tipo_servico}</td>
-                    <td className="px-4 py-2 text-sm text-slate-500">{s.data_entrada ? new Date(s.data_entrada).toLocaleDateString() : ""}</td>
+                    <td className="px-4 py-2 text-sm text-slate-500">{s.data_entrada ? formatarData(s.data_entrada) : ""}</td>
                     <td className="px-4 py-2 text-sm text-slate-900 font-medium">{s.status_atual?.nome_status}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.valor_servico?.toFixed(2)}</td>
                   </tr>
@@ -335,7 +336,6 @@ export default function RelatoriosPage() {
                   <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Tipo Pessoa</th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Tipo Serviço</th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Data Saída Efetiva</th>
-                  <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Valor Serviço</th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Valor Peças</th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Valor Mão de Obra</th>
                   <th className="px-4 py-3 text-left text-xs font-medium text-slate-500 uppercase tracking-wider">Valor Total</th>
@@ -348,11 +348,10 @@ export default function RelatoriosPage() {
                     <td className="px-4 py-2 text-sm text-slate-900">{s.cliente?.tipo_pessoa === "FISICA" ? s.cliente?.nome_completo : s.cliente?.razao_social}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.cliente?.tipo_pessoa}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.tipo_servico?.nome_tipo_servico}</td>
-                    <td className="px-4 py-2 text-sm text-slate-500">{(s.data_referencia ?? s.data_efetiva_saida) ? new Date((s.data_referencia ?? s.data_efetiva_saida)!).toLocaleDateString() : ""}</td>
-                    <td className="px-4 py-2 text-sm text-slate-500">{s.valor_servico?.toFixed(2)}</td>
+                    <td className="px-4 py-2 text-sm text-slate-500">{(s.data_referencia ?? s.data_efetiva_saida) ? formatarData((s.data_referencia ?? s.data_efetiva_saida)!) : ""}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.valor_pecas?.toFixed(2)}</td>
                     <td className="px-4 py-2 text-sm text-slate-500">{s.valor_mao_de_obra?.toFixed(2)}</td>
-                    <td className="px-4 py-2 text-sm font-medium text-slate-900">{((s.valor_servico || 0) + (s.valor_pecas || 0) + (s.valor_mao_de_obra || 0)).toFixed(2)}</td>
+                    <td className="px-4 py-2 text-sm font-medium text-slate-900">{(s.valor_servico || 0).toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -360,7 +359,7 @@ export default function RelatoriosPage() {
             <div className="mt-4 text-right p-4 bg-slate-50 rounded-b-md">
               <span className="font-bold text-lg text-slate-800">Total Faturado: R$ {resultadoFaturamento.totalFaturado.toFixed(2)}</span>
               <br />
-              <span className="text-slate-500 text-sm">Período: {new Date(resultadoFaturamento.periodo.inicio).toLocaleDateString()} a {new Date(resultadoFaturamento.periodo.fim).toLocaleDateString()}</span>
+              <span className="text-slate-500 text-sm">Período: {formatarData(resultadoFaturamento.periodo.inicio)} a {formatarData(resultadoFaturamento.periodo.fim)}</span>
             </div>
           </div>
         )}

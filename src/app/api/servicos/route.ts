@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
-import { STATUS_PENDENTE } from "@/lib/status";
+import { buscarStatusInicial } from "@/lib/status";
+import { adicionarMeses, inicioDoMes, inicioDoMesSeguinte } from "@/lib/datas";
+import { calcularTotalOS } from "@/lib/valores";
 
 const servicoSchema = z.object({
   id_cliente: z.string().cuid({ message: "ID de cliente inválido." }),
@@ -24,12 +26,6 @@ const servicoSchema = z.object({
   { message: "Informe quantas vezes a cobrança deve se repetir nos meses seguintes.", path: ["quantidade_repeticoes"] }
 );
 
-function adicionarMeses(data: Date, meses: number): Date {
-  const resultado = new Date(data.getTime());
-  resultado.setMonth(resultado.getMonth() + meses);
-  return resultado;
-}
-
 // const servicoUpdateSchema = servicoSchema.partial().extend({
 //   data_efetiva_saida: z.string().datetime({ offset: true }).optional().nullable(),
 // });
@@ -48,14 +44,17 @@ export async function POST(request: NextRequest) {
     if (!tipoServico) {
       return NextResponse.json({ error: "Tipo de serviço não encontrado." }, { status: 404 });
     }
-    const statusInicial = await prisma.statusServico.findFirst({
-      where: { nome_status: STATUS_PENDENTE },
-    });
+    const statusInicial = await buscarStatusInicial();
     if (!statusInicial) {
-      return NextResponse.json({ error: "Status inicial 'Pendente' não encontrado. Configure os status primeiro." }, { status: 500 });
+      return NextResponse.json({ error: "Nenhum status está marcado como inicial. Configure os status primeiro." }, { status: 500 });
     }
 
-    const { recorrente, quantidade_repeticoes, ...dadosServico } = data;
+    const { recorrente, quantidade_repeticoes, ...dadosRecebidos } = data;
+    // O total da OS é sempre calculado: peças + mão de obra. O valor enviado pela tela é ignorado.
+    const dadosServico = {
+      ...dadosRecebidos,
+      valor_servico: calcularTotalOS(dadosRecebidos.valor_pecas, dadosRecebidos.valor_mao_de_obra),
+    };
     const totalRecorrencias = recorrente ? (quantidade_repeticoes ?? 0) + 1 : undefined;
     const dataEntrada = new Date();
     const idStatusInicial = statusInicial.id_status_servico;
@@ -65,7 +64,7 @@ export async function POST(request: NextRequest) {
       const servico = await tx.servico.create({
         data: {
           ...dadosServico,
-          id_status_atual: idStatusInicial, // Garante que o status inicial seja "Pendente"
+          id_status_atual: idStatusInicial, // Toda OS nova começa no status marcado como inicial
           data_entrada: dataEntrada,
           // A OS acabou de ser aberta: ainda não saiu. O valor explícito evita o DEFAULT now() do banco.
           data_efetiva_saida: null,
@@ -166,9 +165,10 @@ export async function GET(request: NextRequest) {
     }
     if (/^\d{4}-\d{2}$/.test(mes_referencia)) {
       const [ano, mes] = mes_referencia.split("-").map(Number);
+      // Mês no fuso de Fortaleza, e não no UTC do servidor.
       whereClause.data_entrada = {
-        gte: new Date(ano, mes - 1, 1),
-        lt: new Date(ano, mes, 1),
+        gte: inicioDoMes(ano, mes),
+        lt: inicioDoMesSeguinte(ano, mes),
       };
     }
 

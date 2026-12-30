@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
-import { STATUS_FECHADO } from "@/lib/status";
+import { calcularTotalOS } from "@/lib/valores";
 
 // Reutilizando o schema de atualização para PUT, pois GET e DELETE não têm body
 const servicoUpdateSchema = z.object({
@@ -115,15 +115,25 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
     }
 
     const mudouStatus = !!data.id_status_atual && data.id_status_atual !== servicoAtual.id_status_atual;
-    const dadosAtualizacao: typeof data = { ...data };
+    const { valor_servico: _totalIgnorado, ...dadosRecebidos } = data;
+    void _totalIgnorado;
+    const dadosAtualizacao: Omit<typeof data, "valor_servico"> & { valor_servico?: number } = { ...dadosRecebidos };
 
-    // Ao fechar a OS sem informar a data de saída, registra o momento do fechamento.
+    // O total da OS é sempre calculado: peças + mão de obra (com os valores novos ou os que já estavam gravados).
+    if (data.valor_pecas !== undefined || data.valor_mao_de_obra !== undefined) {
+      dadosAtualizacao.valor_servico = calcularTotalOS(
+        data.valor_pecas !== undefined ? data.valor_pecas : servicoAtual.valor_pecas,
+        data.valor_mao_de_obra !== undefined ? data.valor_mao_de_obra : servicoAtual.valor_mao_de_obra
+      );
+    }
+
+    // Ao concluir a OS (status com papel final) sem informar a data de saída, registra o momento do fechamento.
     if (mudouStatus && !data.data_efetiva_saida && !servicoAtual.data_efetiva_saida) {
       const statusNovo = await prisma.statusServico.findUnique({
         where: { id_status_servico: data.id_status_atual! },
-        select: { nome_status: true },
+        select: { final: true },
       });
-      if (statusNovo?.nome_status === STATUS_FECHADO) {
+      if (statusNovo?.final) {
         dadosAtualizacao.data_efetiva_saida = new Date().toISOString();
       }
     }

@@ -11,6 +11,8 @@ import { useAlert } from "@/components/ui/AlertContext";
 import { WrenchScrewdriverIcon, ComputerDesktopIcon, CurrencyDollarIcon } from "@heroicons/react/24/outline";
 import { Tabs, TabItem } from "@/components/ui/Tabs";
 import { Field } from "@/components/ui/Field";
+import { diaDoInstante, diaParaISO } from "@/lib/datas";
+import { calcularTotalOS } from "@/lib/valores";
 
 const servicoUpdateFormSchema = z.object({
   id_cliente: z.string().min(1, "Cliente é obrigatório"),
@@ -80,9 +82,20 @@ export default function EditarServicoPage() {
     handleSubmit,
     formState: { errors },
     reset,
+    watch,
+    setValue,
   } = useForm<ServicoUpdateFormData>({
     resolver: zodResolver(servicoUpdateFormSchema),
   });
+
+  // O total da OS é sempre peças + mão de obra (o servidor também recalcula ao salvar).
+  const valorPecas = watch("valor_pecas");
+  const valorMaoDeObra = watch("valor_mao_de_obra");
+  useEffect(() => {
+    const pecas = typeof valorPecas === "number" && !Number.isNaN(valorPecas) ? valorPecas : 0;
+    const maoDeObra = typeof valorMaoDeObra === "number" && !Number.isNaN(valorMaoDeObra) ? valorMaoDeObra : 0;
+    setValue("valor_servico", calcularTotalOS(pecas, maoDeObra));
+  }, [valorPecas, valorMaoDeObra, setValue]);
 
   useEffect(() => {
     if (servicoId) {
@@ -96,8 +109,8 @@ export default function EditarServicoPage() {
         if (servicoData) {
           const formattedData = {
             ...servicoData,
-            data_previsao_saida: servicoData.data_previsao_saida ? new Date(servicoData.data_previsao_saida).toISOString().split("T")[0] : "",
-            data_efetiva_saida: servicoData.data_efetiva_saida ? new Date(servicoData.data_efetiva_saida).toISOString().split("T")[0] : "",
+            data_previsao_saida: diaDoInstante(servicoData.data_previsao_saida),
+            data_efetiva_saida: diaDoInstante(servicoData.data_efetiva_saida),
           };
           reset(formattedData);
         } else {
@@ -119,8 +132,9 @@ export default function EditarServicoPage() {
     try {
       const payload = {
         ...data,
-        data_previsao_saida: data.data_previsao_saida ? new Date(data.data_previsao_saida).toISOString() : null,
-        data_efetiva_saida: data.data_efetiva_saida ? new Date(data.data_efetiva_saida).toISOString() : null,
+        // Dias escolhidos = meia-noite em Fortaleza.
+        data_previsao_saida: diaParaISO(data.data_previsao_saida),
+        data_efetiva_saida: diaParaISO(data.data_efetiva_saida),
       };
 
       const response = await fetch(`/api/servicos/${servicoId}`, {
@@ -257,8 +271,8 @@ export default function EditarServicoPage() {
           <hr className="border-slate-200 dark:border-slate-800 my-4" />
           <h2 className="text-md font-semibold text-slate-800 dark:text-slate-200">Valores</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <Field id="valor_servico" label="Valor Total (R$)" error={errors.valor_servico?.message}>
-              <input type="number" step="0.01" id="valor_servico" {...register("valor_servico", { valueAsNumber: true })} className={inputClassName} placeholder="0.00" />
+            <Field id="valor_servico" label="Valor Total (R$)" error={errors.valor_servico?.message} helper="Calculado automaticamente (Peças + Mão de Obra)">
+              <input type="number" step="0.01" id="valor_servico" {...register("valor_servico", { valueAsNumber: true })} readOnly className={`${inputClassName} bg-slate-100 dark:bg-slate-800 cursor-not-allowed`} placeholder="0.00" />
             </Field>
             <Field id="valor_pecas" label="Valor das Peças (R$)" error={errors.valor_pecas?.message}>
               <input type="number" step="0.01" id="valor_pecas" {...register("valor_pecas", { valueAsNumber: true })} className={inputClassName} placeholder="0.00" />

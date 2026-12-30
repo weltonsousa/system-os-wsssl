@@ -49,9 +49,7 @@ export async function GET(request: NextRequest) {
       where: whereClause,
       skip: skip,
       take: limit,
-      orderBy: {
-        nome_status: "desc",
-      },
+      orderBy: [{ ordem: { sort: "asc", nulls: "last" } }, { nome_status: "asc" }],
     });
 
     const totalItems = await prisma.statusServico.count({

@@ -12,6 +12,7 @@ import {
   ComputerDesktopIcon,
   BanknotesIcon
 } from "@heroicons/react/24/outline";
+import { formatarData, formatarDataHora } from "@/lib/datas";
 
 async function fetchServico(id: string) {
   const res = await fetch(`/api/servicos/${id}`);
@@ -211,16 +212,16 @@ export default function ServicoDetailPage() {
                   </p>
                 )}
                 <p className="text-slate-600 dark:text-slate-400">
-                  <strong className="text-slate-800 dark:text-slate-300">Data de Entrada:</strong> {new Date(servico.data_entrada!).toLocaleDateString()}
+                  <strong className="text-slate-800 dark:text-slate-300">Data de Entrada:</strong> {formatarData(servico.data_entrada!)}
                 </p>
                 {servico.data_previsao_saida && (
                   <p className="text-slate-600 dark:text-slate-400">
-                    <strong className="text-slate-800 dark:text-slate-300">Previsão de Saída:</strong> {new Date(servico.data_previsao_saida).toLocaleDateString()}
+                    <strong className="text-slate-800 dark:text-slate-300">Previsão de Saída:</strong> {formatarData(servico.data_previsao_saida)}
                   </p>
                 )}
                 {servico.data_efetiva_saida && (
                   <p className="text-slate-600 dark:text-slate-400">
-                    <strong className="text-slate-800 dark:text-slate-300">Data Efetiva de Saída:</strong> {new Date(servico.data_efetiva_saida).toLocaleDateString()}
+                    <strong className="text-slate-800 dark:text-slate-300">Data Efetiva de Saída:</strong> {formatarData(servico.data_efetiva_saida)}
                   </p>
                 )}
               </div>
@@ -243,7 +244,7 @@ export default function ServicoDetailPage() {
                         {rep.numero_recorrencia ?? "?"}
                       </span>
                       <span className="text-slate-600 dark:text-slate-400">
-                        {new Date(rep.data_entrada).toLocaleDateString()}
+                        {formatarData(rep.data_entrada)}
                       </span>
                       <span className="text-xs px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                         {rep.status_atual?.nome_status}
@@ -414,7 +415,7 @@ export default function ServicoDetailPage() {
                     <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] p-4 rounded-xl border border-slate-200 dark:border-slate-700/50 bg-white/50 dark:bg-slate-800/30 shadow-sm">
                       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-1">
                         <div className="font-medium text-emerald-600 dark:text-emerald-400 text-sm">{item.status_novo.nome_status}</div>
-                        <time className="text-xs font-medium text-slate-500 dark:text-slate-400">{new Date(item.data_alteracao).toLocaleString()}</time>
+                        <time className="text-xs font-medium text-slate-500 dark:text-slate-400">{formatarDataHora(item.data_alteracao)}</time>
                       </div>
                       <div className="text-slate-600 dark:text-slate-400 text-sm">
                         {item.status_anterior ? (

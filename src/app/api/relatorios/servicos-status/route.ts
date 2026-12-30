@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 import PDFDocument from "pdfkit";
+import { formatarData } from "@/lib/datas";
 
 // Esquema para validar os query params (opcional, mas bom para robustez)
 const reportQuerySchema = z.object({
@@ -64,7 +65,7 @@ export async function GET(request: NextRequest) {
       let csvData = "OS;Cliente;Tipo Pessoa;Tipo Servico;Data Entrada;Status Atual;Valor Servico\n";
       servicos.forEach(s => {
         const clienteNome = s.cliente?.tipo_pessoa === "FISICA" ? s.cliente?.nome_completo : s.cliente?.razao_social;
-        csvData += `${s.id_servico};${clienteNome || "N/A"};${s.cliente?.tipo_pessoa || "N/A"};${s.tipo_servico?.nome_tipo_servico || "N/A"};${new Date(s.data_entrada).toLocaleDateString()};${s.status_atual?.nome_status || "N/A"};${s.valor_servico?.toFixed(2) || "0.00"}\n`;
+        csvData += `${s.id_servico};${clienteNome || "N/A"};${s.cliente?.tipo_pessoa || "N/A"};${s.tipo_servico?.nome_tipo_servico || "N/A"};${formatarData(s.data_entrada)};${s.status_atual?.nome_status || "N/A"};${s.valor_servico?.toFixed(2) || "0.00"}\n`;
       });
       return new NextResponse(csvData, {
         status: 200,
@@ -90,11 +91,11 @@ export async function GET(request: NextRequest) {
         doc.moveDown(0.5);
         let periodo = '';
         if (data_inicio && data_fim) {
-          periodo = `Período: ${new Date(data_inicio).toLocaleDateString()} a ${new Date(data_fim).toLocaleDateString()}`;
+          periodo = `Período: ${formatarData(data_inicio)} a ${formatarData(data_fim)}`;
         } else if (data_inicio) {
-          periodo = `A partir de: ${new Date(data_inicio).toLocaleDateString()}`;
+          periodo = `A partir de: ${formatarData(data_inicio)}`;
         } else if (data_fim) {
-          periodo = `Até: ${new Date(data_fim).toLocaleDateString()}`;
+          periodo = `Até: ${formatarData(data_fim)}`;
         }
         if (periodo) doc.fontSize(10).fillColor('#333').text(periodo);
         if (status_id) doc.text(`Status filtrado: ${status_id}`);
@@ -133,7 +134,7 @@ export async function GET(request: NextRequest) {
             clienteNome || '',
             s.cliente?.tipo_pessoa || '',
             s.tipo_servico?.nome_tipo_servico || '',
-            s.data_entrada ? new Date(s.data_entrada).toLocaleDateString() : '',
+            s.data_entrada ? formatarData(s.data_entrada) : '',
             s.status_atual?.nome_status || '',
             s.valor_servico?.toFixed(2) || '0.00',
           ];

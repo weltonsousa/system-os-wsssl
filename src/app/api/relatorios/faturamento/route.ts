@@ -2,7 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 import type { Prisma } from "@prisma/client";
-import { STATUS_FECHADO } from "@/lib/status";
+import { filtroStatusFinal } from "@/lib/status";
+import { formatarData } from "@/lib/datas";
+import { somarValores } from "@/lib/valores";
 import PDFDocument from "pdfkit";
 
 export const runtime = "nodejs";
@@ -40,13 +42,13 @@ export async function GET(request: NextRequest) {
     // Nunca conta saídas no futuro (ex.: repetições de cobranças recorrentes ainda não realizadas).
     const fimEfetivo = fim > agora ? agora : fim;
 
-    // Faturado = OS com status "Fechado" e com valor, contada no mês de referência:
+    // Faturado = OS com status final (concluída) e com valor, contada no mês de referência:
     // - pela data de saída, quando ela existe e não é anterior à entrada;
     // - pela data de entrada, quando não há saída ou a saída é anterior à entrada
     //   (caso das repetições recorrentes antigas, gravadas com a saída do dia em que a série foi criada).
     const campos = prisma.servico.fields;
     const whereClause: Prisma.ServicoWhereInput = {
-      status_atual: { nome_status: STATUS_FECHADO },
+      status_atual: filtroStatusFinal,
       valor_servico: { gt: 0 },
       OR: [
         {
@@ -88,13 +90,13 @@ export async function GET(request: NextRequest) {
       .map((s) => ({ ...s, data_referencia: dataReferencia(s) }))
       .sort((a, b) => a.data_referencia.getTime() - b.data_referencia.getTime());
 
-    const totalFaturado = servicosFaturados.reduce((acc, servico) => acc + (servico.valor_servico || 0), 0);
+    const totalFaturado = somarValores(servicosFaturados.map((servico) => servico.valor_servico));
 
     if (formato === "csv") {
       let csvData = "OS;Data Saida;Cliente;Tipo Pessoa;Email Cliente;Tipo Servico;Valor Servico\n";
       servicosFaturados.forEach(s => {
         const clienteNome = s.cliente?.tipo_pessoa === "FISICA" ? s.cliente?.nome_completo : s.cliente?.razao_social;
-        csvData += `${s.id_servico};${new Date(s.data_referencia).toLocaleDateString()};${clienteNome || "N/A"};${s.cliente?.tipo_pessoa || "N/A"};${s.cliente?.email || "N/A"};${s.tipo_servico?.nome_tipo_servico || "N/A"};${s.valor_servico?.toFixed(2) || "0.00"}\n`;
+        csvData += `${s.id_servico};${formatarData(s.data_referencia)};${clienteNome || "N/A"};${s.cliente?.tipo_pessoa || "N/A"};${s.cliente?.email || "N/A"};${s.tipo_servico?.nome_tipo_servico || "N/A"};${s.valor_servico?.toFixed(2) || "0.00"}\n`;
       });
       csvData += `\nTotal Faturado;;;;;;R$ ${totalFaturado.toFixed(2)}\n`;
       return new NextResponse(csvData, {
@@ -120,7 +122,7 @@ export async function GET(request: NextRequest) {
         // Título
         doc.fontSize(18).fillColor('#1a202c').text('Relatório de Faturamento', { align: 'center', underline: true });
         doc.moveDown(0.5);
-        doc.fontSize(10).fillColor('#333').text(`Período: ${new Date(data_inicio).toLocaleDateString()} a ${new Date(data_fim).toLocaleDateString()}`);
+        doc.fontSize(10).fillColor('#333').text(`Período: ${formatarData(data_inicio)} a ${formatarData(data_fim)}`);
         doc.text(`Tipo de Cliente: ${tipo_pessoa_cliente}`);
         doc.moveDown(1);
 
@@ -154,7 +156,7 @@ export async function GET(request: NextRequest) {
           const clienteNome = s.cliente?.tipo_pessoa === "FISICA" ? s.cliente?.nome_completo : s.cliente?.razao_social;
           const row = [
             s.id_servico.substring(0, 10) || '',
-            new Date(s.data_referencia).toLocaleDateString(),
+            formatarData(s.data_referencia),
             clienteNome || '',
             s.cliente?.tipo_pessoa || '',
             s.tipo_servico?.nome_tipo_servico || '',

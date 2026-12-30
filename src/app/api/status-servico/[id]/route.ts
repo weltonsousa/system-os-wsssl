@@ -6,6 +6,10 @@ import { z } from "zod";
 const tipoServicoUpdateSchema = z.object({
   nome_status: z.string().min(1, "Nome do tipo de status é obrigatório"),
   descricao: z.string().min(1, "Descrição do status é obrigatória"),
+  ordem: z.number().int().nullable().optional(),
+  // Papel do status: o inicial é dado a toda OS nova; o final marca a OS concluída.
+  inicial: z.boolean().optional(),
+  final: z.boolean().optional(),
 });
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -41,9 +45,25 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
       return NextResponse.json({ error: "Tipo de serviço não encontrado." }, { status: 404 });
     }
 
-    const statusServicoAtualizado = await prisma.statusServico.update({
-      where: { id_status_servico },
-      data: data,
+    if (statusServicoAtual.inicial && data.inicial === false) {
+      return NextResponse.json(
+        { error: "Este é o status inicial das OS novas. Marque outro status como inicial antes de desmarcar este." },
+        { status: 400 }
+      );
+    }
+
+    // Só um status pode ser o inicial: ao marcar este, os outros deixam de ser.
+    const statusServicoAtualizado = await prisma.$transaction(async (tx) => {
+      if (data.inicial) {
+        await tx.statusServico.updateMany({
+          where: { inicial: true, NOT: { id_status_servico } },
+          data: { inicial: false },
+        });
+      }
+      return tx.statusServico.update({
+        where: { id_status_servico },
+        data: data,
+      });
     });
 
     return NextResponse.json(statusServicoAtualizado);
